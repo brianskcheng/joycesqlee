@@ -87,6 +87,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .piece.is-raised .piece__pic { transform: translateY(-46px) scale(1.05); opacity: 0; }
 .piece.is-raised .piece__shade { opacity: 0; }
 .piece:not(.is-raised) .piece__pic, .piece:not(.is-raised) .piece__shade { transition-delay: 0s; }
+.piece.is-loading .piece__pic, .piece.is-loading .piece__shade { opacity: 0; }
 .piece:hover .piece__pic { transform: translateY(-8px); }
 .piece.is-held { cursor: grabbing; z-index: 200 !important; transition: none; }
 .piece.is-held .piece__pic { transform: translateY(-20px); }

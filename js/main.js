@@ -867,6 +867,9 @@
     function load(piece) {
       if (piece.loaded) return;
       piece.loaded = true;
+      var pic = piece.el.querySelector('.piece__pic');
+      piece.el.classList.add('is-loading'); // stays clear until it can be shown whole
+      pic.addEventListener('load', function () { piece.el.classList.remove('is-loading'); });
       piece.el.querySelectorAll('img').forEach(function (i) { i.src = i.getAttribute('data-src'); });
     }
     function lay() {
@@ -1047,6 +1050,8 @@
         show(ALL);
         // set everything down, one piece after another
         requestAnimationFrame(function () { requestAnimationFrame(function () { pieces.forEach(function (q) { q.el.classList.remove('is-raised'); }); }); });
+        // on a computer, fetch the rest quietly once the page has settled, so any project can be called up at once
+        if (!tall() && !(navigator.connection && navigator.connection.saveData)) setTimeout(function () { pieces.forEach(load); shows.forEach(function (s) { under(s.slug); }); }, 3500);
         if (!still) requestAnimationFrame(light);
         new IntersectionObserver(function (e) {
           visible = e[0].isIntersecting;
