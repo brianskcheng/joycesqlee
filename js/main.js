@@ -19,6 +19,32 @@
     'waterway-bridge': ['masterplan', 'cover', '50% 50%']
   };
 
+  // Each project's sky, sampled from its own drawings
+  var SKY = {
+    'mosaics-of-urban-giardino': '#f2b33d',
+    'syraka': '#86afd6',
+    'mycocycle-studio': '#ddafa6',
+    'lucys-room': '#bcaad6',
+    'south-west-campus': '#de7f62',
+    'residential-works': '#c6d39b',
+    'waterway-bridge': '#c4dde9'
+  };
+  var SPARE_SKIES = ['#e9c46a', '#9cc3c0', '#e0a48b', '#b3c58c'];
+
+  /* The street: a cut-out drawing of each project on one ground line.
+     w, ih: file size. h: drawn height. g: where the ground falls in the file (0 top, 1 bottom).
+     land: the ground the walker follows [x, y]. sea: he takes the boat from here on. */
+  var STREET = {
+    'mosaics-of-urban-giardino': { img: 'mosaics', w: 2400, ih: 1350, h: 113, g: 0.64, soil: '#858584', land: [[0, 0.667], [0.78, 0.655], [0.83, 0.585], [1, 0.585]] },
+    'syraka': { img: 'syraka', w: 3200, ih: 1223, h: 80, g: 0.63, soil: '#925e40', land: [[0, 0.387], [0.11, 0.405], [0.3, 0.45], [0.36, 0.585], [0.44, 0.652], [0.835, 0.652], [0.87, 0.69], [1, 0.69]], sea: 0.86 },
+    'mycocycle-studio': { img: 'mycocycle', w: 2400, ih: 1376, h: 129, g: 0.785, soil: '#6f594b', land: [[0, 0.63], [0.085, 0.645], [0.13, 0.805], [0.9, 0.805], [0.96, 0.782], [1, 0.782]] },
+    'lucys-room': { img: 'lucys', w: 2188, ih: 713, h: 78, g: 0.665, soil: '#b5ae83', land: [[0, 0.665], [1, 0.665]] },
+    'south-west-campus': { img: 'campus-0', w: 2000, ih: 1142, h: 128, g: 0.71, soil: '#f1ece2', land: [[0, 0.71], [1, 0.71]] },
+    'residential-works': { img: 'residential', w: 2400, ih: 1679, h: 88, g: 0.56, soil: '#fcfcfc', land: [[0, 0.57], [1, 0.57]] },
+    'waterway-bridge': { img: 'bridge', w: 1722, ih: 1387, h: 118, g: 0.7, soil: '#3e443f', land: [[0, 0.71], [1, 0.71]], sea: 0 }
+  };
+  var BOAT = '<svg viewBox="0 0 120 44" aria-hidden="true"><path d="M4 14 34 22 60 2 86 22 116 14 94 42H26Z" fill="#fff" stroke="#241c19" stroke-width="3" stroke-linejoin="round"/><path d="M34 22 60 42 86 22" fill="none" stroke="#241c19" stroke-width="2"/></svg>';
+
   var images = {};
 
   function byId(id) { return document.getElementById(id); }
@@ -78,6 +104,12 @@
       this.renderHomepage();
       this.renderProjectPage();
       this.renderAboutPage();
+    },
+
+    sky: function (slug) {
+      if (SKY[slug]) return SKY[slug];
+      var i = this.data.projects.findIndex(function (p) { return p.slug === slug; });
+      return SPARE_SKIES[Math.max(i, 0) % SPARE_SKIES.length];
     },
 
     find: function (slug) {
@@ -150,6 +182,7 @@
         if (d) self.wireCut(card.querySelector('.project-card__image'));
       });
       this.wireViews();
+      if (!editing()) Strip.build(this);
     },
 
     // Move across a picture and it is cut like a section: the drawing shows behind the line
@@ -209,12 +242,12 @@
       var inSet = this.gallery.some(function (g) { return g.src === p.thumbnail; });
       if (p.thumbnail && !inSet) this.gallery.unshift({ src: p.thumbnail, caption: p.title });
 
-      var html = '<div class="container"><a class="project-page__back" href="index.html#projects">All projects</a>' +
+      var html = '<div><div class="project-page__field" style="--sky:' + this.sky(p.slug) + '"><div class="container"><a class="project-page__back" href="index.html#projects">All projects</a>' +
         '<header class="project-page__head"><h1 class="project-page__title">' + esc(p.title) + '</h1>' +
         '<p class="project-page__type">' + esc(p.type) + '</p></header>';
       if (p.thumbnail) html += '<div class="project-page__lead">' + this.zoomable(p.thumbnail, lead && lead.caption || p.title, '92vw', '', ' fetchpriority="high"') + '</div>' +
         (lead && lead.caption && !editing() ? '<p class="project-page__caption">' + esc(lead.caption) + '</p>' : '');
-      html += '<div class="project-page__header"><div class="project-page__text">';
+      html += '</div></div><div class="container"><div class="project-page__header"><div class="project-page__text">';
       p.descriptions.forEach(function (d) { html += '<p class="project-page__description">' + d + '</p>'; });
       html += '</div><div class="project-page__meta">';
       p.meta.forEach(function (m) {
@@ -258,8 +291,10 @@
 
       var at = this.data.projects.indexOf(p);
       var next = this.data.projects[(at + 1) % this.data.projects.length];
-      html += '<a class="next" href="' + link(next.slug) + '" data-slug="' + next.slug + '"><div class="next__text"><p>Next project</p><h2>' + esc(next.title) + '</h2><p>' + esc(plain(next.cardMeta)) + '</p></div>' +
-        (next.thumbnail ? '<div class="next__image"><img ' + this.source(next.thumbnail, '(max-width: 760px) 92vw, 32vw') + ' alt="" loading="lazy"></div>' : '') + '</a></div>';
+      var st = STREET[next.slug];
+      html += '</div><a class="next" href="' + link(next.slug) + '" data-slug="' + next.slug + '" style="--sky:' + this.sky(next.slug) + '"><div class="container next__text"><p>Next project</p><h2>' + esc(next.title) + '</h2><p>' + esc(plain(next.cardMeta)) + '</p></div>' +
+        (st ? '<div class="next__street" style="--w:' + (st.h * st.w / st.ih).toFixed(1) + ';--h:' + st.h + ';--g:' + st.g + ';--soil:' + st.soil + '"><img src="assets/street/' + st.img + '.webp" alt="" loading="lazy"></div>'
+          : next.thumbnail ? '<div class="next__image"><img ' + this.source(next.thumbnail, '92vw') + ' alt="" loading="lazy"></div>' : '') + '</a></div>';
       box.innerHTML = html;
       this.wireProject(box);
     },
@@ -597,12 +632,14 @@
   // The picture you click becomes the lead picture of its project, and goes back to its card
   function slugIn(url) { return url ? new URL(url).searchParams.get('slug') : null; }
   function mark(slug) {
-    var el = document.querySelector('.project-card[data-slug="' + slug + '"] .project-card__image, .next[data-slug="' + slug + '"] .next__image');
+    var el = document.querySelector('.project-card[data-slug="' + slug + '"] .project-card__image');
     if (el) el.style.viewTransitionName = 'lead';
     return el;
   }
   window.addEventListener('pageswap', function (e) {
     if (!e.viewTransition || !e.activation) return;
+    e.viewTransition.ready.catch(function () {});
+    e.viewTransition.finished.catch(function () {});
     var to = slugIn(e.activation.entry.url), lead = document.querySelector('.project-page__lead');
     if (to) mark(to);
     else if (lead) lead.style.viewTransitionName = 'lead';
@@ -612,8 +649,104 @@
     var lead = document.querySelector('.project-page__lead');
     var el = lead || mark(slugIn(navigation.activation.from.url));
     if (lead) lead.style.viewTransitionName = 'lead';
-    e.viewTransition.finished.then(function () { if (el) el.style.viewTransitionName = ''; });
+    e.viewTransition.ready.catch(function () {});
+    e.viewTransition.finished.then(function () { if (el) el.style.viewTransitionName = ''; }).catch(function () {});
   });
+
+  // ---------- The street along the bottom of the screen ----------
+  // It keeps pace with the page: reach a project and the walker reaches its building
+  var Strip = (function () {
+    var box, track, walker, plots, total, W, H, stops, last, facing = 1, queued = false;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function build(app) {
+      box = byId('street');
+      if (!box) return;
+      var first = !track;
+      box.innerHTML = '<div class="street__track"></div><div class="walker">' + BOAT + '<img src="assets/street/walker.webp" alt=""></div>';
+      track = box.firstChild;
+      walker = box.lastChild;
+      plots = app.data.projects.map(function (p) {
+        // a project added in the editor stands on the street as its own picture
+        var c = STREET[p.slug] || { src: p.thumbnail, w: 4, ih: 3, h: 44, g: 1, soil: '#8b8178', land: [[0, 1], [1, 1]] };
+        var a = document.createElement('a');
+        a.href = link(p.slug);
+        a.tabIndex = -1;
+        a.className = 'plot';
+        a.style.background = app.sky(p.slug);
+        a.innerHTML = '<i style="background:' + c.soil + '"></i>' + (c.img || c.src ? '<img src="' + (c.img ? 'assets/street/' + c.img + '.webp' : app.escapeAttr(app.full(c.src))) + '" alt="">' : '') + '<span></span>';
+        a.lastChild.textContent = p.title;
+        track.appendChild(a);
+        return { c: c, el: a, slug: p.slug };
+      });
+      layout();
+      if (first) {
+        window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+        new ResizeObserver(layout).observe(byId('projects'));
+      }
+    }
+
+    function layout() {
+      W = box.clientWidth;
+      H = box.clientHeight;
+      if (!W) return;
+      var u = H * 1.62 / 100, x = 0;
+      plots.forEach(function (o, i) {
+        o.h = o.c.h * u;
+        o.w = o.h * o.c.w / o.c.ih;
+        if (i === plots.length - 1) o.w = Math.max(o.w, W * 0.3);
+        o.top = H * 0.8 - o.h * o.c.g;
+        o.x = x;
+        o.el.style.width = o.w + 'px';
+        var im = o.el.querySelector('img');
+        if (im) { im.style.height = o.h + 'px'; im.style.top = o.top + 'px'; }
+        o.el.firstChild.style.top = (o.top + o.h - 1) + 'px';
+        x += o.w;
+      });
+      total = x;
+      // where the page is when each project is in the middle of the screen
+      var mid = (innerHeight - H) / 2;
+      stops = plots.map(function (o) {
+        var card = document.querySelector('.project-card[data-slug="' + o.slug + '"]').getBoundingClientRect();
+        var half = card.width < W * 0.6 ? (card.left < W / 2 ? -0.22 : 0.22) * card.height : 0;
+        return [card.top + scrollY + card.height / 2 + half - mid, o.x + o.w * 0.5];
+      });
+      stops.unshift([stops[0][0] - innerHeight * 0.55, Math.min(40, W * 0.06)]);
+      stops.push([Math.max(stops[stops.length - 1][0] + innerHeight * 0.3, 1), total - Math.min(60, W * 0.1)]);
+      last = null;
+      draw();
+    }
+
+    function draw() {
+      queued = false;
+      if (!total || !box.clientWidth) return;
+      var y = scrollY, i = 1, wx, gy = 0, sea = false;
+      while (i < stops.length - 1 && y > stops[i][0]) i++;
+      var a = stops[i - 1], b = stops[i];
+      wx = a[1] + (b[1] - a[1]) * clamp((y - a[0]) / (b[0] - a[0] || 1), 0, 1);
+      if (wx === last) return;
+      if (last !== null && Math.abs(wx - last) > 0.3) facing = wx > last ? 1 : -1;
+      last = wx;
+      var pan = clamp(wx - W * 0.42, 0, Math.max(0, total - W));
+      track.style.transform = 'translate3d(' + -pan + 'px,0,0)';
+      plots.forEach(function (o) {
+        var here = wx >= o.x && wx <= o.x + o.w;
+        o.el.classList.toggle('is-here', here);
+        if (!here) return;
+        // the name keeps to the left of the screen while you are at this building
+        o.el.lastChild.style.transform = 'translateX(' + Math.max(0, pan - o.x) + 'px)';
+        var f = (wx - o.x) / o.w, l = o.c.land, k = 1;
+        while (k < l.length - 1 && f > l[k][0]) k++;
+        gy = o.top + o.h * (l[k - 1][1] + (l[k][1] - l[k - 1][1]) * clamp((f - l[k - 1][0]) / (l[k][0] - l[k - 1][0]), 0, 1));
+        sea = o.c.sea !== undefined && f >= o.c.sea;
+      });
+      var s = still || sea ? 0 : Math.sin(wx / 5);
+      walker.classList.toggle('is-afloat', sea);
+      walker.style.transform = 'translate3d(' + (wx - pan) + 'px,' + gy + 'px,0) translate(-50%,-100%)';
+      walker.lastChild.style.transform = 'translateY(' + (sea ? -5 : -Math.abs(s) * 2) + 'px) rotate(' + s * 3 + 'deg) scaleX(' + facing + ')';
+    }
+    return { build: build };
+  })();
 
   // ---------- The opening cut ----------
   // The line comes in from the right once, to show what it does, and then it is yours
