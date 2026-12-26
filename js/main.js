@@ -224,8 +224,11 @@
       var html = '<div><div class="project-page__field" style="--sky:' + this.sky(p.slug) + '"><div class="container"><a class="project-page__back" href="index.html#projects">All projects</a>' +
         '<header class="project-page__head"><h1 class="project-page__title">' + esc(p.title) + '</h1>' +
         '<p class="project-page__type">' + esc(p.type) + '</p></header>';
-      if (p.thumbnail) html += '<div class="project-page__lead">' + this.zoomable(p.thumbnail, lead && lead.caption || p.title, '92vw', '', ' fetchpriority="high"') + arrow(-1) + arrow(1) + '</div>' +
-        (lead && lead.caption && !editing() ? '<p class="project-page__caption">' + esc(lead.caption) + '</p>' : '');
+      if (p.thumbnail) html += '<div class="project-page__lead">' + this.zoomable(p.thumbnail, lead && lead.caption || p.title, '(max-width: 760px) 300px, 92vw', '', ' fetchpriority="high"') + arrow(-1) + arrow(1) + '</div>' +
+        '<div class="project-page__under">' + (lead && lead.caption && !editing() ? '<p class="project-page__caption">' + esc(lead.caption) + '</p>' : '') +
+        '<nav class="steps" aria-label="Projects">' + all.map(function (q) {
+          return '<a href="' + link(q.slug) + '" aria-label="' + self.escapeAttr(q.title) + '"' + (q === p ? ' aria-current="page"' : '') + '><i></i></a>';
+        }).join('') + '</nav></div>';
       html += '</div></div><div class="container"><div class="project-page__header"><div class="project-page__text">';
       p.descriptions.forEach(function (d) { html += '<p class="project-page__description">' + d + '</p>'; });
       html += '</div><div class="project-page__meta">';
@@ -275,7 +278,7 @@
       var st = STREET[next.slug];
       html += '</div><a class="next" href="' + link(next.slug) + '" data-slug="' + next.slug + '" style="--sky:' + this.sky(next.slug) + '"><div class="container next__text"><p>Next project</p><h2>' + esc(next.title) + '</h2><p>' + esc(plain(next.cardMeta)) + '</p></div>' +
         (st ? '<div class="next__street" style="--w:' + (st.h * st.w / st.ih).toFixed(1) + ';--h:' + st.h + ';--g:' + st.g + ';--soil:' + st.soil + '"><img src="assets/street/' + st.img + '.webp" alt="" loading="lazy"></div>'
-          : next.thumbnail ? '<div class="next__image"><img ' + this.source(next.thumbnail, '92vw') + ' alt="" loading="lazy"></div>' : '') + '</a></div>';
+          : next.thumbnail ? '<div class="next__image"><img ' + this.source(next.thumbnail, '(max-width: 760px) 300px, 92vw') + ' alt="" loading="lazy"></div>' : '') + '</a></div>';
       box.innerHTML = html;
       this.wireProject(box);
     },
@@ -293,20 +296,20 @@
       if (img.type === 'video') {
         var id = this.escapeAttr(img.youtubeId);
         return open + '" data-image-index="' + index + '"><div class="project-page__image video"><button type="button" data-video="' + id + '">' +
-          '<img ' + this.source('projects/syraka/porto-piccolo-ruins-mpx6ucva.png', '92vw') + ' alt="" loading="lazy" style="object-position:50% 62%"><span>Play the film</span></button></div>' + cap + '</figure>';
+          '<img ' + this.source('projects/syraka/porto-piccolo-ruins-mpx6ucva.png', '(max-width: 760px) 300px, 92vw') + ' alt="" loading="lazy" style="object-position:50% 62%"><span>Play the film</span></button></div>' + cap + '</figure>';
       }
       var r = this.ratio(img);
       var tall = !isHalf && r < 1.15;
       var fit = img.fit || (img.aspectRatio === 'original' ? 'contain' : 'cover');
       return open + (tall ? ' project-page__figure--tall' : '') + '" data-image-index="' + index + '" style="--r:' + r.toFixed(4) + '">' +
         '<div class="project-page__image" style="aspect-ratio:' + r.toFixed(4) + '">' +
-        (img.src ? this.zoomable(img.src, img.caption, isHalf ? '(max-width: 760px) 300px, 48vw' : '(max-width: 760px) 440px, 92vw', 'object-fit:' + fit + ';object-position:' + this.escapeAttr(img.focal || '50% 50%')) : '<span>' + this.escapeHtml(img.caption) + '</span>') +
+        (img.src ? this.zoomable(img.src, img.caption, isHalf ? '(max-width: 760px) 300px, 48vw' : '(max-width: 760px) 300px, 92vw', 'object-fit:' + fit + ';object-position:' + this.escapeAttr(img.focal || '50% 50%')) : '<span>' + this.escapeHtml(img.caption) + '</span>') +
         '</div>' + cap + '</figure>';
     },
 
     compareHtml: function (c) {
-      return '<figure class="compare project-page__figure--tall' + (c.ratio && c.ratio < 0.8 ? ' compare--upright' : '') + '"><div class="compare__frame" style="--x:' + (c.start || 50) + '%' + (c.ratio ? ';aspect-ratio:' + c.ratio.toFixed(4) : '') + (c.at ? ';--at:' + c.at : '') + '"><img ' + this.source(c.after, '92vw') + ' alt="' + this.escapeAttr(c.labels[1]) + '" loading="lazy">' +
-        '<img class="compare__top" ' + this.source(c.before, '92vw') + ' alt="' + this.escapeAttr(c.labels[0]) + '" loading="lazy">' +
+      return '<figure class="compare project-page__figure--tall' + (c.ratio && c.ratio < 0.8 ? ' compare--upright' : '') + '"><div class="compare__frame" style="--x:' + (c.start || 50) + '%' + (c.ratio ? ';aspect-ratio:' + c.ratio.toFixed(4) : '') + (c.at ? ';--at:' + c.at : '') + '"><img ' + this.source(c.after, '(max-width: 760px) 300px, 92vw') + ' alt="' + this.escapeAttr(c.labels[1]) + '" loading="lazy">' +
+        '<img class="compare__top" ' + this.source(c.before, '(max-width: 760px) 300px, 92vw') + ' alt="' + this.escapeAttr(c.labels[0]) + '" loading="lazy">' +
         '<span class="compare__tag compare__tag--a">' + this.escapeHtml(c.labels[0]) + '</span><span class="compare__tag compare__tag--b">' + this.escapeHtml(c.labels[1]) + '</span>' +
         '<div class="compare__line"></div>' +
         '<input type="range" min="0" max="100" value="' + (c.start || 50) + '" step="0.5" aria-label="' + this.escapeAttr(c.labels[0] + ' or ' + c.labels[1]) + '"></div>' +
@@ -316,7 +319,7 @@
     optionsHtml: function (o) {
       var self = this;
       return '<figure class="options"><div class="options__frame">' + o.images.map(function (s, i) {
-        return '<img ' + self.source(s, '92vw') + ' alt="' + self.escapeAttr(o.labels[i]) + '"' + (i ? '' : ' class="is-on"') + '>';
+        return '<img ' + self.source(s, '(max-width: 760px) 300px, 92vw') + ' alt="' + self.escapeAttr(o.labels[i]) + '"' + (i ? '' : ' class="is-on"') + '>';
       }).join('') + '</div><div class="options__list" role="group" aria-label="Design options">' + o.labels.map(function (l, i) {
         return '<button type="button" aria-pressed="' + !i + '">' + self.escapeHtml(l) + '</button>';
       }).join('') + '</div><figcaption class="project-page__caption">' + this.escapeHtml(o.caption) + '</figcaption></figure>';
@@ -372,7 +375,7 @@
       html += '<div class="container"><div class="about-page__intro">';
       html += '<div class="about-page__photo" id="about-photo">';
       if (about.photo) {
-        html += '<img ' + this.source(about.photo, '(max-width: 760px) 92vw, 48vw') + ' alt="Pen drawings by ' + this.escapeAttr(about.name) + '"' + this.buildFramingStyleAttr(about.photoFraming) + '>';
+        html += '<img ' + this.source(about.photo, '(max-width: 760px) 300px, 48vw') + ' alt="Pen drawings by ' + this.escapeAttr(about.name) + '"' + this.buildFramingStyleAttr(about.photoFraming) + '>';
       }
       html += '</div>';
       html += '<div class="about-page__bio">';
@@ -661,7 +664,7 @@
         var i = s.img = document.createElement('img'), f = 'assets/opening/' + s.o[1];
         i.alt = s.o[2];
         i.width = 2400; i.height = 1125;
-        i.sizes = '(max-width: 760px) 190vw, 100vw';
+        i.sizes = '(max-width: 760px) 500px, 100vw';
         i.srcset = f + '-s.webp 1500w, ' + f + '.webp ' + (s.o[1] === 'mycocycle' ? 3200 : 2400) + 'w';
         i.src = f + '-s.webp';
         box.appendChild(i);
@@ -669,6 +672,16 @@
       }
       return s.ready;
     }
+    // One short bar per project; the current one fills as its time runs
+    var bars = byId('opening-steps');
+    function mark(running) {
+      Array.prototype.forEach.call(bars.children, function (b, k) {
+        b.classList.remove('is-running');
+        b.setAttribute('aria-current', String(k === at));
+        if (k === at && running) { void b.offsetWidth; b.classList.add('is-running'); }
+      });
+    }
+
     var asked = 0;
     function show(n) {
       var mine = ++asked;
@@ -689,7 +702,9 @@
     }
     function wait() {
       clearTimeout(timer);
-      if (paused || !visible || document.hidden) return;
+      var running = !(paused || !visible || document.hidden);
+      mark(running);
+      if (!running) return;
       load((at + 1) % slides.length);
       timer = setTimeout(function () { show((at + 1) % slides.length); }, 7000);
     }
@@ -730,6 +745,14 @@
         slides = OPENING.map(function (o) { return { o: o, p: app.find(o[0]) }; }).filter(function (s) { return s.p; });
         if (!slides.length) return;
         started = true;
+        slides.forEach(function (o, n) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', 'Show ' + o.p.title);
+          b.innerHTML = '<i></i>';
+          b.addEventListener('click', function () { show(n); });
+          bars.appendChild(b);
+        });
         // each visit opens on a different project
         try { at = (+(localStorage.getItem('opening') || 0)) % slides.length || 0; localStorage.setItem('opening', at + 1); } catch (e) {}
         if (paused) pause.textContent = 'Play';

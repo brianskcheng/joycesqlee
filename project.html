@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // Leaving a page mid-transition is normal, not an error
+    addEventListener('unhandledrejection', function (e) { if (e.reason && /transition/i.test(e.reason.message)) e.preventDefault(); });
+  </script>
   <title>Project, Joyce Lee</title>
   <meta name="description" content="Architecture by Joyce Lee, Part II Architectural Assistant in Bristol. Seven projects from Bath, Siracusa, Frome, Oxford and Hong Kong.">
   <meta name="theme-color" content="#ffffff">

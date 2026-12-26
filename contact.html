@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // Leaving a page mid-transition is normal, not an error
+    addEventListener('unhandledrejection', function (e) { if (e.reason && /transition/i.test(e.reason.message)) e.preventDefault(); });
+  </script>
   <title>Contact Joyce Lee</title>
   <meta name="description" content="Email, phone and LinkedIn for Joyce Lee, Part II Architectural Assistant in Bristol.">
   <meta name="theme-color" content="#ffffff">
@@ -41,7 +45,7 @@
         <div><span>LinkedIn</span><a href="https://linkedin.com/in/syjoycelee2001" target="_blank" rel="noopener">syjoycelee2001</a></div>
       </div>
     </div>
-    <div class="contact-page__image"><img src="assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-l.webp" srcset="assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-s.webp 900w, assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-l.webp 2000w" sizes="(max-width: 760px) 92vw, 46vw" width="2181" height="2181" alt="Joyce's drawing of people gathered on a circular stone bench around a lemon tree"></div>
+    <div class="contact-page__image"><img src="assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-l.webp" srcset="assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-s.webp 900w, assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-l.webp 2000w" sizes="(max-width: 760px) 300px, 46vw" width="2181" height="2181" alt="Joyce's drawing of people gathered on a circular stone bench around a lemon tree"></div>
   </main>
 
   <footer class="footer container">

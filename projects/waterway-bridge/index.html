@@ -2,6 +2,10 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
+  <script>
+    // Leaving a page mid-transition is normal, not an error
+    addEventListener('unhandledrejection', function (e) { if (e.reason && /transition/i.test(e.reason.message)) e.preventDefault(); });
+  </script>
   <title>Waterway Bridge, Joyce Lee</title>
   <meta name="description" content="Dongguan Taiping Waterway Bridge Design Competition">
   <meta property="og:title" content="Waterway Bridge, Joyce Lee">
