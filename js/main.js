@@ -612,15 +612,20 @@
     if (el) el.style.viewTransitionName = 'lead';
     return el;
   }
+  // A page can load before its transition finishes; that is fine, not an error
+  function ignoreAbort(t) {
+    [t.ready, t.finished, t.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); });
+  }
   window.addEventListener('pageswap', function (e) {
-    if (!e.viewTransition || !e.activation) return;
-    e.viewTransition.ready.catch(function () {});
-    e.viewTransition.finished.catch(function () {});
+    if (!e.viewTransition) return;
+    ignoreAbort(e.viewTransition);
+    if (!e.activation) return;
     var to = slugIn(e.activation.entry.url), lead = document.querySelector('.project-page__lead');
     if (to) mark(to);
     else if (lead) lead.style.viewTransitionName = 'lead';
   });
   window.addEventListener('pagereveal', function (e) {
+    if (e.viewTransition) ignoreAbort(e.viewTransition);
     if (!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) return;
     var lead = document.querySelector('.project-page__lead');
     var el = lead || mark(slugIn(navigation.activation.from.url));
