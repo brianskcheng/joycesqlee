@@ -6,8 +6,7 @@
 (function () {
   'use strict';
 
-  // The drawing behind each project's picture. Shown by the cut line on a card and by
-  // the Drawings view. A new project without one here simply shows its picture.
+  // The drawing behind each project's picture. Shown by the Drawings view. A new project without one here simply shows its picture.
   // [file name starts with, how it sits in the frame, which part shows, paper colour]
   var DRAWINGS = {
     'mosaics-of-urban-giardino': ['section-bb', 'cover', '30% 50%'],
@@ -31,20 +30,16 @@
   };
   var SPARE_SKIES = ['#e9c46a', '#9cc3c0', '#e0a48b', '#b3c58c'];
 
-  /* The street: a cut-out drawing of each project on one ground line.
-     w, ih: file size. h: drawn height. g: where the ground falls in the file (0 top, 1 bottom).
-     land: the ground the walker follows [x, y]. sea: he takes the boat from here on. */
+  // Cut-out drawing used on the next-project panel. w, ih: file size. h: drawn height. g: ground line in the file.
   var STREET = {
-    'mosaics-of-urban-giardino': { img: 'mosaics', w: 2400, ih: 1350, h: 113, g: 0.64, soil: '#858584', land: [[0, 0.667], [0.78, 0.655], [0.83, 0.585], [1, 0.585]] },
-    'syraka': { img: 'syraka', w: 3200, ih: 1223, h: 80, g: 0.63, soil: '#925e40', land: [[0, 0.387], [0.11, 0.405], [0.3, 0.45], [0.36, 0.585], [0.44, 0.652], [0.835, 0.652], [0.87, 0.69], [1, 0.69]], sea: 0.86 },
-    'mycocycle-studio': { img: 'mycocycle', w: 2400, ih: 1376, h: 129, g: 0.785, soil: '#6f594b', land: [[0, 0.63], [0.085, 0.645], [0.13, 0.805], [0.9, 0.805], [0.96, 0.782], [1, 0.782]] },
-    'lucys-room': { img: 'lucys', w: 2188, ih: 713, h: 78, g: 0.665, soil: '#b5ae83', land: [[0, 0.665], [1, 0.665]] },
-    'south-west-campus': { img: 'campus-0', w: 2000, ih: 1142, h: 128, g: 0.71, soil: '#f1ece2', land: [[0, 0.71], [1, 0.71]] },
-    'residential-works': { img: 'residential', w: 2400, ih: 1679, h: 88, g: 0.56, soil: '#fcfcfc', land: [[0, 0.57], [1, 0.57]] },
-    'waterway-bridge': { img: 'bridge', w: 1722, ih: 1387, h: 118, g: 0.7, soil: '#3e443f', land: [[0, 0.71], [1, 0.71]], sea: 0 }
+    'mosaics-of-urban-giardino': { img: 'mosaics', w: 2400, ih: 1350, h: 113, g: 0.64, soil: '#858584' },
+    'syraka': { img: 'syraka', w: 3200, ih: 1223, h: 80, g: 0.63, soil: '#925e40' },
+    'mycocycle-studio': { img: 'mycocycle', w: 2400, ih: 1376, h: 129, g: 0.785, soil: '#6f594b' },
+    'lucys-room': { img: 'lucys', w: 2188, ih: 713, h: 78, g: 0.665, soil: '#b5ae83' },
+    'south-west-campus': { img: 'campus-0', w: 2000, ih: 1142, h: 128, g: 0.71, soil: '#f1ece2' },
+    'residential-works': { img: 'residential', w: 2400, ih: 1679, h: 88, g: 0.56, soil: '#fcfcfc' },
+    'waterway-bridge': { img: 'bridge', w: 1722, ih: 1387, h: 118, g: 0.7, soil: '#3e443f' }
   };
-  var BOAT = '<svg viewBox="0 0 120 44" aria-hidden="true"><path d="M4 14 34 22 60 2 86 22 116 14 94 42H26Z" fill="#fff" stroke="#241c19" stroke-width="3" stroke-linejoin="round"/><path d="M34 22 60 42 86 22" fill="none" stroke="#241c19" stroke-width="2"/></svg>';
-
   var images = {};
 
   function byId(id) { return document.getElementById(id); }
@@ -173,30 +168,15 @@
         card.setAttribute('data-slug', p.slug);
         card.innerHTML = '<div class="project-card__image">' +
           (p.thumbnail ? '<img ' + self.source(p.thumbnail, sizes) + ' alt=""' + (i > 1 ? ' loading="lazy"' : '') + self.buildFramingStyleAttr(p.thumbnailFraming) + '>' : '') +
-          (d ? '<img class="drawing" ' + self.source(d.src, dSizes) + ' alt="" loading="lazy" style="object-fit:' + d.fit + ';object-position:' + d.at + ';background:' + d.paper + '"><span class="cut"></span>' : '') +
+          (d ? '<img class="drawing" ' + self.source(d.src, dSizes) + ' alt="" loading="lazy" style="object-fit:' + d.fit + ';object-position:' + d.at + ';background:' + d.paper + '">' : '') +
           '</div><h3 class="project-card__title"></h3><p class="project-card__type"></p><p class="project-card__meta"></p>';
         card.querySelector('h3').textContent = p.title;
         card.querySelector('.project-card__type').textContent = p.type;
         card.querySelector('.project-card__meta').textContent = plain(p.cardMeta);
         grid.appendChild(card);
-        if (d) self.wireCut(card.querySelector('.project-card__image'));
       });
       this.wireViews();
-      if (!editing()) Strip.build(this);
-    },
-
-    // Move across a picture and it is cut like a section: the drawing shows behind the line
-    wireCut: function (frame) {
-      frame.addEventListener('pointermove', function (e) {
-        if (e.pointerType !== 'mouse' || editing() || byId('projects-grid').getAttribute('data-view') !== 'images') return;
-        var r = frame.getBoundingClientRect();
-        frame.classList.add('is-cut');
-        frame.style.setProperty('--cut', clamp((e.clientX - r.left) / r.width * 100, 0, 100) + '%');
-      });
-      frame.addEventListener('pointerleave', function () {
-        frame.classList.remove('is-cut');
-        frame.style.removeProperty('--cut');
-      });
+      if (!editing()) Opening.build(this);
     },
 
     wireViews: function () {
@@ -208,13 +188,7 @@
       }
       buttons.forEach(function (b) {
         b.onclick = function () {
-          var was = grid.getAttribute('data-view'), to = b.getAttribute('data-view');
-          if (was !== 'list' && to !== 'list' && was !== to) {
-            // one cut line travels across the whole page, left column then right (and back)
-            grid.setAttribute('data-sweep', to);
-            clearTimeout(grid.sweep);
-            grid.sweep = setTimeout(function () { grid.removeAttribute('data-sweep'); }, 900);
-          }
+          var to = b.getAttribute('data-view');
           show(to);
           try { sessionStorage.setItem('view', b.getAttribute('data-view')); } catch (e) {}
         };
@@ -269,8 +243,10 @@
         p.images.forEach(function (img, i) {
           if (img.type !== 'video' && !img.src) skip[i] = true;
           if (img.src && img.src === p.thumbnail) skip[i] = true;
-          if (p.compare && img.src === p.compare.before) swap[i] = self.compareHtml(p.compare);
-          if (p.compare && img.src === p.compare.after) skip[i] = true;
+          (p.compare || []).forEach(function (c) {
+            if (img.src && img.src === c.before) swap[i] = self.compareHtml(c);
+            if (img.src && img.src === c.after) skip[i] = true;
+          });
           if (p.options && p.options.images.indexOf(img.src) === 0) swap[i] = self.optionsHtml(p.options);
           else if (p.options && p.options.images.indexOf(img.src) > 0) skip[i] = true;
         });
@@ -324,11 +300,11 @@
     },
 
     compareHtml: function (c) {
-      return '<figure class="compare project-page__figure--tall"><div class="compare__frame"><img ' + this.source(c.after, '92vw') + ' alt="' + this.escapeAttr(c.labels[1]) + '" loading="lazy">' +
+      return '<figure class="compare project-page__figure--tall' + (c.ratio && c.ratio < 0.8 ? ' compare--upright' : '') + '"><div class="compare__frame" style="--x:' + (c.start || 50) + '%' + (c.ratio ? ';aspect-ratio:' + c.ratio.toFixed(4) : '') + (c.at ? ';--at:' + c.at : '') + '"><img ' + this.source(c.after, '92vw') + ' alt="' + this.escapeAttr(c.labels[1]) + '" loading="lazy">' +
         '<img class="compare__top" ' + this.source(c.before, '92vw') + ' alt="' + this.escapeAttr(c.labels[0]) + '" loading="lazy">' +
         '<span class="compare__tag compare__tag--a">' + this.escapeHtml(c.labels[0]) + '</span><span class="compare__tag compare__tag--b">' + this.escapeHtml(c.labels[1]) + '</span>' +
         '<div class="compare__line"></div>' +
-        '<input type="range" min="0" max="100" value="50" step="0.5" aria-label="' + this.escapeAttr(c.labels[0] + ' or ' + c.labels[1]) + '"></div>' +
+        '<input type="range" min="0" max="100" value="' + (c.start || 50) + '" step="0.5" aria-label="' + this.escapeAttr(c.labels[0] + ' or ' + c.labels[1]) + '"></div>' +
         '<figcaption class="project-page__caption">' + this.escapeHtml(c.caption) + '</figcaption></figure>';
     },
 
@@ -653,126 +629,76 @@
     e.viewTransition.finished.then(function () { if (el) el.style.viewTransitionName = ''; }).catch(function () {});
   });
 
-  // ---------- The street along the bottom of the screen ----------
-  // It keeps pace with the page: reach a project and the walker reaches its building
-  var Strip = (function () {
-    var box, track, walker, plots, total, W, H, stops, last, facing = 1, queued = false;
+  // ---------- The opening picture ----------
+  // One artwork at a time, changing slowly. It waits while you are looking at something else.
+  var OPENING = [ // [project, file, description]
+    ['mycocycle-studio', 'mycocycle', 'Section through MycoCycle Studio: people, robots and tree columns inside, mycelium in the soil below'],
+    ['syraka', 'syraka', 'Aerial drawing of Syraka 2075, Siracusa meeting the sea'],
+    ['mosaics-of-urban-giardino', 'mosaics', 'A gardener walking towards the lemon tree'],
+    ['lucys-room', 'lucys', 'People talking in the sensory garden'],
+    ['waterway-bridge', 'bridge', 'The bridge seen from above the river']
+  ];
+  var Opening = (function () {
+    var box = byId('opening');
+    if (!box) return { build: function () {} };
+    var title = byId('opening-title'), place = byId('opening-place'), pause = byId('opening-pause');
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var slides = [], at = 0, timer = 0, paused = still, visible = true, started = false;
 
-    function build(app) {
-      box = byId('street');
-      if (!box) return;
-      var first = !track;
-      box.innerHTML = '<div class="street__track"></div><div class="walker">' + BOAT + '<img src="assets/street/walker.webp" alt=""></div>';
-      track = box.firstChild;
-      walker = box.lastChild;
-      plots = app.data.projects.map(function (p) {
-        // a project added in the editor stands on the street as its own picture
-        var c = STREET[p.slug] || { src: p.thumbnail, w: 4, ih: 3, h: 44, g: 1, soil: '#8b8178', land: [[0, 1], [1, 1]] };
-        var a = document.createElement('a');
-        a.href = link(p.slug);
-        a.tabIndex = -1;
-        a.className = 'plot';
-        a.style.background = app.sky(p.slug);
-        a.innerHTML = '<i style="background:' + c.soil + '"></i>' + (c.img || c.src ? '<img src="' + (c.img ? 'assets/street/' + c.img + '.webp' : app.escapeAttr(app.full(c.src))) + '" alt="">' : '') + '<span></span>';
-        a.lastChild.textContent = p.title;
-        track.appendChild(a);
-        return { c: c, el: a, slug: p.slug };
-      });
-      layout();
-      if (first) {
-        window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
-        new ResizeObserver(layout).observe(byId('projects'));
+    function load(n) {
+      var s = slides[n];
+      if (!s.ready) {
+        var i = s.img = document.createElement('img'), f = 'assets/opening/' + s.o[1];
+        i.alt = s.o[2];
+        i.width = 2400; i.height = 1125;
+        i.sizes = '(max-width: 760px) 190vw, 100vw';
+        i.srcset = f + '-s.webp 1500w, ' + f + '.webp ' + (s.o[1] === 'mycocycle' ? 3200 : 2400) + 'w';
+        i.src = f + '-s.webp';
+        box.appendChild(i);
+        s.ready = i.decode().catch(function () {});
       }
+      return s.ready;
     }
-
-    function layout() {
-      W = box.clientWidth;
-      H = box.clientHeight;
-      if (!W) return;
-      var u = H * 1.62 / 100, x = 0;
-      plots.forEach(function (o, i) {
-        o.h = o.c.h * u;
-        o.w = o.h * o.c.w / o.c.ih;
-        if (i === plots.length - 1) o.w = Math.max(o.w, W * 0.3);
-        o.top = H * 0.8 - o.h * o.c.g;
-        o.x = x;
-        o.el.style.width = o.w + 'px';
-        var im = o.el.querySelector('img');
-        if (im) { im.style.height = o.h + 'px'; im.style.top = o.top + 'px'; }
-        o.el.firstChild.style.top = (o.top + o.h - 1) + 'px';
-        x += o.w;
+    function show(n) {
+      return load(n).then(function () {
+        at = n;
+        slides.forEach(function (s, k) {
+          if (!s.img) return;
+          s.img.classList.toggle('is-on', k === n);
+          s.img.setAttribute('aria-hidden', String(k !== n));
+        });
+        title.textContent = slides[n].p.title;
+        title.href = box.href = link(slides[n].p.slug);
+        place.textContent = plain(slides[n].p.cardMeta);
+        wait();
       });
-      total = x;
-      // where the page is when each project is in the middle of the screen
-      var mid = (innerHeight - H) / 2;
-      stops = plots.map(function (o) {
-        var card = document.querySelector('.project-card[data-slug="' + o.slug + '"]').getBoundingClientRect();
-        var half = card.width < W * 0.6 ? (card.left < W / 2 ? -0.22 : 0.22) * card.height : 0;
-        return [card.top + scrollY + card.height / 2 + half - mid, o.x + o.w * 0.5];
-      });
-      stops.unshift([stops[0][0] - innerHeight * 0.55, Math.min(40, W * 0.06)]);
-      stops.push([Math.max(stops[stops.length - 1][0] + innerHeight * 0.3, 1), total - Math.min(60, W * 0.1)]);
-      last = null;
-      draw();
     }
-
-    function draw() {
-      queued = false;
-      if (!total || !box.clientWidth) return;
-      var y = scrollY, i = 1, wx, gy = 0, sea = false;
-      while (i < stops.length - 1 && y > stops[i][0]) i++;
-      var a = stops[i - 1], b = stops[i];
-      wx = a[1] + (b[1] - a[1]) * clamp((y - a[0]) / (b[0] - a[0] || 1), 0, 1);
-      if (wx === last) return;
-      if (last !== null && Math.abs(wx - last) > 0.3) facing = wx > last ? 1 : -1;
-      last = wx;
-      var pan = clamp(wx - W * 0.42, 0, Math.max(0, total - W));
-      track.style.transform = 'translate3d(' + -pan + 'px,0,0)';
-      plots.forEach(function (o) {
-        var here = wx >= o.x && wx <= o.x + o.w;
-        o.el.classList.toggle('is-here', here);
-        if (!here) return;
-        // the name keeps to the left of the screen while you are at this building
-        o.el.lastChild.style.transform = 'translateX(' + Math.max(0, pan - o.x) + 'px)';
-        var f = (wx - o.x) / o.w, l = o.c.land, k = 1;
-        while (k < l.length - 1 && f > l[k][0]) k++;
-        gy = o.top + o.h * (l[k - 1][1] + (l[k][1] - l[k - 1][1]) * clamp((f - l[k - 1][0]) / (l[k][0] - l[k - 1][0]), 0, 1));
-        sea = o.c.sea !== undefined && f >= o.c.sea;
-      });
-      var s = still || sea ? 0 : Math.sin(wx / 5);
-      walker.classList.toggle('is-afloat', sea);
-      walker.style.transform = 'translate3d(' + (wx - pan) + 'px,' + gy + 'px,0) translate(-50%,-100%)';
-      walker.lastChild.style.transform = 'translateY(' + (sea ? -5 : -Math.abs(s) * 2) + 'px) rotate(' + s * 3 + 'deg) scaleX(' + facing + ')';
+    function wait() {
+      clearTimeout(timer);
+      if (paused || !visible || document.hidden) return;
+      load((at + 1) % slides.length);
+      timer = setTimeout(function () { show((at + 1) % slides.length); }, 7000);
     }
-    return { build: build };
-  })();
-
-  // ---------- The opening cut ----------
-  // The line comes in from the right once, to show what it does, and then it is yours
-  (function () {
-    var box = byId('cutaway');
-    if (!box) return;
-    var input = byId('cut'), rest = 54, mine = false;
-    function set(v) { box.style.setProperty('--x', v + '%'); }
-    input.addEventListener('input', function () { mine = true; set(input.value); });
-    input.addEventListener('pointerdown', function () { mine = true; });
-    set(rest);
-    var seen = false;
-    try { seen = sessionStorage.getItem('cut'); sessionStorage.setItem('cut', '1'); } catch (e) {}
-    if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    set(100);
-    var imgs = Array.prototype.map.call(box.querySelectorAll('img'), function (i) { return i.decode().catch(function () {}); });
-    Promise.all(imgs).then(function () {
-      var t0 = performance.now() + 500;
-      (function step(t) {
-        if (mine) return;
-        var k = clamp((t - t0) / 1500, 0, 1), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-        set(100 - (100 - rest) * e);
-        input.value = 100 - (100 - rest) * e;
-        if (k < 1) requestAnimationFrame(step);
-      })(performance.now());
+    pause.addEventListener('click', function () {
+      paused = !paused;
+      pause.textContent = paused ? 'Play' : 'Pause';
+      wait();
     });
+    document.addEventListener('visibilitychange', function () { if (started) wait(); });
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (started) wait(); }, { threshold: 0.3 }).observe(box);
+
+    return {
+      build: function (app) {
+        if (started) return;
+        slides = OPENING.map(function (o) { return { o: o, p: app.find(o[0]) }; }).filter(function (s) { return s.p; });
+        if (!slides.length) return;
+        started = true;
+        // each visit opens on a different project
+        try { at = (+(localStorage.getItem('opening') || 0)) % slides.length || 0; localStorage.setItem('opening', at + 1); } catch (e) {}
+        if (paused) pause.textContent = 'Play';
+        show(at);
+      }
+    };
   })();
 
   // ---------- Copy the email address ----------

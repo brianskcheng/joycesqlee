@@ -29,7 +29,7 @@ Reveal edit mode with `Ctrl+Shift+E` or `?admin` in the URL, then enter the edit
 
 Visitors get compressed copies in `assets/img`, listed in `data/images.json`. After adding images run `python3 scripts/build-images.py` (needs Pillow). Images uploaded in the editor work straight away without it, they are just heavier.
 
-Each project's picture has a drawing behind it (the cut line and the Drawings view). Which drawing is set in `DRAWINGS` at the top of `js/main.js`. The opening section cut uses `assets/hero-outside.webp` and `assets/hero-inside.webp`, both cropped from MycoCycle Studio.
+Each project's picture has a drawing behind it (the Drawings view). Which drawing is set in `DRAWINGS` at the top of `js/main.js`. The opening picture changes between five projects; they are listed in `OPENING` in `js/main.js`, with files in `assets/opening`. True pairs (elevation and section, existing and proposed) are set per project as `compare` in `data/projects.json`.
 
 ## Setup
 

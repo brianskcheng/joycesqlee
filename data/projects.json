@@ -467,15 +467,17 @@
         "mycocycle-studio",
         "lucys-room"
       ],
-      "compare": {
-        "before": "projects/syraka/masterplan-final-before-mpx55yjl.png",
-        "after": "projects/syraka/masterplan-final-review-mpx55hwd.png",
-        "labels": [
-          "Existing",
-          "Proposed"
-        ],
-        "caption": "Siracusa as it is and as the masterplan proposes. Drag to compare."
-      }
+      "compare": [
+        {
+          "before": "projects/syraka/masterplan-final-before-mpx55yjl.png",
+          "after": "projects/syraka/masterplan-final-review-mpx55hwd.png",
+          "labels": [
+            "Existing",
+            "Proposed"
+          ],
+          "caption": "Siracusa as it is and as the masterplan proposes. Drag to compare."
+        }
+      ]
     },
     {
       "slug": "mycocycle-studio",
@@ -768,6 +770,32 @@
       "relatedProjects": [
         "mycocycle-studio",
         "residential-works"
+      ],
+      "compare": [
+        {
+          "before": "projects/lucys-room/1-50-auditorium-elevation-cropped-mpy1ha0o.png",
+          "after": "projects/lucys-room/theatre-techincal-section-cropped-mpy1i3re.png",
+          "ratio": 0.6104166666666667,
+          "at": "100% 50%",
+          "start": 62,
+          "labels": [
+            "Elevation",
+            "Section"
+          ],
+          "caption": "The auditorium wall. Drag to cut through the facade: the ledges outside carry through to the section behind. Its form and ornamentation are inspired by a delicate music box."
+        },
+        {
+          "before": "projects/lucys-room/planter-facade-elevation-cropped-mpy1ksdx.png",
+          "after": "projects/lucys-room/cloister-techincal-section-cropped-mpy1lpsv.png",
+          "ratio": 0.52625,
+          "at": "62% 50%",
+          "start": 62,
+          "labels": [
+            "Elevation",
+            "Section"
+          ],
+          "caption": "The cloister and therapy rooms. A blue roof sits within a green roof, and a rain chain drains to the planters on the first floor."
+        }
       ]
     },
     {
