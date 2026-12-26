@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Joyce Lee</title>
   <meta name="description" content="Email, phone and LinkedIn for Joyce Lee, Part II Architectural Assistant in Bristol.">
-  <meta name="theme-color" content="#f2b33d">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Contact Joyce Lee">
   <meta property="og:description" content="Email, phone and LinkedIn for Joyce Lee, Part II Architectural Assistant in Bristol.">
   <meta property="og:image" content="https://joycesqlee.com/assets/og.jpg">
@@ -15,39 +15,47 @@
   <link rel="icon" href="assets/icon.png">
   <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="expect" href="#end" blocking="render">
 </head>
-<body>
+<body class="contact-body">
 
   <a class="skip" href="#main">Skip to content</a>
   <nav class="nav" aria-label="Main">
     <div class="nav__inner">
       <a href="index.html" class="nav__logo">Joyce Lee</a>
       <div class="nav__links">
-        <a href="index.html#projects">Projects</a>
+        <a href="index.html">Projects</a>
         <a href="about.html">About</a>
         <a href="contact.html" class="active" aria-current="page">Contact</a>
       </div>
     </div>
   </nav>
 
-  <section class="contact contact--page" id="main">
-    <div class="contact__text">
+  <main class="container contact-page" id="main">
+    <div class="contact-page__text">
       <h1>Get in touch</h1>
-      <p>Joyce is always glad to talk about architecture and design, new opportunities and collaborations.</p>
-      <div class="contact__lines">
-        <a href="mailto:joyce.y.s.lee@bath.edu">joyce.y.s.lee@bath.edu</a>
-        <a href="tel:+447789063939">07789 063 939</a>
-        <a href="https://linkedin.com/in/syjoycelee2001" target="_blank" rel="noopener">LinkedIn</a>
-        <button type="button" class="contact__copy" data-copy="joyce.y.s.lee@bath.edu">Copy email</button>
+      <p>I am always open to new opportunities, collaborations, and conversations about architecture and design.</p>
+      <div class="contact-page__lines">
+        <div><span>Email</span><a href="mailto:joyce.y.s.lee@bath.edu">joyce.y.s.lee@bath.edu</a><button type="button" data-copy="joyce.y.s.lee@bath.edu">Copy</button></div>
+        <div><span>Phone</span><a href="tel:+447789063939">07789 063 939</a></div>
+        <div><span>LinkedIn</span><a href="https://linkedin.com/in/syjoycelee2001" target="_blank" rel="noopener">syjoycelee2001</a></div>
       </div>
     </div>
-    <img class="contact__img" src="assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-s.webp" srcset="assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-s.webp 900w, assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-l.webp 2000w" sizes="(max-width: 760px) 100vw, 42vw" alt="Joyce's drawing of people gathered on a circular stone bench around a lemon tree">
-  </section>
-  <footer class="colophon">
-    <span>Joyce Lee &copy; 2026</span>
-    <span>All drawings, models and images from Joyce's projects</span>
+    <div class="contact-page__image"><img src="assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-l.webp" srcset="assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-s.webp 900w, assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-l.webp 2000w" sizes="(max-width: 760px) 92vw, 46vw" width="2181" height="2181" alt="Joyce's drawing of people gathered on a circular stone bench around a lemon tree"></div>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer__inner">
+      <p class="footer__practices">Previously at LWK + Partners, CaSA Architects and Wilkinson Eyre</p>
+      <div class="footer__contact">
+        <a href="mailto:joyce.y.s.lee@bath.edu">joyce.y.s.lee@bath.edu</a>
+        <a href="tel:+447789063939">07789 063 939</a>
+        <span style="padding-block:6px">Joyce Lee &copy; 2026</span>
+      </div>
+    </div>
   </footer>
 
   <script src="js/main.js"></script>
+  <div id="end"></div>
 </body>
 </html>

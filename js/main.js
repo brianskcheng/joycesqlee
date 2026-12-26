@@ -6,38 +6,19 @@
 (function () {
   'use strict';
 
-  // Each project's sky, sampled from its own drawings
-  var SKY = {
-    'mosaics-of-urban-giardino': '#f2b33d',
-    'syraka': '#86afd6',
-    'mycocycle-studio': '#ddafa6',
-    'lucys-room': '#bcaad6',
-    'south-west-campus': '#de7f62',
-    'residential-works': '#c6d39b',
-    'waterway-bridge': '#c4dde9'
+  // The drawing behind each project's picture. Shown by the cut line on a card and by
+  // the Drawings view. A new project without one here simply shows its picture.
+  // [file name starts with, how it sits in the frame, which part shows, paper colour]
+  var DRAWINGS = {
+    'mosaics-of-urban-giardino': ['section-bb', 'cover', '30% 50%'],
+    'syraka': ['masterplan-final-review', 'cover', '50% 50%'],
+    'mycocycle-studio': ['render-exterior', 'cover', '40% 50%'],
+    'lucys-room': ['long-section', 'cover', '50% 50%'],
+    'south-west-campus': ['elevation-void-bottom', 'contain', '50% 50%', '#efebe0'],
+    'residential-works': ['dower-cottage-elevation-1', 'contain', '50% 50%'],
+    'waterway-bridge': ['masterplan', 'cover', '50% 50%']
   };
-  var SPARE_SKIES = ['#e9c46a', '#9cc3c0', '#e0a48b', '#b3c58c'];
 
-  /* The street. Heights are in % of the screen height.
-     h: drawing height, g: where the ground line falls in the drawing (0 top, 1 bottom),
-     land: points the walker follows [x, y] as fractions of the drawing, sea: stretch of open water. */
-  var STREET = {
-    'mosaics-of-urban-giardino': { img: 'mosaics', w: 2400, ih: 1350, h: 113, g: 0.64, soil: '#858584', start: 0.35,
-      land: [[0, 0.667], [0.78, 0.655], [0.83, 0.585], [1, 0.585]] },
-    'syraka': { img: 'syraka', w: 3200, ih: 1223, h: 80, g: 0.63, soil: '#925e40',
-      land: [[0, 0.387], [0.11, 0.405], [0.3, 0.45], [0.36, 0.585], [0.44, 0.652], [0.835, 0.652], [0.87, 0.69], [1, 0.69]], sea: [0.86, 1] },
-    'mycocycle-studio': { img: 'mycocycle', w: 2400, ih: 1376, h: 129, g: 0.785, soil: '#6f594b',
-      land: [[0, 0.63], [0.085, 0.645], [0.13, 0.805], [0.9, 0.805], [0.96, 0.782], [1, 0.782]] },
-    'lucys-room': { img: 'lucys', w: 2188, ih: 713, h: 78, g: 0.665, soil: '#b5ae83', land: [[0, 0.665], [1, 0.665]] },
-    'south-west-campus': { img: 'campus-0', w: 2000, ih: 1142, h: 128, g: 0.71, soil: '#f1ece2', land: [[0, 0.71], [1, 0.71]],
-      tags: [[0.095, 0.186, 'Jockey Club Innovation Tower'], [0.283, 0.27, 'Blocks VA and VS']],
-      schemes: ['Void at the base', 'Stacked masses', 'Void at the centre', 'Void at the top', 'Massing follows circulation', 'Vertical foliage'] },
-    'residential-works': { img: 'residential', w: 2400, ih: 1679, h: 88, g: 0.56, soil: '#fcfcfc', land: [[0, 0.57], [1, 0.57]] },
-    'waterway-bridge': { img: 'bridge', w: 1722, ih: 1387, h: 118, g: 0.7, soil: '#3e443f', land: [[0, 0.71], [1, 0.71]], sea: [0, 1] }
-  };
-  var GROUND = 74; // the shared ground line, % of screen height
-
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var images = {};
 
   function byId(id) { return document.getElementById(id); }
@@ -49,8 +30,20 @@
   window.PortfolioApp = {
     data: null,
 
+    // Shows the last copy at once (so pages open without a blank), then checks for a newer one
     loadData: function () {
       var self = this;
+      var admin = window.location.search.indexOf('admin') !== -1;
+      var shown = null;
+      try {
+        var saved = !admin && JSON.parse(sessionStorage.getItem('works'));
+        if (saved) {
+          images = saved.images;
+          self.data = saved.data;
+          shown = JSON.stringify(saved);
+          self.render();
+        }
+      } catch (e) {}
       var get = function (url) {
         return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); });
       };
@@ -58,13 +51,17 @@
         get('./data/projects.json?v=' + Date.now()),
         get('./data/images.json').catch(function () { return {}; })
       ]).then(function (res) {
-        images = res[1];
-        self.data = res[0];
-        self.render();
+        var fresh = JSON.stringify({ data: res[0], images: res[1] });
+        if (fresh !== shown) {
+          images = res[1];
+          self.data = res[0];
+          self.render();
+          try { sessionStorage.setItem('works', fresh); } catch (e) {}
+        }
         return self.data;
       }).catch(function (err) {
         console.error(err);
-        self.showLoadError();
+        if (!self.data) self.showLoadError();
       });
     },
 
@@ -81,12 +78,6 @@
       this.renderHomepage();
       this.renderProjectPage();
       this.renderAboutPage();
-    },
-
-    sky: function (slug) {
-      if (SKY[slug]) return SKY[slug];
-      var i = this.data.projects.findIndex(function (p) { return p.slug === slug; });
-      return SPARE_SKIES[Math.max(i, 0) % SPARE_SKIES.length];
     },
 
     find: function (slug) {
@@ -115,31 +106,89 @@
       return m ? m.w / m.h : 4 / 3;
     },
 
+    drawingFor: function (p) {
+      var d = DRAWINGS[p.slug];
+      if (!d) return null;
+      var img = p.images.filter(function (i) { return i.src && i.src.split('/').pop().indexOf(d[0]) === 0; })[0];
+      return img ? { src: img.src, fit: d[1], at: d[2], paper: d[3] || '#fff' } : null;
+    },
+
     // ---------- Home ----------
     renderHomepage: function () {
       var grid = byId('projects-grid');
       if (!grid) return;
       var self = this;
       var site = this.data.site;
+      var list = this.data.projects;
       byId('site-title').textContent = site.title;
-      byId('site-subtitle').textContent = site.subtitle;
+      byId('site-subtitle').textContent = plain(site.subtitle);
       byId('site-tagline').textContent = site.tagline;
+      if (editing()) byId('site-subtitle').textContent = site.subtitle;
+      var years = list.map(function (p) { return +(/\b(20\d\d)\b/.exec(p.cardMeta) || [])[1]; }).filter(Boolean);
+      byId('project-count').textContent = list.length + ' projects' + (years.length ? ', ' + Math.min.apply(0, years) + '–' + Math.max.apply(0, years) : '');
 
       grid.innerHTML = '';
-      this.data.projects.forEach(function (p, i) {
+      list.forEach(function (p, i) {
+        var last = i === list.length - 1 && i % 2 === 0;
+        var sizes = '(max-width: 760px) 300px, ' + (last ? '92vw' : '46vw');
+        var d = self.drawingFor(p);
+        // a wide drawing is cropped by its frame, so ask for a file wide enough to stay sharp
+        var spread = d && d.fit === 'cover' && images[d.src] ? Math.max(1, images[d.src].w / images[d.src].h / (last ? 2.2 : 4 / 3)) : 1;
+        var dSizes = '(max-width: 760px) ' + Math.round(300 * spread) + 'px, ' + Math.round((last ? 92 : 46) * spread) + 'vw';
         var card = document.createElement('a');
         card.href = link(p.slug);
         card.className = 'project-card';
         card.setAttribute('data-slug', p.slug);
-        card.style.setProperty('--sky', self.sky(p.slug));
         card.innerHTML = '<div class="project-card__image">' +
-          (p.thumbnail ? '<img ' + self.source(p.thumbnail, '(max-width: 760px) 92vw, ' + (i % 7 < 4 ? '56vw' : '32vw')) + ' alt="" loading="lazy"' + self.buildFramingStyleAttr(p.thumbnailFraming) + '>' : '') +
-          '</div><h3 class="project-card__title"></h3><p class="project-card__meta"></p>';
+          (p.thumbnail ? '<img ' + self.source(p.thumbnail, sizes) + ' alt=""' + (i > 1 ? ' loading="lazy"' : '') + self.buildFramingStyleAttr(p.thumbnailFraming) + '>' : '') +
+          (d ? '<img class="drawing" ' + self.source(d.src, dSizes) + ' alt="" loading="lazy" style="object-fit:' + d.fit + ';object-position:' + d.at + ';background:' + d.paper + '"><span class="cut"></span>' : '') +
+          '</div><h3 class="project-card__title"></h3><p class="project-card__type"></p><p class="project-card__meta"></p>';
         card.querySelector('h3').textContent = p.title;
-        card.querySelector('p').textContent = plain(p.cardMeta);
+        card.querySelector('.project-card__type').textContent = p.type;
+        card.querySelector('.project-card__meta').textContent = plain(p.cardMeta);
         grid.appendChild(card);
+        if (d) self.wireCut(card.querySelector('.project-card__image'));
       });
-      if (!editing() && window.JoyceStreet) window.JoyceStreet.build(this);
+      this.wireViews();
+    },
+
+    // Move across a picture and it is cut like a section: the drawing shows behind the line
+    wireCut: function (frame) {
+      frame.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse' || editing() || byId('projects-grid').getAttribute('data-view') !== 'images') return;
+        var r = frame.getBoundingClientRect();
+        frame.classList.add('is-cut');
+        frame.style.setProperty('--cut', clamp((e.clientX - r.left) / r.width * 100, 0, 100) + '%');
+      });
+      frame.addEventListener('pointerleave', function () {
+        frame.classList.remove('is-cut');
+        frame.style.removeProperty('--cut');
+      });
+    },
+
+    wireViews: function () {
+      var grid = byId('projects-grid');
+      var buttons = document.querySelectorAll('.views [data-view]');
+      function show(v) {
+        grid.setAttribute('data-view', v);
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === v)); });
+      }
+      buttons.forEach(function (b) {
+        b.onclick = function () {
+          var was = grid.getAttribute('data-view'), to = b.getAttribute('data-view');
+          if (was !== 'list' && to !== 'list' && was !== to) {
+            // one cut line travels across the whole page, left column then right (and back)
+            grid.setAttribute('data-sweep', to);
+            clearTimeout(grid.sweep);
+            grid.sweep = setTimeout(function () { grid.removeAttribute('data-sweep'); }, 900);
+          }
+          show(to);
+          try { sessionStorage.setItem('view', b.getAttribute('data-view')); } catch (e) {}
+        };
+      });
+      var v = 'images';
+      try { v = sessionStorage.getItem('view') || v; } catch (e) {}
+      show(editing() ? 'images' : v);
     },
 
     // ---------- Project ----------
@@ -150,41 +199,43 @@
       var slug = window.previewSlug || new URLSearchParams(window.location.search).get('slug');
       var p = slug && this.find(slug);
       if (!p) {
-        box.innerHTML = '<div class="notice"><h1>No project here</h1><p>That link does not match a project. <a href="index.html#projects">See all projects</a></p></div>';
+        box.innerHTML = '<div class="container notice"><h1>No project here</h1><p>That link does not match a project. <a href="index.html#projects">See all projects</a></p></div>';
         return;
       }
       if (!window.previewSlug) document.title = p.title + ', Joyce Lee';
-      var root = byId('project-page') || document.body;
-      root.style.setProperty('--sky', this.sky(p.slug));
       var esc = this.escapeHtml.bind(this);
+      this.gallery = p.images.filter(function (i) { return i.src; }).map(function (i) { return { src: i.src, caption: i.caption || '' }; });
+      var lead = p.images.filter(function (i) { return i.src && i.src === p.thumbnail; })[0];
+      var inSet = this.gallery.some(function (g) { return g.src === p.thumbnail; });
+      if (p.thumbnail && !inSet) this.gallery.unshift({ src: p.thumbnail, caption: p.title });
 
-      var heroIndex = p.images.findIndex(function (i) { return i.src && i.src === p.thumbnail; });
-      var hero = heroIndex > -1 ? p.images[heroIndex] : null;
-      this.gallery = [];
-
-      var html = '<header class="project-page__field"><div class="container">' +
-        '<h1 class="project-page__title">' + esc(p.title) + '</h1>' +
-        '<p class="project-page__type">' + esc(p.type) + '</p>';
-      if (p.thumbnail) {
-        html += '<figure class="project-page__hero">' +
-          this.zoomable(p.thumbnail, hero ? hero.caption : p.title, '100vw', '', ' fetchpriority="high"') +
-          (hero && hero.caption ? '<figcaption class="project-page__caption">' + esc(hero.caption) + '</figcaption>' : '') + '</figure>';
-      }
-      html += '</div></header><div class="container"><div class="project-page__header"><div>';
+      var html = '<div class="container"><a class="project-page__back" href="index.html#projects">All projects</a>' +
+        '<header class="project-page__head"><h1 class="project-page__title">' + esc(p.title) + '</h1>' +
+        '<p class="project-page__type">' + esc(p.type) + '</p></header>';
+      if (p.thumbnail) html += '<div class="project-page__lead">' + this.zoomable(p.thumbnail, lead && lead.caption || p.title, '92vw', '', ' fetchpriority="high"') + '</div>' +
+        (lead && lead.caption && !editing() ? '<p class="project-page__caption">' + esc(lead.caption) + '</p>' : '');
+      html += '<div class="project-page__header"><div class="project-page__text">';
       p.descriptions.forEach(function (d) { html += '<p class="project-page__description">' + d + '</p>'; });
       html += '</div><div class="project-page__meta">';
       p.meta.forEach(function (m) {
         html += '<div class="project-page__meta-item"><span class="label">' + esc(m.label) + '</span><span>' + esc(m.value) + '</span></div>';
       });
-      html += '</div></div><div class="project-page__images">';
+      html += '</div></div>';
 
-      // Visitors get the before/after slider and option picker in place of the loose images
+      html += '<div class="views" id="set"><span class="views__count">' + this.gallery.length + ' drawings and images</span><div class="views__set" role="group" aria-label="View">' +
+        '<button type="button" aria-pressed="true" data-set="full">Full size</button><button type="button" aria-pressed="false" data-set="overview">Overview</button></div></div>' +
+        '<div class="sheets">' + this.gallery.map(function (g, i) {
+          var m = images[g.src];
+          return '<button type="button" data-zoom="' + i + '" style="--r:' + (m ? m.w / m.h : 1.33).toFixed(3) + '" aria-label="Enlarge: ' + self.escapeAttr(g.caption || 'drawing') + '"><img ' + self.source(g.src, '240px') + ' alt="" loading="lazy"></button>';
+        }).join('') + '</div><div class="project-page__images">';
+
+      // Visitors get the slider and the option picker in place of the loose images
       var skip = {};
       var swap = {};
       if (!editing()) {
-        if (hero) skip[heroIndex] = true;
         p.images.forEach(function (img, i) {
           if (img.type !== 'video' && !img.src) skip[i] = true;
+          if (img.src && img.src === p.thumbnail) skip[i] = true;
           if (p.compare && img.src === p.compare.before) swap[i] = self.compareHtml(p.compare);
           if (p.compare && img.src === p.compare.after) skip[i] = true;
           if (p.options && p.options.images.indexOf(img.src) === 0) swap[i] = self.optionsHtml(p.options);
@@ -203,18 +254,18 @@
           html += this.buildImageHtml(a.img, false, a.i);
         }
       }
-      html += '</div></div>';
+      html += '</div>';
 
       var at = this.data.projects.indexOf(p);
       var next = this.data.projects[(at + 1) % this.data.projects.length];
-      html += '<a class="next" href="' + link(next.slug) + '" style="--sky:' + this.sky(next.slug) + '"><div><p>Next project</p><div style="padding:0;gap:14px"><h2>' + esc(next.title) + '</h2><p>' + esc(plain(next.cardMeta)) + '</p></div></div>' +
-        (next.thumbnail ? '<img ' + this.source(next.thumbnail, '(max-width: 760px) 100vw, 50vw') + ' alt="" loading="lazy">' : '') + '</a>';
+      html += '<a class="next" href="' + link(next.slug) + '" data-slug="' + next.slug + '"><div class="next__text"><p>Next project</p><h2>' + esc(next.title) + '</h2><p>' + esc(plain(next.cardMeta)) + '</p></div>' +
+        (next.thumbnail ? '<div class="next__image"><img ' + this.source(next.thumbnail, '(max-width: 760px) 92vw, 32vw') + ' alt="" loading="lazy"></div>' : '') + '</a></div>';
       box.innerHTML = html;
       this.wireProject(box);
     },
 
     zoomable: function (src, caption, sizes, style, extra) {
-      var n = this.gallery.push({ src: src, caption: caption || '' }) - 1;
+      var n = this.gallery.findIndex(function (g) { return g.src === src; });
       return '<button type="button" class="zoom" data-zoom="' + n + '" aria-label="Enlarge: ' + this.escapeAttr(caption || 'drawing') + '"><img ' + this.source(src, sizes) + ' alt="' + this.escapeAttr(caption) + '"' + (style ? ' style="' + style + '"' : '') + (extra || ' loading="lazy"') + '></button>';
     },
 
@@ -233,15 +284,15 @@
       var fit = img.fit || (img.aspectRatio === 'original' ? 'contain' : 'cover');
       return open + (tall ? ' project-page__figure--tall' : '') + '" data-image-index="' + index + '" style="--r:' + r.toFixed(4) + '">' +
         '<div class="project-page__image" style="aspect-ratio:' + r.toFixed(4) + '">' +
-        (img.src ? this.zoomable(img.src, img.caption, isHalf ? '(max-width: 760px) 92vw, 48vw' : '92vw', 'object-fit:' + fit + ';object-position:' + this.escapeAttr(img.focal || '50% 50%')) : '<span>' + this.escapeHtml(img.caption) + '</span>') +
+        (img.src ? this.zoomable(img.src, img.caption, isHalf ? '(max-width: 760px) 300px, 48vw' : '(max-width: 760px) 440px, 92vw', 'object-fit:' + fit + ';object-position:' + this.escapeAttr(img.focal || '50% 50%')) : '<span>' + this.escapeHtml(img.caption) + '</span>') +
         '</div>' + cap + '</figure>';
     },
 
     compareHtml: function (c) {
       return '<figure class="compare project-page__figure--tall"><div class="compare__frame"><img ' + this.source(c.after, '92vw') + ' alt="' + this.escapeAttr(c.labels[1]) + '" loading="lazy">' +
         '<img class="compare__top" ' + this.source(c.before, '92vw') + ' alt="' + this.escapeAttr(c.labels[0]) + '" loading="lazy">' +
-        '<span class="compare__tag">' + this.escapeHtml(c.labels[0]) + '</span><span class="compare__tag">' + this.escapeHtml(c.labels[1]) + '</span>' +
-        '<div class="compare__grip" aria-hidden="true"><svg width="30" height="16" viewBox="0 0 30 16" fill="none" stroke="#241c19" stroke-width="2"><path d="M9 1 2 8l7 7M21 1l7 7-7 7"/></svg></div>' +
+        '<span class="compare__tag compare__tag--a">' + this.escapeHtml(c.labels[0]) + '</span><span class="compare__tag compare__tag--b">' + this.escapeHtml(c.labels[1]) + '</span>' +
+        '<div class="compare__line"></div>' +
         '<input type="range" min="0" max="100" value="50" step="0.5" aria-label="' + this.escapeAttr(c.labels[0] + ' or ' + c.labels[1]) + '"></div>' +
         '<figcaption class="project-page__caption">' + this.escapeHtml(c.caption) + '</figcaption></figure>';
     },
@@ -257,6 +308,14 @@
 
     wireProject: function (box) {
       var gallery = this.gallery;
+      var root = box.firstElementChild;
+      var sets = box.querySelectorAll('[data-set]');
+      sets.forEach(function (b) {
+        b.addEventListener('click', function () {
+          root.classList.toggle('is-overview', b.getAttribute('data-set') === 'overview');
+          sets.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        });
+      });
       box.querySelectorAll('[data-zoom]').forEach(function (b) {
         b.addEventListener('click', function () { if (!editing()) Viewer.open(gallery, +b.getAttribute('data-zoom'), b); });
       });
@@ -294,7 +353,7 @@
       var about = this.data.about;
       var html = '';
 
-      html += '<div class="about-page__field"><div class="container about-page__intro">';
+      html += '<div class="container"><div class="about-page__intro">';
       html += '<div class="about-page__photo" id="about-photo">';
       if (about.photo) {
         html += '<img ' + this.source(about.photo, '(max-width: 760px) 92vw, 48vw') + ' alt="Pen drawings by ' + this.escapeAttr(about.name) + '"' + this.buildFramingStyleAttr(about.photoFraming) + '>';
@@ -311,7 +370,7 @@
         var linkedinUrl = about.linkedin.replace(/^https?:\/\//, '');
         html += '<a href="https://' + this.escapeHtml(linkedinUrl) + '" id="about-linkedin" target="_blank" rel="noopener">' + this.escapeHtml(about.linkedin) + '</a>';
       }
-      html += '</div></div></div></div><div class="container">';
+      html += '</div></div></div>';
 
       var self = this;
       (about.sections || []).forEach(function (section, sIdx) {
@@ -448,6 +507,7 @@
       pic.src = window.PortfolioApp.full(list[at].src);
       pic.alt = list[at].caption;
       text.textContent = list[at].caption;
+      dlg.querySelector('.viewer__count').textContent = (at + 1) + ' of ' + list.length;
       apply();
     }
     function local(e) {
@@ -457,8 +517,10 @@
     function make() {
       dlg = document.createElement('dialog');
       dlg.className = 'viewer';
+      dlg.tabIndex = -1;
+      dlg.autofocus = true;
       dlg.setAttribute('aria-label', 'Drawing viewer');
-      dlg.innerHTML = '<div class="viewer__pane"><img alt="" draggable="false"></div><div class="viewer__bar"><p aria-live="polite"></p><button type="button" data-v="zoom">Zoom in</button><button type="button" data-v="prev">Previous</button><button type="button" data-v="next">Next</button><button type="button" data-v="close">Close</button></div>';
+      dlg.innerHTML = '<div class="viewer__pane"><img alt="" draggable="false"></div><div class="viewer__bar"><span class="viewer__count"></span><p class="viewer__caption" aria-live="polite" tabindex="-1"></p><button type="button" data-v="zoom">Zoom in</button><button type="button" data-v="prev">Previous</button><button type="button" data-v="next">Next</button><button type="button" data-v="close">Close</button></div>';
       document.body.appendChild(dlg);
       pane = dlg.querySelector('.viewer__pane');
       pic = dlg.querySelector('img');
@@ -531,289 +593,34 @@
     };
   })();
 
-  // ---------- The street ----------
-  window.JoyceStreet = (function () {
-    var street = byId('street');
-    if (!street) return null;
-    var stage = street.querySelector('.stage');
-    var track, walker, bar, app;
-    var plots = [];
-    var W, H, intro, total, pace, unit, firstStart;
-    var last = -1, facing = 1, drag = null, suppress = false, gliding = 0, queued = false;
-
-    function terrain(p, f) {
-      var l = p.cfg.land;
-      for (var i = 1; i < l.length; i++) {
-        if (f <= l[i][0]) {
-          var t = (f - l[i - 1][0]) / (l[i][0] - l[i - 1][0]);
-          return l[i - 1][1] + (l[i][1] - l[i - 1][1]) * t;
-        }
-      }
-      return l[l.length - 1][1];
-    }
-
-    function build(portfolio) {
-      app = portfolio;
-      var esc = app.escapeHtml.bind(app);
-      stage.querySelectorAll('.track, .walker, .scalebar').forEach(function (e) { e.remove(); });
-      plots = app.data.projects.map(function (p) {
-        var cfg = STREET[p.slug];
-        if (!cfg) {
-          // A project added in the editor stands on the street as its own picture
-          cfg = { src: p.thumbnail, w: 4, ih: 3, h: 44, g: 1, soil: '#8b8178', land: [[0, 1], [1, 1]] };
-        }
-        return { p: p, cfg: cfg, sky: app.sky(p.slug) };
-      });
-      track = document.createElement('div');
-      track.className = 'track';
-      var html = '<div class="intro"><h1 class="intro__name">Joyce Lee</h1><div class="intro__soil"></div><div class="intro__text"></div></div>';
-      plots.forEach(function (o, i) {
-        var c = o.cfg, eager = i < 2 ? '' : ' fetchpriority="low"', pic;
-        var file = function (n) { return 'src="assets/street/' + n + '.webp" srcset="assets/street/' + n + '-s.webp 1300w, assets/street/' + n + '.webp ' + c.w + 'w" sizes="' + (window.innerWidth < 760 ? '430px' : Math.round(c.h / 100 * window.innerHeight * c.w / c.ih) + 'px') + '"'; };
-        if (c.schemes) pic = c.schemes.map(function (s, n) { return '<img class="plot__img' + (n ? '' : ' is-on') + '" data-scheme="' + n + '" ' + file('campus-' + n) + ' alt=""' + eager + '>'; }).join('') + c.tags.map(function (t) { return '<p class="plot__tag">' + t[2] + '</p>'; }).join('') + '<p class="plot__tag plot__scheme"></p>';
-        else if (c.img) pic = '<img class="plot__img" ' + file(c.img) + ' alt=""' + eager + '>';
-        else pic = c.src ? '<img class="plot__img" src="' + esc(app.full(c.src)) + '" alt="">' : '';
-        html += '<section class="plot" data-i="' + i + '"><div class="plot__soil" style="background:' + c.soil + '"></div>' + pic +
-          '<div class="plot__label"><h2 class="plot__title"><a href="' + link(o.p.slug) + '">' + esc(o.p.title) + '</a></h2><p class="plot__type">' + esc(o.p.type) + '<br>' + esc(plain(o.p.cardMeta)) + '</p>' +
-          '<a class="plot__open" href="' + link(o.p.slug) + '" tabindex="-1" aria-hidden="true">Open project</a></div></section>';
-      });
-      track.innerHTML = html;
-      track.querySelector('.intro__text').innerHTML = '<p>' + esc(app.data.about.title) + ', Bristol.</p><p>Keep scrolling to walk through ' + (['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][plots.length] || plots.length) + ' projects, or <a href="#projects">see them all at once</a>.</p>';
-      walker = document.createElement('div');
-      walker.className = 'walker';
-      walker.innerHTML = '<svg viewBox="0 0 120 44" aria-hidden="true"><path d="M4 14 34 22 60 2 86 22 116 14 94 42H26Z" fill="#fff" stroke="#8a4a4a" stroke-width="2.2" stroke-linejoin="round"/><path d="M34 22 60 42 86 22" fill="none" stroke="#8a4a4a" stroke-width="1.4"/></svg><img src="assets/street/walker.webp" alt="">';
-      bar = document.createElement('nav');
-      bar.className = 'scalebar';
-      bar.setAttribute('aria-label', 'Jump to a project');
-      bar.innerHTML = plots.map(function (o) { return '<button type="button" aria-label="' + app.escapeAttr(o.p.title) + '"><i></i><span>' + esc(o.p.title) + '</span></button>'; }).join('');
-      stage.append(track, walker, bar);
-      intro = track.querySelector('.intro');
-      track.querySelectorAll('.plot').forEach(function (el, i) {
-        var o = plots[i];
-        o.el = el;
-        o.label = el.querySelector('.plot__label');
-        o.imgs = el.querySelectorAll('.plot__img');
-        o.scheme = el.querySelector('.plot__scheme');
-        o.btn = bar.children[i];
-        o.fill = o.btn.firstChild;
-        o.btn.addEventListener('click', function () { go(i, !reduced); });
-        el.addEventListener('click', function (e) {
-          if (suppress || e.target.closest('a')) return;
-          var a = document.createElement('a');
-          a.href = link(o.p.slug);
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-        });
-        el.addEventListener('focusin', function () {
-          stage.scrollLeft = 0;
-          track.scrollLeft = 0;
-          if (el.matches(':focus-within') && document.activeElement.matches(':focus-visible')) go(i, false);
-        });
-      });
-      layout();
-      if (!placed) { placed = true; place(); if (document.fonts) document.fonts.ready.then(place); }
-    }
-
-    // The street gets its length from the data, so put people back where they
-    // were (Back button) or where the link pointed (#projects) once it exists
-    var placed = false, touched = false;
-    function place() {
-      if (touched) return;
-      var nav = performance.getEntriesByType('navigation')[0], y = null;
-      try { y = sessionStorage.getItem('streetScroll'); } catch (e) {}
-      if (nav && nav.type === 'back_forward' && y) window.scrollTo(0, +y);
-      else if (location.hash === '#projects') byId('projects').scrollIntoView();
-    }
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { window.addEventListener(t, function () { touched = true; }, { passive: true }); });
-    window.addEventListener('pagehide', function () { try { sessionStorage.setItem('streetScroll', window.scrollY); } catch (e) {} });
-
-    function layout() {
-      if (!track) return;
-      W = stage.clientWidth;
-      H = stage.clientHeight;
-      if (!W || !H) return;
-      unit = W < 760 ? 0.62 : W < 1100 ? 0.8 : 1;
-      var iw = W < 760 ? W * 0.42 : W * 0.4;
-      intro.style.width = iw + 'px';
-      var x = iw;
-      plots.forEach(function (o, i) {
-        var c = o.cfg;
-        o.h = c.h / 100 * H * unit;
-        // the bridge view always fills the sky
-        if (c.img === 'bridge') o.h = Math.max(o.h, GROUND / 100 * H / c.g, H);
-        o.w = o.h * c.w / c.ih;
-        if (i === plots.length - 1) o.w = Math.max(c.img === 'bridge' ? Math.min(o.w, W * 1.35) : o.w, W);
-        o.top = GROUND / 100 * H - o.h * c.g;
-        o.x = x;
-        o.el.style.width = o.w + 'px';
-        o.imgs.forEach(function (im) {
-          im.style.top = o.top + 'px';
-          im.style.height = o.h + 'px';
-          im.style.objectFit = 'cover';
-          im.style.objectPosition = c.img === 'bridge' ? '38% 50%' : '';
-        });
-        o.el.querySelector('.plot__soil').style.top = (o.top + o.h - 2) + 'px';
-        if (o.scheme) {
-          o.el.querySelectorAll('.plot__tag').forEach(function (el, n) {
-            var t = c.tags[n] || [0.574, 0.358];
-            el.style.cssText = 'left:' + o.w * t[0] + 'px;width:' + o.w * t[1] + 'px;top:' + (o.top + o.h * 0.795) + 'px';
-          });
-        }
-        o.lw = o.label.offsetWidth;
-        x += o.w;
-      });
-      total = x;
-      var first = plots[0];
-      var ground = first.top + first.h * first.cfg.land[0][1];
-      var soil = track.querySelector('.intro__soil');
-      soil.style.top = ground + 'px';
-      soil.style.backgroundSize = first.w + 'px auto';
-      if (first.cfg.img !== 'mosaics') { soil.style.background = first.cfg.soil; }
-      track.querySelector('.intro__text').style.top = '';
-      var name = track.querySelector('.intro__name');
-      track.querySelector('.intro__text').style.top = (name.offsetTop + name.offsetHeight + H * (W < 760 || H < 520 ? 0.015 : 0.045)) + 'px';
-      // the first title waits until the name has room
-      firstStart = Math.max(first.w * (first.cfg.start || 0), name.offsetLeft + name.offsetWidth - first.x + W * 0.02);
-      pace = W < 760 ? 1.5 : 1.7;
-      street.style.height = Math.round((total - W) / pace + H) + 'px';
-      last = -1;
-      draw();
-    }
-
-    function mix(a, b, t) {
-      var p = function (h, i) { return parseInt(h.substr(i, 2), 16); };
-      return 'rgb(' + [1, 3, 5].map(function (i) { return Math.round(p(a, i) + (p(b, i) - p(a, i)) * t); }).join(',') + ')';
-    }
-
-    function draw() {
-      queued = false;
-      if (!total) return;
-      if (!street.offsetHeight) { document.querySelector('.nav').classList.remove('is-away'); return; }
-      var top = -street.getBoundingClientRect().top;
-      var X = clamp(top * pace, 0, total - W);
-      document.querySelector('.nav').classList.toggle('is-away', top > street.offsetHeight - H * 0.5);
-      if (X === last) return;
-      if (last >= 0 && Math.abs(X - last) > 0.5) facing = X > last ? 1 : -1;
-      last = X;
-      track.style.transform = 'translate3d(' + -X + 'px,0,0)';
-
-      // sky: blend across each boundary as it crosses the middle of the screen
-      var mid = X + W / 2, sky = plots[0].sky, now = 0, i, o;
-      for (i = 0; i < plots.length; i++) if (mid >= plots[i].x) now = i;
-      sky = plots[now].sky;
-      for (i = 1; i < plots.length; i++) {
-        var d = (mid - plots[i].x) / (W * 0.45);
-        if (Math.abs(d) < 1) sky = mix(plots[i - 1].sky, plots[i].sky, (d + 1) / 2);
-      }
-      stage.style.background = sky;
-
-      // the walker keeps to one side of the screen and follows the ground
-      var sx = W * (W < 760 ? 0.2 : 0.16);
-      var end = clamp((X - (total - W) + W * 0.5) / (W * 0.5), 0, 1);
-      sx += end * W * 0.14;
-      var wx = X + sx, y, sea = false;
-      if (wx < plots[0].x) y = plots[0].top + plots[0].h * plots[0].cfg.land[0][1];
-      for (i = 0; i < plots.length; i++) {
-        o = plots[i];
-        if (wx >= o.x && wx <= o.x + o.w) {
-          var f = (wx - o.x) / o.w;
-          y = o.top + o.h * terrain(o, f);
-          sea = !!(o.cfg.sea && f >= o.cfg.sea[0]);
-        }
-        // names stay beside you while you pass
-        var from = i === 0 ? firstStart : 0;
-        o.label.style.transform = 'translate3d(' + clamp(X - o.x, from, Math.max(from, o.w - o.lw)) + 'px,0,0)';
-        o.fill.style.transform = 'scaleX(' + clamp((mid - o.x) / o.w, 0, 1) + ')';
-        if (i === now) o.btn.setAttribute('aria-current', 'true'); else o.btn.removeAttribute('aria-current');
-        if (o.scheme) {
-          // walking past flips through the competing schemes
-          var n = clamp(Math.floor((X + W * 0.75 - o.x - o.w * 0.45) / (o.w * 0.55) * 6), 0, 5);
-          if (n !== o.n) {
-            o.n = n;
-            o.imgs.forEach(function (im, j) { im.classList.toggle('is-on', j === n); });
-            o.scheme.textContent = o.cfg.schemes[n];
-          }
-        }
-      }
-      var step = reduced ? 0 : Math.sin(X / 17);
-      walker.classList.toggle('is-afloat', sea);
-      walker.style.transform = 'translate3d(' + sx + 'px,' + y + 'px,0) translate(-50%,-100%)';
-      walker.lastChild.style.transform = sea
-        ? 'translateY(-1vh) scaleX(' + facing + ')'
-        : 'translateY(' + -Math.abs(step) * 5 + 'px) rotate(' + step * 2.5 + 'deg) scaleX(' + facing + ')';
-    }
-
-    function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
-
-    function go(i, smooth) {
-      gliding++; // stop any leftover swipe momentum
-      var o = plots[i];
-      var X = i === 0 ? o.x + o.w * 0.2 : o.x + Math.min(W * 0.04, 40);
-      window.scrollTo({ top: street.offsetTop + X / pace, behavior: smooth ? 'smooth' : 'auto' });
-    }
-
-    // Swipe or drag sideways
-    stage.addEventListener('pointerdown', function (e) {
-      if (e.button || e.target.closest('.scalebar')) return;
-      drag = { x: e.clientX, x0: e.clientX, v: 0, t: e.timeStamp, id: e.pointerId };
-      suppress = false;
-    });
-    window.addEventListener('pointermove', function (e) {
-      if (!drag || e.pointerId !== drag.id) return;
-      var dx = e.clientX - drag.x;
-      if (Math.abs(e.clientX - drag.x0) > 7) suppress = true;
-      drag.v = dx / Math.max(1, e.timeStamp - drag.t);
-      drag.t = e.timeStamp;
-      drag.x = e.clientX;
-      window.scrollBy(0, -dx / pace);
-    });
-    window.addEventListener('pointerup', function () {
-      if (!drag) return;
-      setTimeout(function () { suppress = false; }, 0); // only swallow the click that ends this drag
-      var v = clamp(drag.v * 16, -45, 45), mine = ++gliding;
-      drag = null;
-      if (reduced) return;
-      (function glide() {
-        if (Math.abs(v) < 0.5 || drag || mine !== gliding) return;
-        window.scrollBy(0, -v / pace);
-        v *= 0.94;
-        requestAnimationFrame(glide);
-      })();
-    });
-    window.addEventListener('pointercancel', function () { drag = null; });
-    stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    stage.addEventListener('click', function (e) { if (suppress) { e.preventDefault(); e.stopPropagation(); } }, true);
-    stage.addEventListener('wheel', function (e) {
-      gliding++;
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); window.scrollBy(0, e.deltaX / pace); }
-    }, { passive: false });
-    document.addEventListener('keydown', function (e) {
-      if ((e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || e.metaKey || e.ctrlKey || e.altKey || editing() || document.querySelector('dialog[open]')) return;
-      if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || !plots.length || !street.offsetParent && !street.offsetHeight) return;
-      var r = street.getBoundingClientRect();
-      if (r.bottom < H * 0.6) return;
-      e.preventDefault();
-      var mid = last + W / 2, now = -1;
-      plots.forEach(function (o, i) { if (mid >= o.x) now = i; });
-      if (last < 5) now = -1;
-      if (e.key === 'ArrowRight') { if (now < plots.length - 1) go(now + 1, !reduced); }
-      else if (now > 0) go(now - 1, !reduced);
-      else window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-    });
-    window.addEventListener('scroll', ask, { passive: true });
-    new ResizeObserver(function () { layout(); }).observe(stage);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-
-    return { build: build, layout: layout };
-  })();
+  // ---------- Moving between pages ----------
+  // The picture you click becomes the lead picture of its project, and goes back to its card
+  function slugIn(url) { return url ? new URL(url).searchParams.get('slug') : null; }
+  function mark(slug) {
+    var el = document.querySelector('.project-card[data-slug="' + slug + '"] .project-card__image, .next[data-slug="' + slug + '"] .next__image');
+    if (el) el.style.viewTransitionName = 'lead';
+    return el;
+  }
+  window.addEventListener('pageswap', function (e) {
+    if (!e.viewTransition || !e.activation) return;
+    var to = slugIn(e.activation.entry.url), lead = document.querySelector('.project-page__lead');
+    if (to) mark(to);
+    else if (lead) lead.style.viewTransitionName = 'lead';
+  });
+  window.addEventListener('pagereveal', function (e) {
+    if (!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) return;
+    var lead = document.querySelector('.project-page__lead');
+    var el = lead || mark(slugIn(navigation.activation.from.url));
+    if (lead) lead.style.viewTransitionName = 'lead';
+    e.viewTransition.finished.then(function () { if (el) el.style.viewTransitionName = ''; });
+  });
 
   // ---------- Copy the email address ----------
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-copy]');
     if (!b) return;
-    var say = function (t) { var was = 'Copy email'; b.textContent = t; setTimeout(function () { b.textContent = was; }, 2200); };
-    (navigator.clipboard ? navigator.clipboard.writeText(b.getAttribute('data-copy')) : Promise.reject()).then(function () { say('Copied'); }, function () { say('Select it to copy'); });
+    var say = function (t) { var was = 'Copy'; b.textContent = t; setTimeout(function () { b.textContent = was; }, 2200); };
+    (navigator.clipboard ? navigator.clipboard.writeText(b.getAttribute('data-copy')) : Promise.reject()).then(function () { say('Copied'); }, function () { say('Not copied'); });
   });
 
   window.PortfolioApp.loadData();
