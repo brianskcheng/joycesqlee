@@ -301,6 +301,26 @@
       "thumbnailFraming": {
         "focal": "50% 45%",
         "fit": "cover"
+      },
+      "options": {
+        "images": [
+          "projects/mosaics-of-urban-giardino/plans-cropped-mpxw2717.png",
+          "projects/mosaics-of-urban-giardino/plans2-cropped-mpxw435o.png",
+          "projects/mosaics-of-urban-giardino/plans3-cropped-mpxw50wj.png"
+        ],
+        "show": [
+          "play/plan-0",
+          "play/plan-1",
+          "play/plan-2"
+        ],
+        "floors": true,
+        "ratio": 1.1415525114155252,
+        "labels": [
+          "Lower ground",
+          "Upper ground",
+          "First floor"
+        ],
+        "caption": "Move between the floors. The walls stay in place while the plan changes around the giardino."
       }
     },
     {
@@ -598,7 +618,41 @@
       "relatedProjects": [
         "syraka",
         "lucys-room"
-      ]
+      ],
+      "compare": [
+        {
+          "before": "projects/mycocycle-studio/render-exterior.jpg",
+          "after": "projects/mycocycle-studio/water-mpx2hdvq.png",
+          "show": [
+            "play/section",
+            "play/systems"
+          ],
+          "ratio": 2.4390243902439024,
+          "start": 58,
+          "labels": [
+            "Section",
+            "How it works"
+          ],
+          "caption": "Drag across the section to see how it works. The tree columns are structural and systematic devices that capture sunlight and water."
+        }
+      ],
+      "options": {
+        "images": [
+          "projects/mycocycle-studio/overall-journey-02-mpx34rct.png",
+          "projects/mycocycle-studio/overall-journey-01-mpx35aw3.png"
+        ],
+        "show": [
+          "play/level-0",
+          "play/level-1"
+        ],
+        "floors": true,
+        "ratio": 1.343448275862069,
+        "labels": [
+          "Lower ground",
+          "Upper ground and first"
+        ],
+        "caption": "Follow the visitor from the soil to the canopy. The path below ground echoes the spread of mycelium; above, the tree walk spirals up the way mushrooms emerge."
+      }
     },
     {
       "slug": "lucys-room",
@@ -795,6 +849,16 @@
             "Section"
           ],
           "caption": "The cloister and therapy rooms. A blue roof sits within a green roof, and a rain chain drains to the planters on the first floor."
+        }
+      ],
+      "assembly": [
+        {
+          "image": "projects/lucys-room/circulation-cloister-cropped-mpy0zpqu.png",
+          "as": "floors"
+        },
+        {
+          "image": "projects/lucys-room/exploded-therapy-room-cropped-mpy1744d.png",
+          "as": "room"
         }
       ]
     },

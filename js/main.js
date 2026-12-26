@@ -18,17 +18,17 @@
     'waterway-bridge': ['masterplan', 'cover', '50% 50%']
   };
 
-  // Each project's sky, sampled from its own drawings
+  // Each project's colour, taken from its materials: citrus, orchard, soil, terracotta, paper, Bath stone, river silt
   var SKY = {
     'mosaics-of-urban-giardino': '#f2b33d',
-    'syraka': '#86afd6',
+    'syraka': '#b9c79c',
     'mycocycle-studio': '#ddafa6',
-    'lucys-room': '#bcaad6',
-    'south-west-campus': '#de7f62',
-    'residential-works': '#c6d39b',
-    'waterway-bridge': '#c4dde9'
+    'lucys-room': '#e2a077',
+    'south-west-campus': '#ecdcc3',
+    'residential-works': '#e6cb8f',
+    'waterway-bridge': '#d3d6cc'
   };
-  var SPARE_SKIES = ['#e9c46a', '#9cc3c0', '#e0a48b', '#b3c58c'];
+  var SPARE_SKIES = ['#e9c46a', '#e0a48b', '#b3c58c', '#d9cdb8'];
 
   // Cut-out drawing used on the next-project panel. w, ih: file size. h: drawn height. g: ground line in the file.
   var STREET = {
@@ -37,8 +37,30 @@
     'mycocycle-studio': { img: 'mycocycle', w: 2400, ih: 1376, h: 129, g: 0.785, soil: '#6f594b' },
     'lucys-room': { img: 'lucys', w: 2188, ih: 713, h: 78, g: 0.665, soil: '#b5ae83' },
     'south-west-campus': { img: 'campus-0', w: 2000, ih: 1142, h: 128, g: 0.71, soil: '#f1ece2' },
-    'residential-works': { img: 'residential', w: 2400, ih: 1679, h: 88, g: 0.56, soil: '#fcfcfc' },
-    'waterway-bridge': { img: 'bridge', w: 1722, ih: 1387, h: 118, g: 0.7, soil: '#3e443f' }
+    'residential-works': { img: 'residential', w: 2400, ih: 1679, h: 88, g: 0.56, soil: '#fcfcfc', drop: 7 },
+    'waterway-bridge': { img: 'bridge', w: 1722, ih: 1387, h: 118, g: 0.7, soil: '#3e443f', drop: 11 }
+  };
+  // Drawings lined up with one another so they can be switched or compared (made from the originals in assets/play)
+  var PLAY = {
+    'play/plan-0': { b: 'assets/play/plan-0', w: 1500, h: 1314 },
+    'play/plan-1': { b: 'assets/play/plan-1', w: 1500, h: 1314 },
+    'play/plan-2': { b: 'assets/play/plan-2', w: 1500, h: 1314 },
+    'play/section': { b: 'assets/play/section', w: 2000, h: 820 },
+    'play/systems': { b: 'assets/play/systems', w: 2000, h: 820 },
+    'play/level-0': { b: 'assets/play/level-0', w: 1948, h: 1450 },
+    'play/level-1': { b: 'assets/play/level-1', w: 1948, h: 1450 }
+  };
+
+  // Two pictures with a hard blue cast, shown in calmer colours. The enlarged view still opens the original.
+  var TONED = {
+    'projects/south-west-campus/external-render.png': { b: 'assets/play/campus', w: 1125, h: 909 },
+    'projects/waterway-bridge/aerial-view.jpg': { b: 'assets/play/river', w: 1722, h: 1387 }
+  };
+
+  // Exploded drawings that close and open. Each layer: [file, how far it drops when closed, as a share of the height]
+  var ASSEMBLY = {
+    room: { w: 780, h: 1480, layers: [['room-base', 0], ['room-tiles', 0.215], ['room-beams', 0.492]] },
+    floors: { w: 1700, h: 1400, layers: [['floor-ground', 0], ['floor-first', 0.248]] }
   };
   var images = {};
 
@@ -113,7 +135,7 @@
 
     // <img> attributes for the right size of an image
     source: function (src, sizes) {
-      var m = images[src];
+      var m = TONED[src] || images[src] || PLAY[src];
       if (!m) return 'src="' + this.escapeHtml(src) + '"';
       var big = Math.min(m.w, 2000);
       var small = Math.min(m.w, 900);
@@ -257,6 +279,9 @@
           });
           if (p.options && p.options.images.indexOf(img.src) === 0) swap[i] = self.optionsHtml(p.options);
           else if (p.options && p.options.images.indexOf(img.src) > 0) skip[i] = true;
+          (p.assembly || []).forEach(function (a) {
+            if (img.src && img.src === a.image && ASSEMBLY[a.as]) swap[i] = self.assemblyHtml(ASSEMBLY[a.as], img.caption || '');
+          });
         });
       }
       var list = p.images.map(function (img, i) { return { img: img, i: i }; }).filter(function (o) { return !skip[o.i]; });
@@ -277,7 +302,7 @@
       var next = this.data.projects[(at + 1) % this.data.projects.length];
       var st = STREET[next.slug];
       html += '</div><a class="next" href="' + link(next.slug) + '" data-slug="' + next.slug + '" style="--sky:' + this.sky(next.slug) + '"><div class="container next__text"><p>Next project</p><h2>' + esc(next.title) + '</h2><p>' + esc(plain(next.cardMeta)) + '</p></div>' +
-        (st ? '<div class="next__street" style="--w:' + (st.h * st.w / st.ih).toFixed(1) + ';--h:' + st.h + ';--g:' + st.g + ';--soil:' + st.soil + '"><img src="assets/street/' + st.img + '.webp" alt="" loading="lazy"></div>'
+        (st ? '<div class="next__street" style="--w:' + (st.h * st.w / st.ih).toFixed(1) + ';--h:' + st.h + ';--g:' + st.g + ';--soil:' + st.soil + (st.drop ? ';margin-top:' + st.drop + 'vw' : '') + '"><img src="assets/street/' + st.img + '.webp" alt="" loading="lazy"></div>'
           : next.thumbnail ? '<div class="next__image"><img ' + this.source(next.thumbnail, '(max-width: 760px) 300px, 92vw') + ' alt="" loading="lazy"></div>' : '') + '</a></div>';
       box.innerHTML = html;
       this.wireProject(box);
@@ -308,8 +333,9 @@
     },
 
     compareHtml: function (c) {
-      return '<figure class="compare project-page__figure--tall' + (c.ratio && c.ratio < 0.8 ? ' compare--upright' : '') + '"><div class="compare__frame" style="--x:' + (c.start || 50) + '%' + (c.ratio ? ';aspect-ratio:' + c.ratio.toFixed(4) : '') + (c.at ? ';--at:' + c.at : '') + '"><img ' + this.source(c.after, '(max-width: 760px) 300px, 92vw') + ' alt="' + this.escapeAttr(c.labels[1]) + '" loading="lazy">' +
-        '<img class="compare__top" ' + this.source(c.before, '(max-width: 760px) 300px, 92vw') + ' alt="' + this.escapeAttr(c.labels[0]) + '" loading="lazy">' +
+      var show = c.show || [c.before, c.after];
+      return '<figure class="compare project-page__figure--tall' + (c.ratio && c.ratio < 0.8 ? ' compare--upright' : c.ratio > 1.6 ? ' compare--wide' : '') + '"><div class="compare__frame" style="--x:' + (c.start || 50) + '%' + (c.ratio ? ';aspect-ratio:' + c.ratio.toFixed(4) : '') + (c.at ? ';--at:' + c.at : '') + '"><img ' + this.source(show[1], '(max-width: 760px) 300px, 92vw') + ' alt="' + this.escapeAttr(c.labels[1]) + '" loading="lazy">' +
+        '<img class="compare__top" ' + this.source(show[0], '(max-width: 760px) 300px, 92vw') + ' alt="' + this.escapeAttr(c.labels[0]) + '" loading="lazy">' +
         '<span class="compare__tag compare__tag--a">' + this.escapeHtml(c.labels[0]) + '</span><span class="compare__tag compare__tag--b">' + this.escapeHtml(c.labels[1]) + '</span>' +
         '<div class="compare__line"></div>' +
         '<input type="range" min="0" max="100" value="' + (c.start || 50) + '" step="0.5" aria-label="' + this.escapeAttr(c.labels[0] + ' or ' + c.labels[1]) + '"></div>' +
@@ -318,11 +344,18 @@
 
     optionsHtml: function (o) {
       var self = this;
-      return '<figure class="options"><div class="options__frame">' + o.images.map(function (s, i) {
+      var show = o.show || o.images;
+      return '<figure class="options' + (o.floors ? ' options--floors' : '') + '"' + (o.ratio ? ' style="--r:' + o.ratio.toFixed(4) + '"' : '') + '><div class="options__frame">' + show.map(function (s, i) {
         return '<img ' + self.source(s, '(max-width: 760px) 300px, 92vw') + ' alt="' + self.escapeAttr(o.labels[i]) + '"' + (i ? '' : ' class="is-on"') + '>';
-      }).join('') + '</div><div class="options__list" role="group" aria-label="Design options">' + o.labels.map(function (l, i) {
+      }).join('') + '</div><div class="options__side"><div class="options__list" role="group" aria-label="' + (o.floors ? 'Floors' : 'Design options') + '">' + o.labels.map(function (l, i) {
         return '<button type="button" aria-pressed="' + !i + '">' + self.escapeHtml(l) + '</button>';
-      }).join('') + '</div><figcaption class="project-page__caption">' + this.escapeHtml(o.caption) + '</figcaption></figure>';
+      }).join('') + '</div><figcaption class="project-page__caption">' + this.escapeHtml(o.caption) + '</figcaption></div></figure>';
+    },
+
+    assemblyHtml: function (a, caption) {
+      return '<figure class="assembly" style="--r:' + (a.w / a.h).toFixed(4) + '"><div class="assembly__stage" role="img" aria-label="' + this.escapeAttr(caption) + '">' + a.layers.map(function (l) {
+        return '<img src="assets/play/' + l[0] + '.webp" width="' + a.w + '" height="' + a.h + '" alt="" loading="lazy" style="--drop:' + l[1] * 100 + '%">';
+      }).join('') + '</div><div class="assembly__side"><button type="button">Put it together</button><figcaption class="project-page__caption">' + this.escapeHtml(caption) + '</figcaption></div></figure>';
     },
 
     wireProject: function (box) {
@@ -353,6 +386,38 @@
       box.querySelectorAll('.compare__frame').forEach(function (f) {
         f.querySelector('input').addEventListener('input', function (e) { f.style.setProperty('--x', e.target.value + '%'); });
       });
+      // Exploded drawings open as they scroll into place, until the visitor takes over with the button
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var parts = [].map.call(box.querySelectorAll('.assembly'), function (f) {
+        var part = { stage: f.querySelector('.assembly__stage'), btn: f.querySelector('button'), open: calm ? 1 : 0, held: calm };
+        part.set = function (v) {
+          part.open = v;
+          part.stage.style.setProperty('--shut', (1 - v).toFixed(4));
+          part.btn.textContent = v > 0.5 ? 'Put it together' : 'Take it apart';
+        };
+        part.btn.addEventListener('click', function () {
+          part.held = true;
+          part.stage.classList.add('is-held');
+          part.set(part.open > 0.5 ? 0 : 1);
+        });
+        part.set(part.open);
+        return part;
+      });
+      if (this.onAssembly) window.removeEventListener('scroll', this.onAssembly);
+      this.onAssembly = function () {
+        parts.forEach(function (part) {
+          if (part.held) return;
+          var r = part.stage.getBoundingClientRect();
+          var h = window.innerHeight;
+          var v = clamp((h * 0.78 - (r.top + r.height / 2)) / (h * 0.3) + 0.35, 0, 1);
+          v = v * v * (3 - 2 * v);
+          if (v !== part.open) part.set(v);
+        });
+      };
+      if (parts.length) {
+        window.addEventListener('scroll', this.onAssembly, { passive: true });
+        this.onAssembly();
+      }
       box.querySelectorAll('.options').forEach(function (o) {
         var pics = o.querySelectorAll('.options__frame img');
         var btns = o.querySelectorAll('button');
