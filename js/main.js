@@ -538,7 +538,7 @@
     var stage = street.querySelector('.stage');
     var track, walker, bar, app;
     var plots = [];
-    var W, H, intro, total, pace, unit;
+    var W, H, intro, total, pace, unit, firstStart;
     var last = -1, facing = 1, drag = null, suppress = false, gliding = 0, queued = false;
 
     function terrain(p, f) {
@@ -673,6 +673,8 @@
       track.querySelector('.intro__text').style.top = '';
       var name = track.querySelector('.intro__name');
       track.querySelector('.intro__text').style.top = (name.offsetTop + name.offsetHeight + H * (W < 760 || H < 520 ? 0.015 : 0.045)) + 'px';
+      // the first title waits until the name has room
+      firstStart = Math.max(first.w * (first.cfg.start || 0), name.offsetLeft + name.offsetWidth - first.x + W * 0.02);
       pace = W < 760 ? 1.5 : 1.7;
       street.style.height = Math.round((total - W) / pace + H) + 'px';
       last = -1;
@@ -720,7 +722,7 @@
           sea = !!(o.cfg.sea && f >= o.cfg.sea[0]);
         }
         // names stay beside you while you pass
-        var from = i === 0 ? o.w * o.cfg.start : 0;
+        var from = i === 0 ? firstStart : 0;
         o.label.style.transform = 'translate3d(' + clamp(X - o.x, from, Math.max(from, o.w - o.lw)) + 'px,0,0)';
         o.fill.style.transform = 'scaleX(' + clamp((mid - o.x) / o.w, 0, 1) + ')';
         if (i === now) o.btn.setAttribute('aria-current', 'true'); else o.btn.removeAttribute('aria-current');
