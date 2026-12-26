@@ -379,8 +379,15 @@
     },
 
     enterEditMode: function () {
+      if (!this.data) { // opened by ?admin before the projects arrived
+        var waiting = this;
+        setTimeout(function () { waiting.enterEditMode(); }, 100);
+        return;
+      }
       this.active = true;
       document.body.classList.add('edit-mode');
+      // Redraw first: visitors get merged views (sliders, option pickers) that can't be edited
+      window.PortfolioApp.render();
       this.enableEditing();
     },
 

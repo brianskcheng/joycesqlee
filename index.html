@@ -1,42 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Joyce Lee — Selected Works</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <title>Joyce Lee, architecture</title>
+  <meta name="description" content="Architecture by Joyce Lee, Part II Architectural Assistant in Bristol. Walk through seven projects drawn as one continuous street.">
+  <meta name="theme-color" content="#f2b33d">
+  <meta property="og:title" content="Joyce Lee, architecture">
+  <meta property="og:description" content="Architecture by Joyce Lee, Part II Architectural Assistant in Bristol. Walk through seven projects drawn as one continuous street.">
+  <meta property="og:image" content="https://joycesqlee.com/assets/og.jpg">
+  <meta property="og:url" content="https://joycesqlee.com/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="editor/editor.css">
 </head>
 <body>
 
-  <!-- Navigation -->
-  <nav class="nav">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav nav--over nav--home" aria-label="Main">
     <div class="nav__inner">
       <a href="index.html" class="nav__logo">Joyce Lee</a>
       <div class="nav__links">
-        <a href="index.html" class="active">Projects</a>
+        <a href="index.html#projects">Projects</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
       </div>
-      <button class="nav__hamburger" aria-label="Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
     </div>
   </nav>
 
-  <!-- Mobile nav overlay -->
-  <div class="nav__mobile">
-    <a href="index.html">Projects</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </div>
-
-  <!-- Editor Toolbar (hidden by default) -->
+  <!-- Editor toolbar, hidden until edit mode -->
   <div class="editor-toolbar" id="editor-toolbar">
     <div class="editor-toolbar__inner">
       <span class="editor-toolbar__status" id="editor-status">Edit Mode</span>
@@ -49,51 +44,44 @@
     </div>
   </div>
 
-  <!-- Hero -->
-  <div class="page-main">
-  <section class="hero" style="background-image: url('projects/syraka/syraka-vision-panorama.jpg');">
-    <div class="hero__overlay"></div>
-    <div class="container hero__content">
-      <h1 class="hero__title" id="site-title"></h1>
-      <p class="hero__subtitle" id="site-subtitle"></p>
-      <p class="hero__tagline" id="site-tagline"></p>
-    </div>
-  </section>
+  <!-- The street: built by js/main.js from data/projects.json -->
+  <div class="street" id="street"><div class="stage"></div></div>
 
-  <!-- View Controls -->
-  <div class="container">
-    <div class="view-controls">
-      <span class="view-controls__label" id="project-count"></span>
-      <div class="view-toggle">
-        <button class="active" data-view="grid">Grid</button>
-        <button data-view="list">List</button>
+  <main class="page-main" id="main">
+    <section class="works container" id="projects">
+      <div class="works__head">
+        <h2 class="works__title" id="site-title">Selected Works</h2>
+        <div>
+          <p class="works__sub" id="site-subtitle"></p>
+          <p id="site-tagline"></p>
+        </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Projects Grid -->
-  <main class="container">
-    <div class="projects-grid" id="projects-grid"></div>
-  </main>
-  </div>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer__logos">
-      <span class="footer__logos-label">Previously at</span>
-      <div class="footer__logos-row">
+      <div class="projects-grid" id="projects-grid"></div>
+      <div class="previous">
+        <span>Previously at</span>
         <img src="assets/logos/lwk-partners.png" alt="LWK + Partners">
         <img src="assets/logos/casa-architects.png" alt="CaSA Architects">
         <img src="assets/logos/wilkinson-eyre.png" alt="Wilkinson Eyre">
       </div>
-    </div>
-    <div class="footer__inner">
-      <span class="footer__copy">Joyce Lee &copy; 2026</span>
-      <div class="footer__contact">
+    </section>
+  </main>
+
+  <section class="contact">
+    <div class="contact__text">
+      <h2>Get in touch</h2>
+      <p>Joyce is always glad to talk about architecture and design, new opportunities and collaborations.</p>
+      <div class="contact__lines">
         <a href="mailto:joyce.y.s.lee@bath.edu">joyce.y.s.lee@bath.edu</a>
-        <a href="tel:+4407789063939">07789 063 939</a>
+        <a href="tel:+447789063939">07789 063 939</a>
+        <a href="https://linkedin.com/in/syjoycelee2001" target="_blank" rel="noopener">LinkedIn</a>
+        <button type="button" class="contact__copy" data-copy="joyce.y.s.lee@bath.edu">Copy email</button>
       </div>
     </div>
+    <img class="contact__img" src="assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-s.webp" srcset="assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-s.webp 900w, assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-l.webp 2000w" sizes="(max-width: 760px) 100vw, 42vw" alt="Joyce's drawing of people gathered on a circular stone bench around a lemon tree" loading="lazy">
+  </section>
+  <footer class="colophon">
+    <span>Joyce Lee &copy; 2026</span>
+    <span>All drawings, models and images from Joyce's projects</span>
   </footer>
 
   <script src="js/main.js"></script>

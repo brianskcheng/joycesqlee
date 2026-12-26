@@ -1,76 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact — Joyce Lee</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <title>Contact Joyce Lee</title>
+  <meta name="description" content="Email, phone and LinkedIn for Joyce Lee, Part II Architectural Assistant in Bristol.">
+  <meta name="theme-color" content="#f2b33d">
+  <meta property="og:title" content="Contact Joyce Lee">
+  <meta property="og:description" content="Email, phone and LinkedIn for Joyce Lee, Part II Architectural Assistant in Bristol.">
+  <meta property="og:image" content="https://joycesqlee.com/assets/og.jpg">
+  <meta property="og:url" content="https://joycesqlee.com/contact.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- Navigation -->
-  <nav class="nav">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main">
     <div class="nav__inner">
       <a href="index.html" class="nav__logo">Joyce Lee</a>
       <div class="nav__links">
-        <a href="index.html">Projects</a>
+        <a href="index.html#projects">Projects</a>
         <a href="about.html">About</a>
-        <a href="contact.html" class="active">Contact</a>
+        <a href="contact.html" class="active" aria-current="page">Contact</a>
       </div>
-      <button class="nav__hamburger" aria-label="Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
     </div>
   </nav>
 
-  <!-- Mobile nav overlay -->
-  <div class="nav__mobile">
-    <a href="index.html">Projects</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </div>
-
-  <!-- Contact Content -->
-  <div class="contact-page page-main">
-    <div class="container">
-      <h1 class="contact-page__title">Get in Touch</h1>
-      <p class="contact-page__intro">I am always open to new opportunities, collaborations, and conversations about architecture and design.</p>
-
-      <div class="contact-page__details">
-        <div class="contact-page__item">
-          <span class="contact-page__label">Email</span>
-          <a href="mailto:joyce.y.s.lee@bath.edu">joyce.y.s.lee@bath.edu</a>
-        </div>
-        <div class="contact-page__item">
-          <span class="contact-page__label">Phone</span>
-          <a href="tel:+4407789063939">07789 063 939</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer__logos">
-      <span class="footer__logos-label">Previously at</span>
-      <div class="footer__logos-row">
-        <img src="assets/logos/lwk-partners.png" alt="LWK + Partners">
-        <img src="assets/logos/casa-architects.png" alt="CaSA Architects">
-        <img src="assets/logos/wilkinson-eyre.png" alt="Wilkinson Eyre">
-      </div>
-    </div>
-    <div class="footer__inner">
-      <span class="footer__copy">Joyce Lee &copy; 2026</span>
-      <div class="footer__contact">
+  <section class="contact contact--page" id="main">
+    <div class="contact__text">
+      <h1>Get in touch</h1>
+      <p>Joyce is always glad to talk about architecture and design, new opportunities and collaborations.</p>
+      <div class="contact__lines">
         <a href="mailto:joyce.y.s.lee@bath.edu">joyce.y.s.lee@bath.edu</a>
-        <a href="tel:+4407789063939">07789 063 939</a>
+        <a href="tel:+447789063939">07789 063 939</a>
+        <a href="https://linkedin.com/in/syjoycelee2001" target="_blank" rel="noopener">LinkedIn</a>
+        <button type="button" class="contact__copy" data-copy="joyce.y.s.lee@bath.edu">Copy email</button>
       </div>
     </div>
+    <img class="contact__img" src="assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-s.webp" srcset="assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-s.webp 900w, assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-l.webp 2000w" sizes="(max-width: 760px) 100vw, 42vw" alt="Joyce's drawing of people gathered on a circular stone bench around a lemon tree">
+  </section>
+  <footer class="colophon">
+    <span>Joyce Lee &copy; 2026</span>
+    <span>All drawings, models and images from Joyce's projects</span>
   </footer>
 
   <script src="js/main.js"></script>

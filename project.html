@@ -1,40 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project — Joyce Lee</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <title>Project, Joyce Lee</title>
+  <meta name="description" content="Architecture by Joyce Lee, Part II Architectural Assistant in Bristol. Walk through seven projects drawn as one continuous street.">
+  <meta name="theme-color" content="#f2b33d">
+  <meta property="og:title" content="Project, Joyce Lee">
+  <meta property="og:description" content="Architecture by Joyce Lee, Part II Architectural Assistant in Bristol. Walk through seven projects drawn as one continuous street.">
+  <meta property="og:image" content="https://joycesqlee.com/assets/og.jpg">
+  <meta property="og:url" content="https://joycesqlee.com/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="editor/editor.css">
 </head>
 <body>
 
-  <nav class="nav">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main">
     <div class="nav__inner">
       <a href="index.html" class="nav__logo">Joyce Lee</a>
       <div class="nav__links">
-        <a href="index.html" class="active">Projects</a>
+        <a href="index.html#projects" class="active">Projects</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
       </div>
-      <button class="nav__hamburger" aria-label="Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
     </div>
   </nav>
 
-  <div class="nav__mobile">
-    <a href="index.html">Projects</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </div>
-
-  <!-- Editor Toolbar (hidden by default) -->
+  <!-- Editor toolbar, hidden until edit mode -->
   <div class="editor-toolbar" id="editor-toolbar">
     <div class="editor-toolbar__inner">
       <span class="editor-toolbar__status" id="editor-status">Edit Mode</span>
@@ -46,28 +43,26 @@
     </div>
   </div>
 
-  <article class="project-page page-main">
-    <div class="container" id="project-content">
-      <!-- Rendered dynamically by main.js -->
-    </div>
-  </article>
+  <main class="page-main" id="main">
+    <article class="project-page" id="project-page"><div id="project-content"></div></article>
+  </main>
 
-  <footer class="footer">
-    <div class="footer__logos">
-      <span class="footer__logos-label">Previously at</span>
-      <div class="footer__logos-row">
-        <img src="assets/logos/lwk-partners.png" alt="LWK + Partners">
-        <img src="assets/logos/casa-architects.png" alt="CaSA Architects">
-        <img src="assets/logos/wilkinson-eyre.png" alt="Wilkinson Eyre">
-      </div>
-    </div>
-    <div class="footer__inner">
-      <span class="footer__copy">Joyce Lee &copy; 2026</span>
-      <div class="footer__contact">
+  <section class="contact">
+    <div class="contact__text">
+      <h2>Get in touch</h2>
+      <p>Joyce is always glad to talk about architecture and design, new opportunities and collaborations.</p>
+      <div class="contact__lines">
         <a href="mailto:joyce.y.s.lee@bath.edu">joyce.y.s.lee@bath.edu</a>
-        <a href="tel:+4407789063939">07789 063 939</a>
+        <a href="tel:+447789063939">07789 063 939</a>
+        <a href="https://linkedin.com/in/syjoycelee2001" target="_blank" rel="noopener">LinkedIn</a>
+        <button type="button" class="contact__copy" data-copy="joyce.y.s.lee@bath.edu">Copy email</button>
       </div>
     </div>
+    <img class="contact__img" src="assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-s.webp" srcset="assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-s.webp 900w, assets/img/mosaics-of-urban-giardino/giadino-mpx9f6g8-l.webp 2000w" sizes="(max-width: 760px) 100vw, 42vw" alt="Joyce's drawing of people gathered on a circular stone bench around a lemon tree" loading="lazy">
+  </section>
+  <footer class="colophon">
+    <span>Joyce Lee &copy; 2026</span>
+    <span>All drawings, models and images from Joyce's projects</span>
   </footer>
 
   <script src="js/main.js"></script>

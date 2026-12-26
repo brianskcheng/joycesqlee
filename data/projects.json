@@ -369,7 +369,7 @@
         },
         {
           "src": "projects/syraka/masterplan-final-review-mpx55hwd.png",
-          "caption": "Existing Morphology",
+          "caption": "Proposed masterplan",
           "layout": "half",
           "aspectRatio": "original",
           "focal": "50% 50%"
@@ -466,7 +466,16 @@
       "relatedProjects": [
         "mycocycle-studio",
         "lucys-room"
-      ]
+      ],
+      "compare": {
+        "before": "projects/syraka/masterplan-final-before-mpx55yjl.png",
+        "after": "projects/syraka/masterplan-final-review-mpx55hwd.png",
+        "labels": [
+          "Existing",
+          "Proposed"
+        ],
+        "caption": "Siracusa as it is and as the masterplan proposes. Drag to compare."
+      }
     },
     {
       "slug": "mycocycle-studio",
@@ -476,7 +485,7 @@
       "thumbnail": "projects/mycocycle-studio/overall-site-red-cropped-mpx41da8.png",
       "descriptions": [
         "Informed by finger-shaped peninsulas designed in a group masterplan on Saxonvale, the rectilinear mycelium brick workshop is a place for production, discovery and community. Combining traditional agricultural heritage with contemporary innovation in materiality, the project aims to position Frome as a pioneer in circular economy, where buildings grow, decompose, and return to the earth.",
-        "Drawn from the subterranean imagery of mycelium weaving through soil and the woodland atmosphere of where mushrooms grow, the workshop is structured like a tree:&nbsp;<div><br></div><div>Roots — an energy-giving component, where mushrooms grow.&nbsp;</div><div><br></div><div>Trunk — services and circulation, pumping mycelium nurtures from underground to the fabrication workshop.&nbsp;</div><div><br></div><div>Canopy — exposed structure capturing light and rain.</div>",
+        "Drawn from the subterranean imagery of mycelium weaving through soil and the woodland atmosphere of where mushrooms grow, the workshop is structured like a tree.<br><strong>Roots</strong>: an energy-giving component, where mushrooms grow.<br><strong>Trunk</strong>: services and circulation, pumping mycelium nutrients from underground to the fabrication workshop.<br><strong>Canopy</strong>: exposed structure capturing light and rain.",
         "Visitors trace this vertical journey through tree-like structures, experiencing the mushroom's life cycle and symbolically becoming part of the forest network."
       ],
       "meta": [
@@ -549,7 +558,7 @@
         },
         {
           "src": "projects/mycocycle-studio/e2697d77-78e0-429d-a375-bad3cbbeef38-mpx3l81s.png",
-          "caption": "New Image",
+          "caption": "",
           "layout": "half",
           "aspectRatio": "original",
           "fit": "contain",
@@ -572,7 +581,7 @@
         },
         {
           "src": "projects/mycocycle-studio/p002-undercroft-cropped-mpx3bilr.png",
-          "caption": "The undercroft space features the discvoery roots and sculptural furniture. The flooring combines stone paving and gravel, while a rendered ceiling with LEDs creates a cave-like atmosphere that remains softly illuminated. ",
+          "caption": "The undercroft space features the discovery roots and sculptural furniture. The flooring combines stone paving and gravel, while a rendered ceiling with LEDs creates a cave-like atmosphere that remains softly illuminated. ",
           "layout": "full"
         },
         {
@@ -681,7 +690,7 @@
         },
         {
           "src": "projects/lucys-room/exploded-therapy-room-cropped-mpy1744d.png",
-          "caption": "The music therapy room employs acoustic strategies, such as suspended ceiling panels, sound absorbing fabric and angled walls to impove sound qualities and prevent flutter echo.",
+          "caption": "The music therapy room employs acoustic strategies, such as suspended ceiling panels, sound absorbing fabric and angled walls to improve sound qualities and prevent flutter echo.",
           "layout": "half",
           "aspectRatio": "1/1",
           "focal": "50% 50%"
@@ -711,7 +720,7 @@
         },
         {
           "src": "projects/lucys-room/planter-facade-elevation-cropped-mpy1ksdx.png",
-          "caption": "New Image",
+          "caption": "",
           "layout": "half",
           "fit": "contain",
           "focal": "50% 50%",
@@ -735,7 +744,7 @@
         },
         {
           "src": "projects/lucys-room/15-model-close-up-mpy1sr2u.png",
-          "caption": "New Image",
+          "caption": "",
           "layout": "half",
           "aspectRatio": "original",
           "fit": "contain",
@@ -859,14 +868,33 @@
       "relatedProjects": [
         "residential-works",
         "waterway-bridge"
-      ]
+      ],
+      "options": {
+        "images": [
+          "projects/south-west-campus/elevation-void-bottom-1-mpy2cb4o.png",
+          "projects/south-west-campus/elevation-massing-stacking-mpy2bo5b.png",
+          "projects/south-west-campus/elevation-void-center-mpy2d0ei.png",
+          "projects/south-west-campus/elevation-void-top-mpy2dohv.png",
+          "projects/south-west-campus/elevation-massing-circulation-mpy2eovk.png",
+          "projects/south-west-campus/elevation-massing-vertical-foliage-mpy2f2kc.png"
+        ],
+        "labels": [
+          "Void at the base",
+          "Stacked masses",
+          "Void at the centre",
+          "Void at the top",
+          "Massing follows circulation",
+          "Vertical foliage"
+        ],
+        "caption": "Matrix of design options for the tender application, set against two neighbouring campus buildings."
+      }
     },
     {
       "slug": "residential-works",
       "title": "Residential Works",
       "type": "Extension and Refurbishment of Dwelling",
       "cardMeta": "CaSA Architects · 2022 · North East Somerset",
-      "thumbnail": "projects/residential-works/2022-09-12-handsketch-less-hatches-cropped-mpy56ocp.jpg",
+      "thumbnail": "projects/residential-works/handsketch-the-paddocks.jpg",
       "descriptions": [
         "I contributed to concept and options development in form, layout and materiality, and preparing full drawing packages for planning applications. A key focus was creating seamless connections with the surrounding landscape and Bath's historic urban fabric, which gave me insight into design development and planning procedures.",
         "<strong>3 Hamilton Road</strong> — Refurbishment including over-cladding and insulation, redevelopment of the first floor and garden extension and enhanced landscaping.",
@@ -1021,7 +1049,7 @@
   "about": {
     "name": "Joyce Lee",
     "title": "Part II Architectural Assistant",
-    "bio": "Part II architectural assistant and MArch candidate at the University of Bath (graduating summer 2026), with 2.5 years of practice experience across Wilkinson Eyre, LWK + Partners and CaSA Architects.\n\nI work across the full design arc — concept research, iterative development, 3D modelling, rendering and presentation — with a focus on turning complex information into clear, review-ready drawings and narratives. I collaborate easily across multidisciplinary teams, pick up new tools fast, and deliver to tight deadlines.",
+    "bio": "Joyce is a Part II Architectural Assistant at AHMM in Bristol. She holds a First Class MArch from the University of Bath and has worked in practice in Hong Kong and the UK with LWK + Partners, CaSA Architects and Wilkinson Eyre.\n\nShe works across the full design arc, from concept research and hand drawing to modelling, statutory drawings and presentation, turning complex information into clear, review-ready work. Sustainability, reuse and placemaking run through her projects.",
     "photo": "portfolio/portfolio-main.png",
     "email": "joyce.y.s.lee@bath.edu",
     "phone": "07789 063 939",
@@ -1032,10 +1060,16 @@
         "type": "experience",
         "items": [
           {
+            "date": "Sep 2026 – present",
+            "role": "Part II Architectural Assistant",
+            "org": "AHMM, Bristol",
+            "desc": ""
+          },
+          {
             "date": "Sep 2023 – Jan 2025",
             "role": "Part 1 Architectural Assistant",
             "org": "LWK + Partners, Hong Kong",
-            "desc": "Contributed to a range of building types including waterfront development, elderly homes, children's care centres, universities and hospitals across RIBA Stages 0-4, coordinating with clients and consultants. Polytechnic University South West Campus (RIBA Stages 0-3): produced drawings, diagrams, renders and presentations. Po Leung Kuk Service for the Elderly (RIBA Stages 3-4): led detailed design and statutory submissions, including the team's first full technical package in Revit. BIM Coordination: developed a Revit package to streamline technical design and GBP submissions; hosted an in-house seminar on BIM workflows."
+            "desc": "Contributed to a range of building types including waterfront development, elderly homes, children's care centres, universities and hospitals across RIBA Stages 0–4, coordinating with clients and consultants. Polytechnic University South West Campus (RIBA Stages 0-3): produced drawings, diagrams, renders and presentations. Po Leung Kuk Service for the Elderly (RIBA Stages 3-4): led detailed design and statutory submissions, including the team's first full technical package in Revit. BIM Coordination: developed a Revit package to streamline technical design and GBP submissions; hosted an in-house seminar on BIM workflows."
           },
           {
             "date": "Apr – Sep 2022",
@@ -1057,7 +1091,7 @@
         "items": [
           {
             "date": "2024 – 2026",
-            "role": "MArch (Hons) Architecture",
+            "role": "MArch (Hons) Architecture — First Class Honours",
             "org": "University of Bath",
             "desc": "Modules: Design studio, History, theory and practice: Urban design, Sustainable design and environment, Professional practice."
           },
@@ -1093,9 +1127,9 @@
         "items": [
           {
             "date": "2025 – 2026",
-            "role": "Certified Passivhaus Designer Course",
-            "org": "In progress",
-            "desc": "Currently enrolled; expected certification by June 2026."
+            "role": "Certified Passivhaus Designer course",
+            "org": "",
+            "desc": ""
           },
           {
             "date": "2023",
