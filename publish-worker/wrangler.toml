@@ -5,7 +5,8 @@ compatibility_date = "2024-01-01"
 # Deploy: npx wrangler deploy
 # Set secrets (one-time):
 #   npx wrangler secret put GITHUB_TOKEN
-# Paste a fine-grained PAT with Contents read/write on brianskcheng/joycesqlee
+#   npx wrangler secret put EDIT_KEY      (the password Joyce types to edit; make it long)
+# GITHUB_TOKEN: paste a fine-grained PAT with Contents read/write on brianskcheng/joycesqlee
 #
 # Optional vars:
 #   ALLOWED_ORIGIN = "https://joycesqlee.com,http://localhost:8080"

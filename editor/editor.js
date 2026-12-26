@@ -9,8 +9,8 @@
   var LIVE_SITE_URL = 'https://joycesqlee.com';
   var DEPLOY_POLL_INTERVAL = 4000;
   var DEPLOY_MAX_WAIT = 300000;
-  var EDIT_PASSWORD = 'admin';
-  var EDIT_AUTH_STORAGE_KEY = 'portfolio_editor_auth';
+  // The edit password is never in this file: the publish worker checks it (secret EDIT_KEY)
+  var EDIT_AUTH_STORAGE_KEY = 'portfolio_editor_key';
 
   var Editor = {
     active: false,
@@ -280,16 +280,20 @@
       unlockBtn.className = 'modal-btn-primary';
 
       function tryUnlock() {
-        if (input.value === EDIT_PASSWORD) {
+        var key = input.value.trim();
+        if (!key) { input.focus(); return; }
+        unlockBtn.disabled = true;
+        self.checkEditKey(key).then(function () {
           overlay.remove();
-          self.saveEditAuth();
+          self.saveEditAuth(key);
           self.enterEditMode();
           self.showToast('Edit mode enabled');
-        } else {
-          self.showToast('Incorrect password', true);
+        }).catch(function (err) {
+          unlockBtn.disabled = false;
+          self.showToast(err.message, true);
           input.value = '';
           input.focus();
-        }
+        });
       }
 
       unlockBtn.addEventListener('click', tryUnlock);
@@ -314,11 +318,26 @@
     },
 
     isEditAuthorized: function () {
-      return localStorage.getItem(EDIT_AUTH_STORAGE_KEY) === '1';
+      return !!localStorage.getItem(EDIT_AUTH_STORAGE_KEY);
     },
 
-    saveEditAuth: function () {
-      localStorage.setItem(EDIT_AUTH_STORAGE_KEY, '1');
+    saveEditAuth: function (key) {
+      localStorage.setItem(EDIT_AUTH_STORAGE_KEY, key);
+    },
+
+    checkEditKey: function (key) {
+      return fetch(PUBLISH_API_URL.replace(/\/$/, '') + '/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: key })
+      }).catch(function () {
+        throw new Error('Could not reach the publishing service. Check your connection and try again.');
+      }).then(function (res) {
+        // 404: the worker predates /auth and has not been redeployed yet
+        if (res.ok || res.status === 404) return;
+        if (res.status === 401) throw new Error('Incorrect password');
+        throw new Error('Publishing is not set up yet: the edit password is missing on the server.');
+      });
     },
 
     clearEditAuth: function () {
@@ -2070,8 +2089,19 @@
     },
 
     apiRequest: function (path, options) {
+      var self = this;
       var url = PUBLISH_API_URL.replace(/\/$/, '') + path;
-      return fetch(url, options || {}).then(function (response) {
+      options = options || {};
+      if (options.method === 'POST' && options.body) {
+        var body = JSON.parse(options.body);
+        body.key = localStorage.getItem(EDIT_AUTH_STORAGE_KEY) || '';
+        options.body = JSON.stringify(body);
+      }
+      return fetch(url, options).then(function (response) {
+        if (response.status === 401) {
+          self.clearEditAuth();
+          throw new Error('The edit password has changed. Your edits are still on this page: press Ctrl+Shift+E, enter the new password, then publish again.');
+        }
         return response.json().catch(function () {
           return {};
         }).then(function (data) {

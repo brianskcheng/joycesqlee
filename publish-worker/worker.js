@@ -42,6 +42,17 @@ function isAllowedUploadPath(path) {
   return path.indexOf('projects/') === 0 || path.indexOf('portfolio/') === 0;
 }
 
+// Compare digests so the time taken says nothing about the key
+async function keyMatches(given, expected) {
+  if (typeof given !== 'string' || !given) return false;
+  var enc = new TextEncoder();
+  var a = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(given)));
+  var b = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(expected)));
+  var diff = 0;
+  for (var i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
 export default {
   fetch: async function (request, env) {
     var origin = request.headers.get('Origin') || '';
@@ -59,8 +70,22 @@ export default {
     var repo = env.GITHUB_REPO || GITHUB_REPO;
 
     try {
+      // Every write needs the edit password. Without one set, nothing can be written.
+      var body = null;
+      if (request.method === 'POST') {
+        if (!env.EDIT_KEY) {
+          return json({ error: 'Edit password not configured' }, 503, cors);
+        }
+        body = await request.json().catch(function () { return null; });
+        if (!body || !(await keyMatches(body.key, env.EDIT_KEY))) {
+          return json({ error: 'Incorrect password' }, 401, cors);
+        }
+        if (url.pathname === '/auth') {
+          return json({ ok: true }, 200, cors);
+        }
+      }
+
       if (url.pathname === '/publish' && request.method === 'POST') {
-        var body = await request.json();
         if (!body.content) {
           return json({ error: 'Missing content' }, 400, cors);
         }
@@ -105,7 +130,7 @@ export default {
       }
 
       if (url.pathname === '/upload' && request.method === 'POST') {
-        var uploadBody = await request.json();
+        var uploadBody = body;
         if (!uploadBody.path || !uploadBody.content) {
           return json({ error: 'Missing path or content' }, 400, cors);
         }

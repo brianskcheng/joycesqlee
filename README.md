@@ -17,13 +17,19 @@ Personal portfolio website for Joyce Lee, showcasing selected works.
 
 ## Content editor
 
-Reveal edit mode with `Ctrl+Shift+E` or `?admin` in the URL. In edit mode you can change text inline and publish updates to `data/projects.json` via GitHub.
+Reveal edit mode with `Ctrl+Shift+E` or `?admin` in the URL, then enter the edit password (the worker secret `EDIT_KEY`; it is not stored in this repo). In edit mode you can change text inline and publish updates to `data/projects.json` via GitHub.
 
 **Images:** For project images, thumbnails, and the About photo, use **Upload from device** in the editor modals (alternative to pasting a URL or repo path). When the publish worker is configured, uploads go through the worker (no browser token needed). Otherwise files are committed via the GitHub API using your stored token. Large images are resized in the browser before upload. The live site may take about a minute to show a newly uploaded file after GitHub Pages redeploys.
 
 **Captions:** Each project image can have a caption shown below the image on the project page. Click the caption text in edit mode to change it inline.
 
 **Crop / Fit:** After choosing a file to upload, an interactive crop tool opens (drag/resize the crop box, or pick an aspect preset). Use **Use full image** to skip cropping. Gallery images also support **Crop / Fit** in edit mode for aspect ratio, fit, and focal point. Thumbnails and the About photo support fit and focal point via **Crop / Fit** on their edit controls.
+
+## Web-sized images
+
+Visitors get compressed copies in `assets/img`, listed in `data/images.json`. After adding images run `python3 scripts/build-images.py` (needs Pillow). Images uploaded in the editor work straight away without it, they are just heavier.
+
+The homepage street uses the cut-out drawings in `assets/street`; its layout and sky colours are at the top of `js/main.js`.
 
 ## Setup
 
@@ -33,7 +39,7 @@ No build tools required. Open `index.html` in a browser or deploy to any static 
 
 The built-in editor publishes changes to GitHub. For automated publishing (no token setup for Joyce):
 
-1. Deploy the Cloudflare Worker in `publish-worker/` (`npx wrangler deploy`, then `npx wrangler secret put GITHUB_TOKEN`)
+1. Deploy the Cloudflare Worker in `publish-worker/` (`npx wrangler deploy`, then `npx wrangler secret put GITHUB_TOKEN` and `npx wrangler secret put EDIT_KEY`)
 2. Set `PUBLISH_API_URL` in `editor/editor.js` to the worker URL (e.g. `https://joyce-portfolio-publish.<account>.workers.dev`)
 
 The worker handles JSON publish (`/publish`) and image uploads (`/upload`) using a server-side GitHub token.
