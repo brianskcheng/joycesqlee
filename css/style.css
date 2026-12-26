@@ -9,7 +9,7 @@
   font-display: swap;
 }
 
-@property --cut { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+@property --cut { syntax: '<percentage>'; inherits: true; initial-value: 100%; }
 
 :root {
   color-scheme: light;
@@ -73,7 +73,18 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .textlink:hover { background-size: 0 1px; }
 
 /* ---------- Opening ---------- */
-.hero__image { display: block; width: 100%; height: min(66vh, 47vw); min-height: 250px; object-fit: cover; object-position: 50% 62%; }
+.cutaway { --x: 54%; position: relative; height: min(74vh, 47vw); min-height: 300px; overflow: hidden; }
+.cutaway img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; user-select: none; }
+.cutaway__top { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.cutaway__line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+.cutaway__line::before, .cutaway__line::after { content: ''; position: absolute; left: 2px; border: 13px solid transparent; border-left-color: var(--ink); border-right: 0; }
+.cutaway__line::before { top: 22px; }
+.cutaway__line::after { bottom: 22px; }
+.cutaway input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.cutaway:focus-within .cutaway__line { outline: 2px solid #fff; }
+.hero__note { display: flex; justify-content: space-between; gap: 4px 24px; padding-block: 12px 0; color: var(--grey); font-size: 16px; }
+.hero__note a { color: var(--ink); }
+.hero__note a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .hero__text { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px var(--gap); align-items: baseline; padding-block: clamp(26px, 3.4vw, 54px) clamp(40px, 5.4vw, 88px); }
 .hero__title { grid-column: 1 / span 6; font-size: clamp(42px, 5.4vw, 88px); letter-spacing: -0.028em; line-height: 1; }
 .hero__words { grid-column: 7 / -1; max-width: 37em; }
@@ -83,27 +94,27 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .views { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 .views__count { color: var(--grey); }
 .views__set { display: flex; gap: clamp(16px, 2vw, 30px); }
-.views button { min-height: 44px; color: var(--grey); }
+.views button { min-height: 44px; color: var(--grey); font-size: 19px; }
 .views button[aria-pressed='true'], .views button:hover { color: var(--ink); }
 
 /* ---------- Projects ---------- */
 .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4vw, 68px) var(--gap); padding-block: var(--gap) clamp(64px, 8vw, 130px); }
 .project-card { min-width: 0; display: block; }
-.project-card__image { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--mount); --cut: 0%; transition: --cut 0.45s cubic-bezier(0.3, 0, 0.1, 1); }
+.project-card__image { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--mount); --cut: 100%; transition: --cut 0.45s cubic-bezier(0.3, 0, 0.1, 1); }
 .project-card__image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.project-card__image .drawing { background: #fff; clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
+.project-card__image .drawing { background: #fff; clip-path: inset(0 0 0 var(--cut)); }
 /* the cut line, with the two arrowheads of a section mark */
 .project-card__image .cut { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 1px; margin-left: -0.5px; background: var(--ink); opacity: 0; transition: opacity 0.2s; }
-.project-card__image .cut::before, .project-card__image .cut::after { content: ''; position: absolute; left: 0; border: 8px solid transparent; border-right-color: var(--ink); border-left: 0; margin-left: -7px; }
+.project-card__image .cut::before, .project-card__image .cut::after { content: ''; position: absolute; left: 0; border: 8px solid transparent; border-left-color: var(--ink); border-right: 0; }
 .project-card__image .cut::before { top: 14px; }
 .project-card__image .cut::after { bottom: 14px; }
 .project-card__image.is-cut { transition: none; }
 .project-card__image.is-cut .cut { opacity: 1; }
-.projects-grid[data-view='drawings'] .project-card__image { --cut: 100%; }
+.projects-grid[data-view='drawings'] .project-card__image { --cut: 0%; }
 /* switching between images and drawings: one line crosses the page at a steady speed */
 [data-sweep] .project-card__image { transition: --cut 0.42s linear; }
 [data-sweep] .project-card:last-child:nth-child(odd) .project-card__image { transition-duration: 0.84s; }
-[data-sweep='drawings'] .project-card:nth-child(even) .project-card__image, [data-sweep='images'] .project-card:nth-child(odd):not(:last-child) .project-card__image { transition-delay: 0.42s; }
+[data-sweep='images'] .project-card:nth-child(even) .project-card__image, [data-sweep='drawings'] .project-card:nth-child(odd):not(:last-child) .project-card__image { transition-delay: 0.42s; }
 [data-sweep] .cut { opacity: 1 !important; }
 .project-card__title { margin-top: 14px; font-size: clamp(20px, 1.55vw, 25px); }
 .project-card__meta { color: var(--grey); margin-top: 2px; line-height: 1.45; }
@@ -281,7 +292,10 @@ body.edit-mode .drawing, body.edit-mode .cut { display: none; }
 @media (max-width: 760px) {
   :root { --bar: 58px; }
   .hero__text > *, .project-page__head > *, .project-page__header > *, .about-page__intro > *, .about-section > *, .contact-page > *, .footer__inner > *, .next > * { grid-column: 1 / -1; }
-  .hero__image { height: 74vw; object-position: 22% 62%; }
+  .cutaway { height: 96vw; }
+  .cutaway img { object-position: 38% 50%; }
+  .hero__note { flex-direction: column; }
+  .views button { font-size: 16px; }
   .views { font-size: 16px; flex-wrap: nowrap; gap: 12px; }
   .views__set { gap: 14px; }
   .views__count { white-space: nowrap; }

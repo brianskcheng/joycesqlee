@@ -615,6 +615,33 @@
     e.viewTransition.finished.then(function () { if (el) el.style.viewTransitionName = ''; });
   });
 
+  // ---------- The opening cut ----------
+  // The line comes in from the right once, to show what it does, and then it is yours
+  (function () {
+    var box = byId('cutaway');
+    if (!box) return;
+    var input = byId('cut'), rest = 54, mine = false;
+    function set(v) { box.style.setProperty('--x', v + '%'); }
+    input.addEventListener('input', function () { mine = true; set(input.value); });
+    input.addEventListener('pointerdown', function () { mine = true; });
+    set(rest);
+    var seen = false;
+    try { seen = sessionStorage.getItem('cut'); sessionStorage.setItem('cut', '1'); } catch (e) {}
+    if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    set(100);
+    var imgs = Array.prototype.map.call(box.querySelectorAll('img'), function (i) { return i.decode().catch(function () {}); });
+    Promise.all(imgs).then(function () {
+      var t0 = performance.now() + 500;
+      (function step(t) {
+        if (mine) return;
+        var k = clamp((t - t0) / 1500, 0, 1), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        set(100 - (100 - rest) * e);
+        input.value = 100 - (100 - rest) * e;
+        if (k < 1) requestAnimationFrame(step);
+      })(performance.now());
+    });
+  })();
+
   // ---------- Copy the email address ----------
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-copy]');

@@ -47,9 +47,14 @@
 
   <main class="page-main" id="main">
     <section class="hero">
-      <a href="project.html?slug=syraka" aria-label="Open Syraka, the masterplan pictured">
-        <img class="hero__image" src="assets/img/syraka/syraka-vision-panorama-l.webp" srcset="assets/img/syraka/syraka-vision-panorama-s.webp 900w, assets/img/syraka/syraka-vision-panorama-l.webp 2000w, assets/hero.webp 3200w" sizes="100vw" width="4540" height="2182" alt="Aerial drawing of the Syraka masterplan, Siracusa meeting the sea" fetchpriority="high">
-      </a>
+      <!-- The section cut: outside on the left of the line, inside on the right -->
+      <div class="cutaway" id="cutaway">
+        <img src="assets/hero-inside.webp" srcset="assets/hero-inside-s.webp 1500w, assets/hero-inside.webp 3200w" sizes="(max-width: 760px) 190vw, 100vw" width="3200" height="1500" alt="Section through MycoCycle Studio: people, robots and tree columns inside, mycelium in the soil below" fetchpriority="high">
+        <img class="cutaway__top" src="assets/hero-outside.webp" srcset="assets/hero-outside-s.webp 1500w, assets/hero-outside.webp 3200w" sizes="(max-width: 760px) 190vw, 100vw" width="3200" height="1500" alt="MycoCycle Studio seen from above among the rooftops of Frome" fetchpriority="high">
+        <div class="cutaway__line" aria-hidden="true"></div>
+        <input type="range" id="cut" min="0" max="100" step="0.1" value="54" aria-label="Move the section line through MycoCycle Studio">
+      </div>
+      <p class="container hero__note"><a href="project.html?slug=mycocycle-studio">MycoCycle Studio, Frome</a><span>Drag the line to cut through the building</span></p>
       <div class="container hero__text">
         <h1 class="hero__title" id="site-title">Selected Works</h1>
         <div class="hero__words">
