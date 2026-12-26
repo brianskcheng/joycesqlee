@@ -216,10 +216,15 @@
       var inSet = this.gallery.some(function (g) { return g.src === p.thumbnail; });
       if (p.thumbnail && !inSet) this.gallery.unshift({ src: p.thumbnail, caption: p.title });
 
+      var all = this.data.projects, here = all.indexOf(p);
+      function arrow(by) {
+        var to = all[(here + by + all.length) % all.length];
+        return '<a class="arrow arrow--' + (by < 0 ? 'prev' : 'next') + '" href="' + link(to.slug) + '" aria-label="' + (by < 0 ? 'Previous' : 'Next') + ' project: ' + self.escapeAttr(to.title) + '"></a>';
+      }
       var html = '<div><div class="project-page__field" style="--sky:' + this.sky(p.slug) + '"><div class="container"><a class="project-page__back" href="index.html#projects">All projects</a>' +
         '<header class="project-page__head"><h1 class="project-page__title">' + esc(p.title) + '</h1>' +
         '<p class="project-page__type">' + esc(p.type) + '</p></header>';
-      if (p.thumbnail) html += '<div class="project-page__lead">' + this.zoomable(p.thumbnail, lead && lead.caption || p.title, '92vw', '', ' fetchpriority="high"') + '</div>' +
+      if (p.thumbnail) html += '<div class="project-page__lead">' + this.zoomable(p.thumbnail, lead && lead.caption || p.title, '92vw', '', ' fetchpriority="high"') + arrow(-1) + arrow(1) + '</div>' +
         (lead && lead.caption && !editing() ? '<p class="project-page__caption">' + esc(lead.caption) + '</p>' : '');
       html += '</div></div><div class="container"><div class="project-page__header"><div class="project-page__text">';
       p.descriptions.forEach(function (d) { html += '<p class="project-page__description">' + d + '</p>'; });
@@ -664,8 +669,12 @@
       }
       return s.ready;
     }
+    var asked = 0;
     function show(n) {
+      var mine = ++asked;
+      clearTimeout(timer);
       return load(n).then(function () {
+        if (mine !== asked) return; // a later click won
         at = n;
         slides.forEach(function (s, k) {
           if (!s.img) return;
@@ -684,6 +693,29 @@
       load((at + 1) % slides.length);
       timer = setTimeout(function () { show((at + 1) % slides.length); }, 7000);
     }
+    // Arrows, arrow keys and a sideways swipe all step through the projects
+    function step(by) {
+      if (!started) return;
+      show((at + by + slides.length) % slides.length);
+      load((at + 2 * by + slides.length * 2) % slides.length);
+    }
+    var frame = box.parentNode, sx = null, sy = 0, swiped = false;
+    frame.querySelectorAll('[data-step]').forEach(function (b) {
+      b.addEventListener('click', function () { step(+b.getAttribute('data-step')); });
+    });
+    frame.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
+    frame.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiped = false; }, { passive: true });
+    frame.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { swiped = true; step(dx < 0 ? 1 : -1); }
+    }, { passive: true });
+    box.addEventListener('click', function (e) { if (swiped) { swiped = false; e.preventDefault(); e.stopPropagation(); } });
+
     pause.addEventListener('click', function () {
       paused = !paused;
       pause.textContent = paused ? 'Play' : 'Pause';

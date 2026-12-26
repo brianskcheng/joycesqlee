@@ -48,7 +48,11 @@
   <main class="page-main" id="main">
     <section class="hero">
       <!-- The opening picture changes slowly between projects: js/main.js, OPENING -->
-      <a class="opening" id="opening" href="project.html?slug=mycocycle-studio" tabindex="-1"></a>
+      <div class="opening-frame">
+        <a class="opening" id="opening" href="project.html?slug=mycocycle-studio" tabindex="-1"></a>
+        <button type="button" class="arrow arrow--prev" data-step="-1" aria-label="Previous project"></button>
+        <button type="button" class="arrow arrow--next" data-step="1" aria-label="Next project"></button>
+      </div>
       <div class="container opening__line">
         <p><a id="opening-title" href="project.html?slug=mycocycle-studio">MycoCycle Studio</a> <span id="opening-place"></span></p>
         <button type="button" id="opening-pause">Pause</button>
