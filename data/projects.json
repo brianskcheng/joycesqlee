@@ -321,7 +321,139 @@
           "First floor"
         ],
         "caption": "Move between the floors. The walls stay in place while the plan changes around the giardino."
-      }
+      },
+      "story": [
+        {
+          "title": "An orchard before a garden",
+          "text": "In Sicily, giardino has always meant productive orchard. The project starts from two ways of growing and one fruit.",
+          "blocks": [
+            {
+              "row": [
+                "projects/mosaics-of-urban-giardino/motifs-cropped-mpx9pajd.png",
+                "projects/mosaics-of-urban-giardino/motifs2-cropped-mpx9q2a5.png",
+                "projects/mosaics-of-urban-giardino/the-lemon-gang-cropped-mpx9dw7b.jpg"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "One tree at the centre",
+          "text": "The citrus tree is the structural anchor, seasonal clock and ecological engine of the whole.",
+          "blocks": [
+            {
+              "beside": [
+                "projects/mosaics-of-urban-giardino/giadino-mpx9f6g8.png"
+              ]
+            },
+            {
+              "row": [
+                "projects/mosaics-of-urban-giardino/plan-oblique-overview-mpx7imm3.png",
+                "projects/mosaics-of-urban-giardino/spatial-strategy3-cropped-mpx7mvcx.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "From car park to market",
+          "text": "Piazza Adda today, and as the front door of the Orchard Living Lab.",
+          "blocks": [
+            {
+              "row": [
+                "projects/mosaics-of-urban-giardino/p1010816-bnw-cropped-mpx7zabg.jpg",
+                "projects/mosaics-of-urban-giardino/market-interface-mpx8164p.png"
+              ]
+            },
+            {
+              "wide": [
+                "projects/mosaics-of-urban-giardino/market-interface-plan-oblique-cropped-mpx7vqiv.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Floor by floor",
+          "text": "Growing, exchanging and regenerating happen at ground level. Homes begin on the first floor.",
+          "blocks": [
+            {
+              "play": [
+                "projects/mosaics-of-urban-giardino/plans-cropped-mpxw2717.png"
+              ]
+            },
+            {
+              "row": [
+                "projects/mosaics-of-urban-giardino/processes-in-plan-cropped-mpxvr0hc.png",
+                "projects/mosaics-of-urban-giardino/processes-in-plan2-cropped-mpxvrr8j.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "A walk through the lab",
+          "text": "From the street, through the winter garden and the orchard, to the places where the harvest is eaten, dried and reused.",
+          "blocks": [
+            {
+              "walk": [
+                "projects/mosaics-of-urban-giardino/gateway-cropped-mpx84bxb.png",
+                "projects/mosaics-of-urban-giardino/winter-garden-mpx858ek.png",
+                "projects/mosaics-of-urban-giardino/section-bb-activity-cropped-mpxvwx8x.png",
+                "projects/mosaics-of-urban-giardino/dining-hall-mpxwiryj.png",
+                "projects/mosaics-of-urban-giardino/drying-tower-mpxwogpx.png",
+                "projects/mosaics-of-urban-giardino/waste-hall-mq0xlu32.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "A facade that grows",
+          "text": "An independent structure outside the thermal envelope shades the homes and gives plants somewhere to climb.",
+          "blocks": [
+            {
+              "row": [
+                "projects/mosaics-of-urban-giardino/exoskeleton-elevation-mpxwdi0a.png",
+                "projects/mosaics-of-urban-giardino/exoskeleton-facade-mpxwcln3.png",
+                "projects/mosaics-of-urban-giardino/exoskeleton-corridor-mpxwf61z.png"
+              ]
+            },
+            {
+              "row": [
+                "projects/mosaics-of-urban-giardino/exoskeleton-planter-1-20-02-cropped-mq0xi9v3.png",
+                "projects/mosaics-of-urban-giardino/market-interface-cropped-mq0wyoe4.png",
+                "projects/mosaics-of-urban-giardino/market-interface-cropped-mq0x4ohb.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Every element feeds the next",
+          "text": "Food, materials, birds and insects share the same building.",
+          "blocks": [
+            {
+              "wide": [
+                "projects/mosaics-of-urban-giardino/section-aa-mpx9319c.png"
+              ]
+            },
+            {
+              "row": [
+                "projects/mosaics-of-urban-giardino/spatial-strategy9-cropped-mpxwnnri.png",
+                "projects/mosaics-of-urban-giardino/workshop-interface-cropped-mq0xnwyq.png",
+                "projects/mosaics-of-urban-giardino/living-experience-cropped-mpxwl0vw.png"
+              ]
+            },
+            {
+              "row": [
+                "projects/mosaics-of-urban-giardino/bird-nook-1-10-cropped-mq0x7hep.png",
+                "projects/mosaics-of-urban-giardino/brid-box-02-cropped-mq0xgu2g.png",
+                "projects/mosaics-of-urban-giardino/rammed-earth-insect-hotel-01-cropped-mq0xpcbi.png"
+              ]
+            },
+            {
+              "wide": [
+                "projects/mosaics-of-urban-giardino/materials-mpxwr0yf.png"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "syraka",
@@ -495,7 +627,101 @@
             "Existing",
             "Proposed"
           ],
-          "caption": "Siracusa as it is and as the masterplan proposes. Drag to compare."
+          "caption": "Siracusa as it is and as the masterplan proposes. Drag to compare.",
+          "ratio": 0.985,
+          "at": "50% 50%"
+        }
+      ],
+      "story": [
+        {
+          "title": "Meeting Siracusa",
+          "text": "A field trip in October 2025 set out the identity of the city and the challenges it faces.",
+          "blocks": [
+            {
+              "play": [
+                "video:vjf28X4mHvY"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "One loop of water and green",
+          "text": "Syraka means a city with an abundance of water. The Loop brings it back.",
+          "blocks": [
+            {
+              "wide": [
+                "projects/syraka/syraka-vision-panorama.jpg"
+              ]
+            },
+            {
+              "play": [
+                "projects/syraka/masterplan-final-before-mpx55yjl.png"
+              ]
+            },
+            {
+              "wide": [
+                "projects/syraka/principle-parti-cropped-mpx50vrz.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Quarries that hold the rain",
+          "text": "Eight abandoned quarries capture rainfall, grow food and return to the people.",
+          "blocks": [
+            {
+              "wide": [
+                "projects/syraka/latomie-d-acqua-01-mpx6oyop.png"
+              ]
+            },
+            {
+              "wide": [
+                "projects/syraka/latomie-d-acqua-02-mpx6pvg2.png"
+              ]
+            },
+            {
+              "beside": [
+                "projects/syraka/performance-theatre-mpx6rnta.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "One kit of parts, four places",
+          "text": "A timber kit inspired by coltura promiscua. Each drawing builds the place beside it.",
+          "blocks": [
+            {
+              "walk": [
+                [
+                  "projects/syraka/kit-of-parts-walkway.png",
+                  "projects/syraka/porto-piccolo-ruins-mpx6ucva.png"
+                ],
+                [
+                  "projects/syraka/market-1-cropped-mpx70n6n.png",
+                  "projects/syraka/market-mpx7382m.png"
+                ],
+                [
+                  "projects/syraka/activities-cropped-mpx75kze.png",
+                  "projects/syraka/lido-seating-mpx768ch.png"
+                ],
+                [
+                  "projects/syraka/carbon-capturing-cropped-mpx78809.png",
+                  "projects/syraka/marine-research-mpx78y45.png"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "How the city runs",
+          "text": "Energy, water and waste, drawn as one section.",
+          "blocks": [
+            {
+              "wide": [
+                "projects/syraka/syraka-toolkit-mpx5oee7.png"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -652,7 +878,71 @@
           "Upper ground and first"
         ],
         "caption": "Follow the visitor from the soil to the canopy. The path below ground echoes the spread of mycelium; above, the tree walk spirals up the way mushrooms emerge."
-      }
+      },
+      "story": [
+        {
+          "title": "A site that steps down",
+          "text": "The building follows a six metre change in level.",
+          "blocks": [
+            {
+              "beside": [
+                "projects/mycocycle-studio/overall-site-red-cropped-mpx288iv.png"
+              ]
+            },
+            {
+              "wide": [
+                "projects/mycocycle-studio/massing-models-annotated-mpx3hrbk.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Built like a tree",
+          "text": "Roots grow the mushrooms, the trunk carries services and people, and the canopy captures light and rain.",
+          "blocks": [
+            {
+              "play": [
+                "projects/mycocycle-studio/render-exterior.jpg"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Tested by hand",
+          "text": "Models at 1:50 and 1:20.",
+          "blocks": [
+            {
+              "row": [
+                "projects/mycocycle-studio/convex-iso-cropped-mpx3oija.png",
+                "projects/mycocycle-studio/canvex-facade-cropped-mpx3nl79.png",
+                "projects/mycocycle-studio/e2697d77-78e0-429d-a375-bad3cbbeef38-mpx3l81s.png",
+                "projects/mycocycle-studio/20250920-perspective-cropped-mpx3phnw.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "From the soil to the canopy",
+          "text": "Visitors trace the mushroom's life cycle, starting underground.",
+          "blocks": [
+            {
+              "play": [
+                "projects/mycocycle-studio/overall-journey-02-mpx34rct.png"
+              ]
+            },
+            {
+              "wide": [
+                "projects/mycocycle-studio/p002-undercroft-cropped-mpx3bilr.png"
+              ]
+            },
+            {
+              "wide": [
+                "projects/mycocycle-studio/short-section.jpg"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "lucys-room",
@@ -860,6 +1150,96 @@
           "image": "projects/lucys-room/exploded-therapy-room-cropped-mpy1744d.png",
           "as": "room"
         }
+      ],
+      "story": [
+        {
+          "title": "Between hospital and meadow",
+          "text": "A protective courtyard, on an axis that connects back to Warneford Hospital.",
+          "blocks": [
+            {
+              "wide": [
+                "projects/lucys-room/overall-site-illustration-mpy1f1xr.png"
+              ]
+            },
+            {
+              "beside": [
+                "projects/lucys-room/massing-strategy-cropped-mpy0roov.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "From public to private",
+          "text": "The section moves from the theatre to the therapy rooms. So does the visitor.",
+          "blocks": [
+            {
+              "wide": [
+                "projects/lucys-room/long-section.png"
+              ]
+            },
+            {
+              "walk": [
+                "projects/lucys-room/public-axis-mpy0x8hl.png",
+                "projects/lucys-room/performance-garden-mpy0w8gq.png",
+                "projects/lucys-room/louvres-opened-orchestra-mpy1dbs8.png",
+                "projects/lucys-room/light-filled-cloister-mpy122of.png",
+                "projects/lucys-room/individual-therapy-room-mpy19470.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Rooms around a garden",
+          "text": "The music rooms surround the garden like potted plants, a symbol of nurture and growth.",
+          "blocks": [
+            {
+              "play": [
+                "projects/lucys-room/circulation-cloister-cropped-mpy0zpqu.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "A room tuned for music",
+          "text": "Ceiling, walls and fabric all shape the sound.",
+          "blocks": [
+            {
+              "play": [
+                "projects/lucys-room/exploded-therapy-room-cropped-mpy1744d.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Cut through the wall",
+          "text": "What the facade shows, and what it holds.",
+          "blocks": [
+            {
+              "play": [
+                "projects/lucys-room/1-50-auditorium-elevation-cropped-mpy1ha0o.png"
+              ]
+            },
+            {
+              "play": [
+                "projects/lucys-room/planter-facade-elevation-cropped-mpy1ksdx.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Made to be touched",
+          "text": "The cloister facade as a model, and its textures at full size.",
+          "blocks": [
+            {
+              "row": [
+                "projects/lucys-room/01-perspective-tectomic-model-mpy1sc3p.png",
+                "projects/lucys-room/15-model-close-up-mpy1sr2u.png",
+                "projects/lucys-room/05-terracotta-material-cropped-mpy1tze6.png",
+                "projects/lucys-room/06-reclaimed-brick-material-cropped-mpy1uqrv.png"
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -979,7 +1359,20 @@
           "Vertical foliage"
         ],
         "caption": "Matrix of design options for the tender application, set against two neighbouring campus buildings."
-      }
+      },
+      "story": [
+        {
+          "title": "Six ways to shape a campus",
+          "text": "Options drawn for the tender, before one was developed for planning.",
+          "blocks": [
+            {
+              "play": [
+                "projects/south-west-campus/elevation-void-bottom-1-mpy2cb4o.png"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "residential-works",
@@ -1065,7 +1458,38 @@
         "south-west-campus",
         "lucys-room"
       ],
-      "thumbnailFraming": {}
+      "thumbnailFraming": {},
+      "story": [
+        {
+          "title": "3 Hamilton Road",
+          "text": "From the existing house to the proposal.",
+          "blocks": [
+            {
+              "row": [
+                "projects/residential-works/hamilton-road-existing.jpg",
+                "projects/residential-works/hamilton-road-proposed-elevation.png"
+              ]
+            },
+            {
+              "beside": [
+                "projects/residential-works/hamilton-road-proposed-plan.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "9 Dower Cottage",
+          "text": "A kitchen and dining extension that opens onto the garden.",
+          "blocks": [
+            {
+              "row": [
+                "projects/residential-works/dower-cottage-elevation-2-mq0wr21p.png",
+                "projects/residential-works/dower-cottage-elevation-1-mq0wr980.png"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "waterway-bridge",
@@ -1135,6 +1559,31 @@
       "relatedProjects": [
         "south-west-campus",
         "syraka"
+      ],
+      "story": [
+        {
+          "title": "Across the waterway",
+          "text": "The bridge ties into the masterplan of the district.",
+          "blocks": [
+            {
+              "wide": [
+                "projects/waterway-bridge/masterplan.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Two speeds, one crossing",
+          "text": "Pedestrian platforms hover above the motorway, with views of the bay.",
+          "blocks": [
+            {
+              "row": [
+                "projects/waterway-bridge/section-exploded.png",
+                "projects/waterway-bridge/sectional-perspective-01.png"
+              ]
+            }
+          ]
+        }
       ]
     }
   ],

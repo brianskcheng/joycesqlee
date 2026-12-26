@@ -198,7 +198,7 @@
         grid.appendChild(card);
       });
       this.wireViews();
-      if (!editing()) Opening.build(this);
+      if (!editing()) Table.build(this);
     },
 
     wireViews: function () {
@@ -260,11 +260,11 @@
       html += '</div></div>';
 
       html += '<div class="views" id="set"><span class="views__count">' + this.gallery.length + ' drawings and images</span><div class="views__set" role="group" aria-label="View">' +
-        '<button type="button" aria-pressed="true" data-set="full">Full size</button><button type="button" aria-pressed="false" data-set="overview">Overview</button></div></div>' +
+        '<button type="button" aria-pressed="true" data-set="full">Story</button><button type="button" aria-pressed="false" data-set="overview">Overview</button></div></div>' +
         '<div class="sheets">' + this.gallery.map(function (g, i) {
           var m = images[g.src];
           return '<button type="button" data-zoom="' + i + '" style="--r:' + (m ? m.w / m.h : 1.33).toFixed(3) + '" aria-label="Enlarge: ' + self.escapeAttr(g.caption || 'drawing') + '"><img ' + self.source(g.src, '240px') + ' alt="" loading="lazy"></button>';
-        }).join('') + '</div><div class="project-page__images">';
+        }).join('') + '</div>' + (editing() ? '' : this.chaptersHtml(p)) + '<div class="project-page__images' + (editing() ? '' : ' story') + '">';
 
       // Visitors get the slider and the option picker in place of the loose images
       var skip = {};
@@ -285,7 +285,8 @@
         });
       }
       var list = p.images.map(function (img, i) { return { img: img, i: i }; }).filter(function (o) { return !skip[o.i]; });
-      for (var n = 0; n < list.length; n++) {
+      if (!editing()) html += this.storyHtml(p, swap, list);
+      else for (var n = 0; n < list.length; n++) {
         var a = list[n];
         var b = list[n + 1];
         if (swap[a.i]) { html += swap[a.i]; continue; }
@@ -306,6 +307,94 @@
           : next.thumbnail ? '<div class="next__image"><img ' + this.source(next.thumbnail, '(max-width: 760px) 300px, 92vw') + ' alt="" loading="lazy"></div>' : '') + '</a></div>';
       box.innerHTML = html;
       this.wireProject(box);
+    },
+
+    // ---------- The story: each project told in chapters ----------
+    // Written in data/projects.json as "story". Pictures are named by file, so captions still come from the editor.
+    chaptersHtml: function (p) {
+      var self = this;
+      if (!p.story || p.story.length < 2) return '';
+      return '<nav class="chapters" aria-label="Chapters"><p class="chapters__now" aria-hidden="true"></p>' + p.story.map(function (c, i) {
+        return '<a href="#chapter-' + (i + 1) + '"><i></i><span>' + self.escapeHtml(c.title) + '</span></a>';
+      }).join('') + '</nav>';
+    },
+
+    storyHtml: function (p, swap, list) {
+      var self = this, esc = this.escapeHtml.bind(this), used = {};
+      var key = function (img) { return img.src || (img.youtubeId ? 'video:' + img.youtubeId : ''); };
+      var byKey = {};
+      p.images.forEach(function (img, i) { if (key(img)) byKey[key(img)] = { img: img, i: i }; });
+      function get(k) { used[k] = true; return byKey[k]; }
+      function figure(o, sizes) {
+        var r = self.ratio(o.img);
+        return '<figure class="shot" style="--r:' + r.toFixed(4) + '">' + self.zoomable(o.img.src, o.img.caption, sizes) + (o.img.caption ? '<figcaption class="project-page__caption">' + esc(o.img.caption) + '</figcaption>' : '') + '</figure>';
+      }
+      var phone = '(max-width: 760px) 300px, ';
+      function block(b) {
+        var kind = Object.keys(b)[0], items = b[kind];
+        if (kind === 'walk') {
+          var steps = items.map(function (k) { return [].concat(k).map(get).filter(Boolean); }).filter(function (s) { return s.length; });
+          return '<div class="walk"><div class="walk__stage">' + steps.map(function (s, i) {
+            return '<div class="walk__scene' + (i ? '' : ' is-on') + (s.length > 1 ? ' walk__scene--pair' : '') + '">' + s.map(function (o) { return self.zoomable(o.img.src, o.img.caption, phone + (s.length > 1 ? '34vw' : '62vw')); }).join('') + '</div>';
+          }).join('') + '</div><ol class="walk__steps">' + steps.map(function (s, i) {
+            return '<li' + (i ? '' : ' class="is-on"') + '>' + s.map(function (o) { return o.img.caption ? '<p>' + esc(o.img.caption) + '</p>' : ''; }).join('') + '</li>';
+          }).join('') + '</ol></div>';
+        }
+        var found = items.map(get).filter(Boolean);
+        if (!found.length) return '';
+        if (kind === 'play') return found.map(function (o) { return swap[o.i] || self.buildImageHtml(o.img, false, o.i); }).join('');
+        if (kind === 'row') return '<div class="shots">' + found.map(function (o) { return figure(o, phone + Math.round(92 / found.length) + 'vw'); }).join('') + '</div>';
+        return '<div class="shots shots--' + kind + '">' + found.map(function (o) { return figure(o, phone + (kind === 'wide' ? '92vw' : '46vw')); }).join('') + '</div>';
+      }
+      var story = p.story || [];
+      var html = story.map(function (c, i) {
+        return '<section class="chapter" id="chapter-' + (i + 1) + '"><header class="chapter__head"><h2>' + esc(c.title) + '</h2>' + (c.text ? '<p>' + esc(c.text) + '</p>' : '') + '</header>' + c.blocks.map(block).join('') + '</section>';
+      }).join('');
+      // Anything added later in the editor and not yet placed in a chapter still shows
+      [p.compare, p.assembly].forEach(function (set) { (set || []).forEach(function (c) { [c.before, c.after, c.image].forEach(function (k) { if (k) used[k] = true; }); }); });
+      if (p.options) p.options.images.forEach(function (k) { used[k] = true; });
+      var rest = list.filter(function (o) { return key(o.img) && !used[key(o.img)]; });
+      if (rest.length) {
+        html += '<section class="chapter"><header class="chapter__head"><h2>' + (story.length ? 'More drawings' : 'Drawings') + '</h2></header>';
+        for (var n = 0; n < rest.length; n += 2) html += rest[n].img.type === 'video' ? this.buildImageHtml(rest[n--].img, false, 0) : '<div class="shots">' + rest.slice(n, n + 2).map(function (o) { return figure(o, phone + '46vw'); }).join('') + '</div>';
+        html += '</section>';
+      }
+      return html;
+    },
+
+    wireStory: function (box) {
+      var bar = box.querySelector('.chapters');
+      var tabs = bar ? bar.querySelectorAll('a') : [], now = bar && bar.querySelector('.chapters__now');
+      var parts = box.querySelectorAll('.chapter');
+      var walks = [].map.call(box.querySelectorAll('.walk'), function (w) { return { scenes: w.querySelectorAll('.walk__scene'), steps: w.querySelectorAll('.walk__steps li'), on: 0 }; });
+      tabs.forEach(function (a, i) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          parts[i].scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+        });
+      });
+      if (this.onStory) window.removeEventListener('scroll', this.onStory);
+      this.onStory = function () {
+        var h = window.innerHeight, line = h * 0.45, here = 0;
+        parts.forEach(function (c, i) {
+          var r = c.getBoundingClientRect();
+          if (r.top < line) here = i;
+          if (tabs[i]) tabs[i].style.setProperty('--p', clamp((line - r.top) / Math.max(1, r.height), 0, 1).toFixed(3));
+        });
+        tabs.forEach(function (a, i) { if (i === here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+        if (now && tabs[here] && now.textContent !== tabs[here].textContent) now.textContent = tabs[here].textContent;
+        walks.forEach(function (w) {
+          var on = 0;
+          w.steps.forEach(function (s, i) { if (s.getBoundingClientRect().top < h * (window.innerWidth <= 760 ? 0.82 : 0.62)) on = i; });
+          if (on === w.on) return;
+          w.on = on;
+          [w.scenes, w.steps].forEach(function (set) { set.forEach(function (e, i) { e.classList.toggle('is-on', i === on); }); });
+        });
+      };
+      window.addEventListener('scroll', this.onStory, { passive: true });
+      this.onStory();
     },
 
     zoomable: function (src, caption, sizes, style, extra) {
@@ -334,7 +423,7 @@
 
     compareHtml: function (c) {
       var show = c.show || [c.before, c.after];
-      return '<figure class="compare project-page__figure--tall' + (c.ratio && c.ratio < 0.8 ? ' compare--upright' : c.ratio > 1.6 ? ' compare--wide' : '') + '"><div class="compare__frame" style="--x:' + (c.start || 50) + '%' + (c.ratio ? ';aspect-ratio:' + c.ratio.toFixed(4) : '') + (c.at ? ';--at:' + c.at : '') + '"><img ' + this.source(show[1], '(max-width: 760px) 300px, 92vw') + ' alt="' + this.escapeAttr(c.labels[1]) + '" loading="lazy">' +
+      return '<figure class="compare project-page__figure--tall' + (c.ratio && c.ratio < 1.1 ? ' compare--upright' : c.ratio > 1.6 ? ' compare--wide' : '') + '"><div class="compare__frame" style="--x:' + (c.start || 50) + '%' + (c.ratio ? ';aspect-ratio:' + c.ratio.toFixed(4) + ';--r:' + c.ratio.toFixed(4) : '') + (c.at ? ';--at:' + c.at : '') + '"><img ' + this.source(show[1], '(max-width: 760px) 300px, 92vw') + ' alt="' + this.escapeAttr(c.labels[1]) + '" loading="lazy">' +
         '<img class="compare__top" ' + this.source(show[0], '(max-width: 760px) 300px, 92vw') + ' alt="' + this.escapeAttr(c.labels[0]) + '" loading="lazy">' +
         '<span class="compare__tag compare__tag--a">' + this.escapeHtml(c.labels[0]) + '</span><span class="compare__tag compare__tag--b">' + this.escapeHtml(c.labels[1]) + '</span>' +
         '<div class="compare__line"></div>' +
@@ -359,6 +448,7 @@
     },
 
     wireProject: function (box) {
+      this.wireStory(box);
       var gallery = this.gallery;
       var root = box.firstElementChild;
       var sets = box.querySelectorAll('[data-set]');
@@ -709,36 +799,106 @@
 
   // ---------- The opening picture ----------
   // One artwork at a time, changing slowly. It waits while you are looking at something else.
-  var OPENING = [ // [project, file, description]
-    ['mycocycle-studio', 'mycocycle', 'Section through MycoCycle Studio: people, robots and tree columns inside, mycelium in the soil below'],
-    ['syraka', 'syraka', 'Aerial drawing of Syraka 2075, Siracusa meeting the sea'],
-    ['mosaics-of-urban-giardino', 'mosaics', 'A gardener walking towards the lemon tree'],
-    ['lucys-room', 'lucys', 'People talking in the sensory garden'],
-    ['waterway-bridge', 'bridge', 'The bridge seen from above the river']
+  // ---------- The table at the top of the homepage ----------
+  // Joyce's models stand on her own plans. Everything is out at first, then each project takes the table in turn.
+  var GROUND = {
+    'mosaics-of-urban-giardino': ['#eeac35', 'mosaics'],
+    'syraka': ['#a5b885', 'syraka'],
+    'mycocycle-studio': ['#d2988d', 'mycocycle'],
+    'lucys-room': ['#da8a5e', 'lucys'],
+    'south-west-campus': ['#d9bd95', 'campus'],
+    'residential-works': ['#d3b05e', 'residential'],
+    'waterway-bridge': ['#a9b3a4', 'bridge']
+  };
+  // file, project, file width and height, then [across %, down %, width] for: everything out | its own turn | the same two on a phone
+  var PIECES = [
+    ['tree', 'mosaics-of-urban-giardino', 1300, 1005, [51, 69, 33], [52, 62, 45], [50, 74, 90], [50, 73, 98]],
+    ['tower', 'mosaics-of-urban-giardino', 307, 1046, 0, [88, 47, 9.5], 0, [87, 16, 13]],
+    ['birds', 'mosaics-of-urban-giardino', 695, 1011, 0, [11, 30, 13], 0, [17, 15, 26]],
+    ['insects', 'mosaics-of-urban-giardino', 695, 867, 0, [15, 77, 14], 0, 0],
+    ['market', 'syraka', 698, 656, [30, 82, 14], [23, 66, 28], 0, [30, 65, 58]],
+    ['seagrass', 'syraka', 697, 522, [91, 82, 16], [76, 70, 29], 0, [70, 82, 58]],
+    ['walkway', 'syraka', 695, 484, 0, [13, 17, 17], 0, [24, 13, 40]],
+    ['garden', 'syraka', 698, 380, 0, [86, 17, 20], 0, [74, 15, 48]],
+    ['column', 'mycocycle-studio', 697, 802, [89, 16, 11.5], [25, 58, 26], [82, 14, 31], [27, 69, 50]],
+    ['roots', 'mycocycle-studio', 699, 709, [11, 80, 15], [72, 63, 29], 0, [74, 78, 52]],
+    ['facade', 'mycocycle-studio', 700, 719, 0, [89, 19, 14], 0, [80, 13, 30]],
+    ['cloister', 'lucys-room', 697, 758, [33, 14, 11.5], [27, 59, 27], 0, [27, 75, 50]],
+    ['room', 'lucys-room', 640, 974, [73, 74, 11.5], [75, 56, 23], 0, [76, 71, 40]],
+    ['terracotta', 'lucys-room', 697, 790, 0, [51, 85, 13], 0, [16, 15, 28]],
+    ['campus', 'south-west-campus', 833, 529, [13, 14, 17], [50, 62, 49], [26, 13, 44], [50, 73, 98]],
+    ['option-a', 'south-west-campus', 640, 321, 0, [13, 18, 18], 0, [25, 11, 42]],
+    ['option-b', 'south-west-campus', 640, 334, 0, [87, 18, 18], 0, [76, 16, 40]],
+    ['house', 'residential-works', 900, 575, [52, 11, 14], [50, 62, 50], 0, [50, 74, 96]],
+    ['bridge', 'waterway-bridge', 840, 667, [71, 13, 13], [50, 58, 44], 0, [50, 71, 96]]
   ];
-  var Opening = (function () {
-    var box = byId('opening');
-    if (!box) return { build: function () {} };
-    var title = byId('opening-title'), place = byId('opening-place'), pause = byId('opening-pause');
+  var Table = (function () {
+    var root = byId('table');
+    if (!root) return { build: function () {} };
+    var stage = byId('table-stage'), title = byId('opening-title'), place = byId('opening-place'), pause = byId('opening-pause'), bars = byId('opening-steps');
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var slides = [], at = 0, timer = 0, paused = still, visible = true, started = false;
+    var ALL = -1, HOLD = 8000;
+    var app, shows = [], pieces = [], unders = {}, at = ALL, timer = 0, paused = still, visible = true, started = false, hover = null;
 
-    function load(n) {
-      var s = slides[n];
-      if (!s.ready) {
-        var i = s.img = document.createElement('img'), f = 'assets/opening/' + s.o[1];
-        i.alt = s.o[2];
-        i.width = 2400; i.height = 1125;
-        i.sizes = '(max-width: 760px) 500px, 100vw';
-        i.srcset = f + '-s.webp 1500w, ' + f + '.webp ' + (s.o[1] === 'mycocycle' ? 3200 : 2400) + 'w';
-        i.src = f + '-s.webp';
-        box.appendChild(i);
-        s.ready = i.decode().catch(function () {});
+    function tall() { return stage.clientWidth < stage.clientHeight; }
+    function under(slug) {
+      var g = GROUND[slug];
+      if (!g) return null;
+      if (!unders[slug]) {
+        var i = unders[slug] = document.createElement('img');
+        i.alt = '';
+        i.src = 'assets/table/under-' + g[1] + '.webp';
+        byId('table-under').appendChild(i);
       }
-      return s.ready;
+      return unders[slug];
     }
-    // One short bar per project; the current one fills as its time runs
-    var bars = byId('opening-steps');
+    // Colour and plan underfoot
+    function ground(slug) {
+      document.body.style.setProperty('--ground', GROUND[slug] ? GROUND[slug][0] : app.sky(slug));
+      var u = under(slug);
+      Object.keys(unders).forEach(function (k) { unders[k].classList.toggle('is-on', unders[k] === u); });
+    }
+    function say(slug) {
+      var p = slug && app.find(slug);
+      title.textContent = p ? p.title : 'Architecture portfolio';
+      title.href = p ? link(slug) : '#projects';
+      place.textContent = p ? plain(p.cardMeta) : 'Seven projects, one table';
+    }
+    function load(piece) {
+      if (piece.loaded) return;
+      piece.loaded = true;
+      piece.el.querySelectorAll('img').forEach(function (i) { i.src = i.getAttribute('data-src'); });
+    }
+    function lay() {
+      var w = stage.clientWidth, h = stage.clientHeight, up = tall(), unit = (up ? Math.min(w, h * 0.62) : Math.min(w, h * 1.85)) / 100;
+      var slug = at === ALL ? null : shows[at].slug;
+      pieces.forEach(function (q) {
+        var d = q.d, home = up ? d[6] : d[4], own = up ? d[7] : d[5];
+        var spot = slug === null ? home : d[1] === slug ? own : 0;
+        var from = own || home || [50, 60, 20], x, y, size = (spot || from)[2] * unit;
+        if (spot) {
+          x = spot[0] / 100 * w; y = spot[1] / 100 * h;
+          // keep the arrangement together on very wide screens
+          x = w / 2 + (x - w / 2) * Math.min(1, unit * (up ? 130 : 112) / w);
+          load(q);
+        } else { // off the nearest edge of the table
+          var side = from[0] < 40 ? -1 : from[0] > 60 ? 1 : 0;
+          x = side ? w / 2 + side * (w / 2 + size) : w / 2;
+          y = side ? from[1] / 100 * h : h + 130 + size * d[3] / d[2] / 2;
+        }
+        q.size = size;
+        q.el.style.width = (own || home || from)[2] * unit + 'px';
+        var k = size / ((own || home || from)[2] * unit);
+        q.at = [x, y, k];
+        q.out = !spot;
+        q.el.style.zIndex = Math.round((spot || from)[1]);
+        q.el.setAttribute('tabindex', spot ? '0' : '-1');
+        q.el.classList.toggle('is-out', !spot);
+        put(q);
+      });
+    }
+    function put(q) { q.el.style.transform = 'translate(-50%, -50%) translate(' + (q.at[0] + q.dx).toFixed(1) + 'px, ' + (q.at[1] + q.dy).toFixed(1) + 'px) scale(' + q.at[2].toFixed(4) + ')'; }
+
     function mark(running) {
       Array.prototype.forEach.call(bars.children, function (b, k) {
         b.classList.remove('is-running');
@@ -746,82 +906,154 @@
         if (k === at && running) { void b.offsetWidth; b.classList.add('is-running'); }
       });
     }
-
-    var asked = 0;
     function show(n) {
-      var mine = ++asked;
-      clearTimeout(timer);
-      return load(n).then(function () {
-        if (mine !== asked) return; // a later click won
-        at = n;
-        slides.forEach(function (s, k) {
-          if (!s.img) return;
-          s.img.classList.toggle('is-on', k === n);
-          s.img.setAttribute('aria-hidden', String(k !== n));
-        });
-        title.textContent = slides[n].p.title;
-        title.href = box.href = link(slides[n].p.slug);
-        place.textContent = plain(slides[n].p.cardMeta);
-        wait();
-      });
+      at = n;
+      hover = null;
+      stage.classList.remove('is-looking');
+      pieces.forEach(function (q) { q.dx = q.dy = 0; });
+      var slug = n === ALL ? null : shows[n].slug;
+      ground(slug || shows[0].slug);
+      say(slug);
+      lay();
+      wait();
     }
     function wait() {
       clearTimeout(timer);
-      var running = !(paused || !visible || document.hidden);
+      var running = !(paused || !visible || document.hidden || hover);
       mark(running);
       if (!running) return;
-      load((at + 1) % slides.length);
-      timer = setTimeout(function () { show((at + 1) % slides.length); }, 7000);
+      timer = setTimeout(function () { step(1); }, at === ALL ? 6000 : HOLD);
+      // have the next arrangement ready before it is needed
+      var next = shows[(at + 1) % shows.length].slug;
+      setTimeout(function () { under(next); pieces.forEach(function (q) { if (q.d[1] === next && (tall() ? q.d[7] : q.d[5])) load(q); }); }, 1500);
     }
-    // Arrows, arrow keys and a sideways swipe all step through the projects
+    // All of it, then one project at a time, then round again
     function step(by) {
       if (!started) return;
-      show((at + by + slides.length) % slides.length);
-      load((at + 2 * by + slides.length * 2) % slides.length);
+      var n = shows.length + 1;
+      show((at + 1 + by + n) % n - 1);
     }
-    var frame = box.parentNode, sx = null, sy = 0, swiped = false;
-    frame.querySelectorAll('[data-step]').forEach(function (b) {
-      b.addEventListener('click', function () { step(+b.getAttribute('data-step')); });
+    function look(q) {
+      hover = q;
+      stage.classList.toggle('is-looking', !!q && at === ALL);
+      pieces.forEach(function (o) { o.el.classList.toggle('is-kin', !!q && o.d[1] === q.d[1]); });
+      var slug = q ? q.d[1] : at === ALL ? null : shows[at].slug;
+      ground(slug || shows[0].slug);
+      say(slug);
+      wait();
+    }
+
+    // The pointer is the sun: shadows swing away from it. Left alone, the sun drifts.
+    var sun = [0.3, 0.3], want = [0.3, 0.3], idle = true, last = 0;
+    function light(t) {
+      requestAnimationFrame(light);
+      if (!visible || document.hidden || t - last < 30) return;
+      last = t;
+      if (idle) want = [0.5 + 0.42 * Math.sin(t / 5200), 0.35 + 0.15 * Math.cos(t / 7100)];
+      var x = (want[0] - sun[0]) * 0.07, y = (want[1] - sun[1]) * 0.07;
+      if (Math.abs(x) + Math.abs(y) < 0.0004) return;
+      sun[0] += x; sun[1] += y;
+      stage.style.setProperty('--skew', ((sun[0] - 0.5) * 108).toFixed(1) + 'deg');
+      stage.style.setProperty('--long', (0.62 - sun[1] * 0.42).toFixed(3));
+      stage.style.setProperty('--turn', ((0.5 - sun[0]) * 3).toFixed(2) + 'deg');
+    }
+    root.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = root.getBoundingClientRect();
+      idle = false;
+      want = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
     });
-    frame.addEventListener('keydown', function (e) {
+    root.addEventListener('pointerleave', function () { idle = true; });
+
+    function make(d, n) {
+      var el = document.createElement('a');
+      var q = { d: d, el: el, dx: 0, dy: 0, at: [0, 0, 1] };
+      var p = app.find(d[1]);
+      el.className = 'piece is-raised';
+      el.href = link(d[1]);
+      el.draggable = false;
+      el.setAttribute('aria-label', p.title);
+      el.style.setProperty('--n', n);
+      el.innerHTML = '<img class="piece__shade" data-src="assets/table/' + d[0] + '-shade.webp" alt=""><img class="piece__pic" data-src="assets/table/' + d[0] + '.webp" width="' + d[2] + '" height="' + d[3] + '" alt="">';
+      // Pick it up and put it down somewhere else. A click without moving opens the project.
+      var grab = null, moved = false;
+      el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !document.querySelector('.piece.is-held')) look(q); });
+      el.addEventListener('pointerleave', function () { if (!grab) look(null); });
+      el.addEventListener('focus', function () { if (el.matches(':focus-visible')) look(q); });
+      el.addEventListener('blur', function () { if (hover === q) look(null); });
+      el.addEventListener('pointerdown', function (e) {
+        if (e.button) return;
+        moved = false;
+        if (e.pointerType !== 'mouse') return; // on a phone, a drag scrolls or swipes
+        grab = [e.clientX - q.dx, e.clientY - q.dy, e.clientX, e.clientY];
+        el.setPointerCapture(e.pointerId);
+      });
+      el.addEventListener('pointermove', function (e) {
+        if (!grab) return;
+        if (!moved && Math.hypot(e.clientX - grab[2], e.clientY - grab[3]) < 6) return;
+        moved = true;
+        el.classList.add('is-held');
+        q.dx = e.clientX - grab[0];
+        q.dy = e.clientY - grab[1];
+        put(q);
+      });
+      function drop() { grab = null; el.classList.remove('is-held'); }
+      el.addEventListener('pointerup', drop);
+      el.addEventListener('pointercancel', drop);
+      el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      el.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } });
+      stage.appendChild(el);
+      return q;
+    }
+
+    root.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { step(+b.getAttribute('data-step')); }); });
+    root.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
     });
-    frame.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiped = false; }, { passive: true });
-    frame.addEventListener('touchend', function (e) {
+    var sx = null, sy = 0, swiped = false;
+    stage.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiped = false; }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
       if (sx === null) return;
       var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
       sx = null;
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { swiped = true; step(dx < 0 ? 1 : -1); }
     }, { passive: true });
-    box.addEventListener('click', function (e) { if (swiped) { swiped = false; e.preventDefault(); e.stopPropagation(); } });
-
+    stage.addEventListener('click', function (e) { if (swiped) { swiped = false; e.preventDefault(); e.stopPropagation(); } }, true);
     pause.addEventListener('click', function () {
       paused = !paused;
       pause.textContent = paused ? 'Play' : 'Pause';
       wait();
     });
     document.addEventListener('visibilitychange', function () { if (started) wait(); });
-    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (started) wait(); }, { threshold: 0.3 }).observe(box);
 
     return {
-      build: function (app) {
+      build: function (a) {
         if (started) return;
-        slides = OPENING.map(function (o) { return { o: o, p: app.find(o[0]) }; }).filter(function (s) { return s.p; });
-        if (!slides.length) return;
+        app = a;
+        shows = Object.keys(GROUND).filter(function (s) { return app.find(s); }).map(function (s) { return { slug: s }; });
+        if (!shows.length) return;
         started = true;
-        slides.forEach(function (o, n) {
+        pieces = PIECES.filter(function (d) { return app.find(d[1]); }).map(make);
+        shows.forEach(function (s, n) {
           var b = document.createElement('button');
           b.type = 'button';
-          b.setAttribute('aria-label', 'Show ' + o.p.title);
+          b.setAttribute('aria-label', 'Show ' + app.find(s.slug).title);
           b.innerHTML = '<i></i>';
           b.addEventListener('click', function () { show(n); });
           bars.appendChild(b);
         });
-        // each visit opens on a different project
-        try { at = (+(localStorage.getItem('opening') || 0)) % slides.length || 0; localStorage.setItem('opening', at + 1); } catch (e) {}
         if (paused) pause.textContent = 'Play';
-        show(at);
+        show(ALL);
+        // set everything down, one piece after another
+        requestAnimationFrame(function () { requestAnimationFrame(function () { pieces.forEach(function (q) { q.el.classList.remove('is-raised'); }); }); });
+        if (!still) requestAnimationFrame(light);
+        new IntersectionObserver(function (e) {
+          visible = e[0].isIntersecting;
+          wait();
+        }, { threshold: 0.3 }).observe(root);
+        new IntersectionObserver(function (e) { document.body.classList.toggle('on-table', e[0].isIntersecting); }, { rootMargin: '-64px 0px 0px 0px' }).observe(root);
+        new ResizeObserver(lay).observe(stage);
       }
     };
   })();

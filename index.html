@@ -51,16 +51,18 @@
 
   <main class="page-main" id="main">
     <section class="hero">
-      <!-- The opening picture changes slowly between projects: js/main.js, OPENING -->
-      <div class="opening-frame">
-        <a class="opening" id="opening" href="project.html?slug=mycocycle-studio" tabindex="-1"></a>
+      <!-- Joyce's models on her own plans: js/main.js, PIECES -->
+      <div class="table" id="table">
+        <div class="table__under" id="table-under" aria-hidden="true"></div>
+        <p class="table__name" aria-hidden="true"><span>Joyce</span> <span>Lee</span></p>
+        <div class="table__stage" id="table-stage"></div>
         <button type="button" class="arrow arrow--prev" data-step="-1" aria-label="Previous project"></button>
         <button type="button" class="arrow arrow--next" data-step="1" aria-label="Next project"></button>
-      </div>
-      <div class="container opening__line">
-        <p><a id="opening-title" href="project.html?slug=mycocycle-studio">MycoCycle Studio</a> <span id="opening-place"></span></p>
-        <div class="steps" id="opening-steps" role="group" aria-label="Choose a project"></div>
-        <button type="button" id="opening-pause">Pause</button>
+        <div class="container opening__line">
+          <p><a id="opening-title" href="#projects">Architecture portfolio</a> <span id="opening-place">Seven projects, one table</span></p>
+          <div class="steps" id="opening-steps" role="group" aria-label="Choose a project"></div>
+          <button type="button" id="opening-pause">Pause</button>
+        </div>
       </div>
       <div class="container hero__text">
         <h1 class="hero__title" id="site-title">Selected Works</h1>
