@@ -32,16 +32,13 @@
   };
   var SPARE_SKIES = ['#e9c46a', '#e0a48b', '#b3c58c', '#d9cdb8'];
 
-  // Cut-out drawing used on the next-project panel. w, ih: file size. h: drawn height. g: ground line in the file.
-  var STREET = {
-    'mosaics-of-urban-giardino': { img: 'mosaics', w: 2400, ih: 1350, h: 113, g: 0.64, soil: '#858584' },
-    'syraka': { img: 'syraka', w: 3200, ih: 1223, h: 80, g: 0.63, soil: '#925e40' },
-    'mycocycle-studio': { img: 'mycocycle', w: 2400, ih: 1376, h: 129, g: 0.785, soil: '#6f594b' },
-    'lucys-room': { img: 'lucys', w: 2188, ih: 713, h: 78, g: 0.665, soil: '#b5ae83' },
-    'works-in-practice': { img: 'campus-0', w: 2000, ih: 1142, h: 128, g: 0.71, soil: '#f1ece2' },
-    'south-west-campus': { img: 'campus-0', w: 2000, ih: 1142, h: 128, g: 0.71, soil: '#f1ece2' },
-    'residential-works': { img: 'residential', w: 2400, ih: 1679, h: 88, g: 0.56, soil: '#fcfcfc', drop: 7 },
-    'waterway-bridge': { img: 'bridge', w: 1722, ih: 1387, h: 118, g: 0.7, soil: '#3e443f', drop: 11 }
+  // Render used on the next-project panel: file, which part shows
+  var NEXT = {
+    'mosaics-of-urban-giardino': ['projects/mosaics-of-urban-giardino/giadino-mpx9f6g8.png', '50% 62%'],
+    'syraka': ['projects/syraka/render-quarry-retention.jpg', '50% 70%'],
+    'mycocycle-studio': ['projects/mycocycle-studio/p002-undercroft-cropped-mpx3bilr.png', '60% 50%'],
+    'lucys-room': ['projects/lucys-room/louvres-opened-orchestra-mpy1dbs8.png', '50% 60%'],
+    'works-in-practice': ['projects/waterway-bridge/aerial-view.jpg', '50% 45%']
   };
   // Drawings lined up with one another so they can be switched or compared (made from the originals in assets/play)
   var PLAY = {
@@ -322,7 +319,7 @@
       html += '</div>';
 
       var next = all[(here + 1) % all.length];
-      var st = STREET[next.slug];
+      var ahead = NEXT[next.slug] || [next.thumbnail, '50% 50%'];
       html += '</div>';
       var end = !editing() && p.closing;
       if (end) {
@@ -331,8 +328,7 @@
           (piece ? '<div class="closing-words__piece"><img class="piece__shade" src="assets/table/' + piece[0] + '-shade.webp" alt="" loading="lazy"><img src="assets/table/' + piece[0] + '.webp" width="' + piece[2] + '" height="' + piece[3] + '" alt="" loading="lazy"></div>' : '') + '</div></section>';
       }
       html += '<a class="next" href="' + link(next.slug) + '" data-slug="' + next.slug + '" style="--sky:' + this.sky(next.slug) + '"><div class="container next__text"><p>Next project</p><h2>' + esc(next.title) + '</h2><p>' + esc(plain(next.cardMeta)) + '</p></div>' +
-        (st ? '<div class="next__street" style="--w:' + (st.h * st.w / st.ih).toFixed(1) + ';--h:' + st.h + ';--g:' + st.g + ';--soil:' + st.soil + (st.drop ? ';margin-top:' + st.drop + 'vw' : '') + '"><img src="assets/street/' + st.img + '.webp" alt="" loading="lazy"></div>'
-          : next.thumbnail ? '<div class="next__image"><img ' + this.source(next.thumbnail, '(max-width: 760px) 300px, 92vw') + ' alt="" loading="lazy"></div>' : '') + '</a></div>';
+        (ahead[0] ? '<div class="next__image"><img ' + this.source(ahead[0], '100vw') + ' style="object-position:' + ahead[1] + '" alt="" loading="lazy"></div>' : '') + '</a></div>';
       box.innerHTML = html;
       this.wireProject(box);
     },
@@ -865,35 +861,36 @@
   // ---------- The opening picture ----------
   // One artwork at a time, changing slowly. It waits while you are looking at something else.
   // ---------- The table at the top of the homepage ----------
-  // Joyce's models stand on her own plans. Everything is out at first, then each project takes the table in turn.
+  // Joyce's models stand on her own plans. Everything is out at first, then each project takes the table in turn, in front of its render.
+  // colour, plan underfoot, render (assets/table/view-*)
   var GROUND = {
-    'mosaics-of-urban-giardino': ['#eeac35', 'mosaics'],
-    'syraka': ['#a5b885', 'syraka'],
-    'mycocycle-studio': ['#d2988d', 'mycocycle'],
-    'lucys-room': ['#da8a5e', 'lucys'],
-    'works-in-practice': ['#d9bd95', 'bridge']
+    'mosaics-of-urban-giardino': ['#eeac35', 'mosaics', 'mosaics'],
+    'syraka': ['#a5b885', 'syraka', 'syraka'],
+    'mycocycle-studio': ['#d2988d', 'mycocycle', 'mycocycle'],
+    'lucys-room': ['#da8a5e', 'lucys', 'lucys'],
+    'works-in-practice': ['#d9bd95', 'bridge', 'practice']
   };
   // file, project, file width and height, then [across %, down %, width] for: everything out | its own turn | the same two on a phone, then what it is
   var PIECES = [
-    ['tree', 'mosaics-of-urban-giardino', 1300, 1005, [51, 69, 30], [52, 62, 45], [50, 74, 90], [50, 73, 98], 'Collage'],
-    ['tower', 'mosaics-of-urban-giardino', 307, 1046, 0, [88, 47, 9.5], 0, [87, 16, 13], 'Elevation'],
-    ['birds', 'mosaics-of-urban-giardino', 695, 1011, 0, [11, 30, 13], 0, [17, 15, 26], 'Model, 1:20'],
-    ['louvre', 'mosaics-of-urban-giardino', 760, 1072, 0, [14, 77, 12], 0, 0, 'Line drawing'],
-    ['section', 'syraka', 900, 917, 0, [26, 56, 30], 0, [32, 68, 58], 'Sectional collage'],
-    ['seagrass', 'syraka', 697, 522, [89.2, 80, 13.5], [75, 70, 30], 0, [71, 84, 56], 'Hand drawing'],
-    ['fountain', 'syraka', 860, 514, [26.5, 82, 13], [84, 17, 23], 0, [70, 13, 56], 'Hand drawing'],
-    ['column', 'mycocycle-studio', 697, 802, [90.2, 15, 11.5], [25, 60, 25], [82, 14, 31], [27, 69, 50], 'Model, 1:50'],
-    ['roots', 'mycocycle-studio', 699, 709, [10.5, 80, 13], [73, 64, 28], 0, [74, 79, 52], 'Model, 1:20'],
-    ['canopy', 'mycocycle-studio', 760, 471, [51.2, 15, 14], [85, 17, 21], 0, [70, 12, 52], 'Pen sketch'],
-    ['spiral', 'mycocycle-studio', 420, 663, 0, [50, 74, 10], 0, 0, 'Pen sketch'],
-    ['musicbox', 'lucys-room', 640, 785, [32.1, 15, 11], [25, 58, 25], [22, 14, 32], [28, 70, 50], 'Illustration'],
-    ['room', 'lucys-room', 640, 974, [74.2, 78, 10.5], [77, 56, 22], 0, [77, 73, 40], 'Exploded drawing'],
-    ['cloister', 'lucys-room', 697, 758, 0, [51, 78, 16], 0, [80, 14, 28], 'Model'],
-    ['terracotta', 'lucys-room', 697, 790, 0, [93, 17, 9], 0, 0, 'Material sample, 1:1'],
-    ['campus', 'works-in-practice', 833, 529, [12, 15, 16], [30, 62, 39], 0, [38, 66, 70], 'Render'],
-    ['bridge', 'works-in-practice', 840, 667, [71.3, 15, 13], [77, 62, 32], 0, [66, 83, 60], 'Sectional perspective'],
-    ['massing', 'works-in-practice', 640, 680, 0, [11, 19, 13], 0, 0, 'Massing study'],
-    ['house', 'works-in-practice', 900, 575, 0, [86, 17, 19], 0, [70, 13, 54], 'Hand sketch']
+    ['tree', 'mosaics-of-urban-giardino', 1300, 1005, [51, 69, 30], 0, [50, 74, 90], 0, 'Collage'],
+    ['tower', 'mosaics-of-urban-giardino', 307, 1046, 0, 0, 0, 0, 'Elevation'],
+    ['birds', 'mosaics-of-urban-giardino', 695, 1011, 0, 0, 0, 0, 'Model, 1:20'],
+    ['louvre', 'mosaics-of-urban-giardino', 760, 1072, 0, 0, 0, 0, 'Line drawing'],
+    ['section', 'syraka', 900, 917, 0, 0, 0, 0, 'Sectional collage'],
+    ['seagrass', 'syraka', 697, 522, [89.2, 80, 13.5], [86, 78, 21], 0, [73, 83, 48], 'Hand drawing'],
+    ['fountain', 'syraka', 860, 514, [26.5, 82, 13], 0, 0, 0, 'Hand drawing'],
+    ['column', 'mycocycle-studio', 697, 802, [90.2, 15, 11.5], [12, 78, 17], [82, 14, 31], [24, 84, 38], 'Model, 1:50'],
+    ['roots', 'mycocycle-studio', 699, 709, [10.5, 80, 13], 0, 0, 0, 'Model, 1:20'],
+    ['canopy', 'mycocycle-studio', 760, 471, [51.2, 15, 14], 0, 0, 0, 'Pen sketch'],
+    ['spiral', 'mycocycle-studio', 420, 663, 0, 0, 0, 0, 'Pen sketch'],
+    ['musicbox', 'lucys-room', 640, 785, [32.1, 15, 11], [12, 74, 17], [22, 14, 32], [25, 81, 42], 'Illustration'],
+    ['room', 'lucys-room', 640, 974, [74.2, 78, 10.5], 0, 0, 0, 'Exploded drawing'],
+    ['cloister', 'lucys-room', 697, 758, 0, 0, 0, 0, 'Model'],
+    ['terracotta', 'lucys-room', 697, 790, 0, 0, 0, 0, 'Material sample, 1:1'],
+    ['campus', 'works-in-practice', 833, 529, [12, 15, 16], [14, 79, 23], 0, [31, 83, 56], 'Render'],
+    ['bridge', 'works-in-practice', 840, 667, [71.3, 15, 13], 0, 0, 0, 'Sectional perspective'],
+    ['massing', 'works-in-practice', 640, 680, 0, 0, 0, 0, 'Massing study'],
+    ['house', 'works-in-practice', 900, 575, 0, 0, 0, 0, 'Hand sketch']
   ];
   var Table = (function () {
     var root = byId('table');
@@ -914,6 +911,37 @@
         byId('table-under').appendChild(i);
       }
       return unders[slug];
+    }
+    // The project's render, filling the screen while it has the table
+    var views = {}, seen = null;
+    function view(slug) {
+      var g = GROUND[slug];
+      if (!g || !g[2]) return null;
+      if (!views[slug]) {
+        var i = views[slug] = document.createElement('img');
+        i.alt = '';
+        i.src = 'assets/table/view-' + g[2] + (tall() ? '-tall' : '') + '.webp';
+        byId('table-view').appendChild(i);
+      }
+      return views[slug];
+    }
+    // Anywhere on the render opens the project
+    var open = document.createElement('a');
+    open.className = 'table__open';
+    open.tabIndex = -1;
+    open.draggable = false;
+    open.setAttribute('aria-hidden', 'true');
+    function scene(slug) {
+      var v = view(slug);
+      open.hidden = !v;
+      if (v) open.href = link(slug);
+      seen = slug;
+      function turn() {
+        if (seen !== slug) return;
+        Object.keys(views).forEach(function (k) { views[k].classList.toggle('is-on', views[k] === v); });
+        document.body.classList.toggle('on-view', !!v);
+      }
+      if (!v || v.complete) turn(); else v.onload = turn;
     }
     // Colour and plan underfoot
     function ground(slug) {
@@ -979,6 +1007,7 @@
       pieces.forEach(function (q) { q.dx = q.dy = 0; });
       var slug = n === ALL ? null : shows[n].slug;
       ground(slug || shows[0].slug);
+      scene(slug);
       say(slug);
       lay();
       wait();
@@ -991,7 +1020,7 @@
       timer = setTimeout(function () { step(1); }, at === ALL ? 6000 : HOLD);
       // have the next arrangement ready before it is needed
       var next = shows[(at + 1) % shows.length].slug;
-      setTimeout(function () { under(next); pieces.forEach(function (q) { if (q.d[1] === next && (tall() ? q.d[7] : q.d[5])) load(q); }); }, 1500);
+      setTimeout(function () { view(next); pieces.forEach(function (q) { if (q.d[1] === next && (tall() ? q.d[7] : q.d[5])) load(q); }); }, 1500);
     }
     // All of it, then one project at a time, then round again
     function step(by) {
@@ -1107,6 +1136,7 @@
         shows = Object.keys(GROUND).filter(function (s) { return app.find(s); }).map(function (s) { return { slug: s }; });
         if (!shows.length) return;
         started = true;
+        stage.appendChild(open);
         pieces = PIECES.filter(function (d) { return app.find(d[1]); }).map(make);
         shows.forEach(function (s, n) {
           var b = document.createElement('button');

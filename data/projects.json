@@ -469,7 +469,7 @@
       "title": "Syraka",
       "type": "Masterplan for Siracusa, Italy",
       "cardMeta": "6th Year Group Project · 2025 · Siracusa, Sicily",
-      "thumbnail": "projects/syraka/render-quarry-retention.jpg",
+      "thumbnail": "projects/syraka/syraka-vision-panorama.jpg",
       "descriptions": [
         "The Masterplan proposes a regenerative vision for Siracusa through integrating environmental resilience, social infrastructure and strategic phasing. Drawing on the city's etymological roots in Syraka, meaning a city with an abundance of water, the masterplan responds to contemporary challenges of drought and pollution from its petrochemical legacy.",
         "As the city transitions towards clean energy, climate-resilient agriculture and sustainable tourism, water is repositioned as the driver of regeneration, transforming it from a scarce resource into an urban, ecological and social catalyst. This vision is articulated through the Loop, an intersecting blue-green system where land meets water.",
@@ -676,11 +676,6 @@
           "text": "Syraka means a city with an abundance of water. One continuous loop of water and green brings that back.",
           "blocks": [
             {
-              "wide": [
-                "projects/syraka/syraka-vision-panorama.jpg"
-              ]
-            },
-            {
               "play": [
                 "projects/syraka/masterplan-final-before-mpx55yjl.png"
               ]
@@ -696,6 +691,11 @@
           "title": "Quarries that hold the rain",
           "text": "Eight abandoned quarries hold the rain of the wet months, and become farms, gardens and a theatre.",
           "blocks": [
+            {
+              "wide": [
+                "projects/syraka/render-quarry-retention.jpg"
+              ]
+            },
             {
               "wide": [
                 "projects/syraka/latomie-d-acqua-01-mpx6oyop.png"
