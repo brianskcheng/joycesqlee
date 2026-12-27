@@ -470,7 +470,7 @@
         '<span class="compare__tag compare__tag--a">' + this.escapeHtml(c.labels[0]) + '</span><span class="compare__tag compare__tag--b">' + this.escapeHtml(c.labels[1]) + '</span>' +
         '<div class="compare__line"></div>' +
         '<input type="range" min="0" max="100" value="' + (c.start || 50) + '" step="0.5" aria-label="' + this.escapeAttr(c.labels[0] + ' or ' + c.labels[1]) + '"></div>';
-      return '<figure class="compare project-page__figure--tall' + (c.ratio && c.ratio < 1.1 ? ' compare--upright' : wide ? ' compare--wide' : '') + '">' + (wide ? this.pan(frame, c.caption, [c.labels[1], c.labels[0]]) : frame) +
+      return '<figure class="compare project-page__figure--tall' + (c.ratio && c.ratio < 1.1 ? ' compare--upright' : wide ? ' compare--wide' : '') + '">' + (wide ? this.pan(frame, c.caption, c.labels) : frame) +
         '<figcaption class="project-page__caption">' + this.escapeHtml(c.caption) + '</figcaption></figure>';
     },
 
@@ -522,15 +522,26 @@
           f.focus();
         });
       });
-      // Long drawings on a phone: the bar shows how far along you are. Sliding along a comparison also moves its dividing line.
+      // Long drawings on a phone: the bar shows how far along you are. A comparison keeps its dividing line in view: slide the drawing past it, or drag the handle.
       box.querySelectorAll('.pan').forEach(function (w) {
-        var bar = w.nextElementSibling, f = w.querySelector('.compare__frame');
+        var bar = w.nextElementSibling, f = w.querySelector('.compare__frame'), line = f && f.querySelector('.compare__line'), hold = 0.5;
         function along() {
           var room = w.scrollWidth - w.clientWidth;
           if (room < 2) return;
           bar.style.setProperty('--w', (w.clientWidth / w.scrollWidth * 100).toFixed(1) + '%');
           bar.style.setProperty('--at', clamp(w.scrollLeft / room, 0, 1).toFixed(3));
-          if (f) f.style.setProperty('--x', (clamp(w.scrollLeft / room, 0, 1) * 100).toFixed(1) + '%');
+          if (!f) return;
+          var a = w.getBoundingClientRect(), b = f.getBoundingClientRect();
+          f.style.setProperty('--x', (clamp((a.left + a.width * hold - b.left) / b.width, 0, 1) * 100).toFixed(2) + '%');
+        }
+        if (line) {
+          line.addEventListener('pointerdown', function (e) { line.setPointerCapture(e.pointerId); e.preventDefault(); });
+          line.addEventListener('pointermove', function (e) {
+            if (!line.hasPointerCapture(e.pointerId)) return;
+            var a = w.getBoundingClientRect();
+            hold = clamp((e.clientX - a.left) / a.width, 0, 1);
+            along();
+          });
         }
         w.addEventListener('scroll', along, { passive: true });
         new ResizeObserver(along).observe(w);
@@ -755,7 +766,7 @@
   // ---------- Drawing viewer: zoom, pan, step through ----------
   var Viewer = (function () {
     var dlg, pane, pic, text, zoomBtn, list, at, from;
-    var s = 1, x = 0, y = 0, pts = {}, start = null, moved = false;
+    var s = 1, x = 0, y = 0, pts = {}, start = null, moved = false, best = null;
 
     function apply() {
       pic.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
@@ -767,7 +778,7 @@
       y = clamp(y, pane.clientHeight * (1 - s), 0);
     }
     function zoom(to, cx, cy) {
-      to = clamp(to, 1, 6);
+      to = clamp(to, 1, Math.max(6, pic.naturalWidth / pane.clientWidth || 0)); // always as far as the file's own pixels
       x = cx - (cx - x) * to / s;
       y = cy - (cy - y) * to / s;
       s = to;
@@ -778,10 +789,32 @@
       at = (n + list.length) % list.length;
       s = 1; x = 0; y = 0;
       pic.src = window.PortfolioApp.full(list[at].src);
+      sharpen(list[at].src);
       pic.alt = list[at].caption;
       text.textContent = list[at].caption;
       dlg.querySelector('.viewer__count').textContent = (at + 1) + ' of ' + list.length;
       apply();
+    }
+    // The web copy shows at once. The original file is only fetched here, when someone opens the picture, and takes its place when ready.
+    function drop() {
+      if (best) { best.onload = best.onerror = null; best.src = ''; best = null; }
+      dlg.classList.remove('is-fetching');
+    }
+    function sharpen(src) {
+      drop();
+      if (window.PortfolioApp.full(src) === src) return;
+      var i = best = new Image();
+      dlg.classList.add('is-fetching');
+      i.onerror = drop;
+      i.onload = function () {
+        (i.decode ? i.decode() : Promise.resolve()).catch(function () {}).then(function () {
+          if (best !== i) return;
+          pic.src = i.src;
+          best = null;
+          dlg.classList.remove('is-fetching');
+        });
+      };
+      i.src = src;
     }
     function local(e) {
       var r = pane.getBoundingClientRect();
@@ -814,6 +847,7 @@
       });
       dlg.addEventListener('close', function () {
         document.documentElement.style.overflow = '';
+        drop();
         pic.removeAttribute('src');
         pts = {};
         if (from) from.focus({ preventScroll: true });

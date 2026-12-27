@@ -469,6 +469,8 @@ body.contact-body .footer__inner { border-color: var(--line); }
 .viewer__pane.is-zoomed { cursor: grab; }
 .viewer__pane img { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; object-fit: contain; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; }
 .viewer__bar { display: flex; align-items: center; gap: 4px clamp(14px, 2vw, 28px); padding: 8px var(--gutter); border-top: 1px solid var(--line); min-height: 62px; }
+.is-fetching .viewer__bar { background: linear-gradient(90deg, transparent, var(--ink), transparent) 0 0 / 40% 2px no-repeat; animation: fetching 1.3s linear infinite; }
+@keyframes fetching { from { background-position: -60% 0; } to { background-position: 160% 0; } }
 .viewer__count { flex: none; color: var(--grey); min-width: 5em; font-variant-numeric: tabular-nums; }
 .viewer__caption { flex: 1; min-width: 0; font-size: 16px; line-height: 1.35; max-height: 4.1em; overflow: auto; }
 .viewer__bar button { flex: none; min-height: 44px; }
@@ -557,6 +559,8 @@ body.edit-mode .arrow, body.edit-mode .steps, body.edit-mode .drawing { display:
   .pan::-webkit-scrollbar { display: none; }
   .pan > * { display: block; width: calc(var(--tall) * var(--r)) !important; min-width: 100%; }
   .pan .compare__frame input, .pan .compare__tag { display: none; }
+  .pan .compare__frame { touch-action: pan-x pan-y; }
+  .pan .compare__line { z-index: 4; touch-action: none; cursor: ew-resize; }
   .pan__bar { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 15px; }
   .pan__bar i { position: relative; flex: 1; height: 3px; background: #dad6d1; }
   .pan__bar i::after { content: ''; position: absolute; top: 0; bottom: 0; width: var(--w, 50%); left: calc((100% - var(--w, 50%)) * var(--at, 0)); background: var(--ink); }
