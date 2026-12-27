@@ -259,6 +259,21 @@
 "w": 2400,
 "h": 1200
 },
+"projects/syraka/render-urban-section.png": {
+"b": "assets/img/syraka/render-urban-section",
+"w": 935,
+"h": 935
+},
+"projects/syraka/render-residential-courtyard.png": {
+"b": "assets/img/syraka/render-residential-courtyard",
+"w": 926,
+"h": 926
+},
+"projects/syraka/kit-of-parts-water-feature.png": {
+"b": "assets/img/syraka/kit-of-parts-water-feature",
+"w": 935,
+"h": 580
+},
 "projects/mycocycle-studio/overall-site-red-cropped-mpx41da8.png": {
 "b": "assets/img/mycocycle-studio/overall-site-red-cropped-mpx41da8",
 "w": 2400,
@@ -323,6 +338,36 @@
 "b": "assets/img/mycocycle-studio/overall-journey-01-mpx35aw3",
 "w": 2160,
 "h": 1434
+},
+"projects/mycocycle-studio/concept-sketches.png": {
+"b": "assets/img/mycocycle-studio/concept-sketches",
+"w": 1630,
+"h": 1155
+},
+"projects/mycocycle-studio/canopy-interior-sketch.png": {
+"b": "assets/img/mycocycle-studio/canopy-interior-sketch",
+"w": 575,
+"h": 396
+},
+"projects/mycocycle-studio/roots-sketch.png": {
+"b": "assets/img/mycocycle-studio/roots-sketch",
+"w": 372,
+"h": 397
+},
+"projects/mycocycle-studio/p003-internal-mpy2542r.png": {
+"b": "assets/img/mycocycle-studio/p003-internal-mpy2542r",
+"w": 1920,
+"h": 1080
+},
+"projects/mycocycle-studio/p001-internal-mpy243rt.png": {
+"b": "assets/img/mycocycle-studio/p001-internal-mpy243rt",
+"w": 1920,
+"h": 1080
+},
+"projects/mycocycle-studio/p006-internal-mpy2314l.png": {
+"b": "assets/img/mycocycle-studio/p006-internal-mpy2314l",
+"w": 1920,
+"h": 1080
 },
 "projects/lucys-room/render-sensory-garden.png": {
 "b": "assets/img/lucys-room/render-sensory-garden",
@@ -419,10 +464,45 @@
 "w": 2400,
 "h": 2400
 },
+"projects/lucys-room/concept-music-box-illustration.png": {
+"b": "assets/img/lucys-room/concept-music-box-illustration",
+"w": 431,
+"h": 520
+},
+"projects/lucys-room/sketch-isometric-annotated.png": {
+"b": "assets/img/lucys-room/sketch-isometric-annotated",
+"w": 1006,
+"h": 627
+},
+"projects/lucys-room/render-top-down.png": {
+"b": "assets/img/lucys-room/render-top-down",
+"w": 1805,
+"h": 1939
+},
+"projects/lucys-room/sketch-interior-theatre.png": {
+"b": "assets/img/lucys-room/sketch-interior-theatre",
+"w": 505,
+"h": 505
+},
+"projects/lucys-room/sketch-interior-therapy-room.png": {
+"b": "assets/img/lucys-room/sketch-interior-therapy-room",
+"w": 504,
+"h": 504
+},
+"projects/lucys-room/sketch-cloister-detail-02.png": {
+"b": "assets/img/lucys-room/sketch-cloister-detail-02",
+"w": 457,
+"h": 559
+},
 "projects/south-west-campus/external-render.png": {
 "b": "assets/img/south-west-campus/external-render",
 "w": 1125,
 "h": 909
+},
+"projects/south-west-campus/massing-study.png": {
+"b": "assets/img/south-west-campus/massing-study",
+"w": 551,
+"h": 541
 },
 "projects/south-west-campus/elevation-void-bottom-1-mpy2cb4o.png": {
 "b": "assets/img/south-west-campus/elevation-void-bottom-1-mpy2cb4o",
@@ -454,6 +534,26 @@
 "w": 2400,
 "h": 1371
 },
+"projects/waterway-bridge/aerial-view.jpg": {
+"b": "assets/img/waterway-bridge/aerial-view",
+"w": 1722,
+"h": 1387
+},
+"projects/waterway-bridge/masterplan.png": {
+"b": "assets/img/waterway-bridge/masterplan",
+"w": 2203,
+"h": 1484
+},
+"projects/waterway-bridge/section-exploded.png": {
+"b": "assets/img/waterway-bridge/section-exploded",
+"w": 663,
+"h": 389
+},
+"projects/waterway-bridge/sectional-perspective-01.png": {
+"b": "assets/img/waterway-bridge/sectional-perspective-01",
+"w": 444,
+"h": 233
+},
 "projects/residential-works/handsketch-the-paddocks.jpg": {
 "b": "assets/img/residential-works/handsketch-the-paddocks",
 "w": 1722,
@@ -483,26 +583,6 @@
 "b": "assets/img/residential-works/dower-cottage-elevation-1-mq0wr980",
 "w": 1314,
 "h": 587
-},
-"projects/waterway-bridge/aerial-view.jpg": {
-"b": "assets/img/waterway-bridge/aerial-view",
-"w": 1722,
-"h": 1387
-},
-"projects/waterway-bridge/masterplan.png": {
-"b": "assets/img/waterway-bridge/masterplan",
-"w": 2203,
-"h": 1484
-},
-"projects/waterway-bridge/section-exploded.png": {
-"b": "assets/img/waterway-bridge/section-exploded",
-"w": 663,
-"h": 389
-},
-"projects/waterway-bridge/sectional-perspective-01.png": {
-"b": "assets/img/waterway-bridge/sectional-perspective-01",
-"w": 444,
-"h": 233
 },
 "portfolio/portfolio-main.png": {
 "b": "assets/img/portfolio/portfolio-main",

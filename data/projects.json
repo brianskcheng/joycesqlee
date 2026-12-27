@@ -2,7 +2,7 @@
   "site": {
     "title": "Selected Works",
     "subtitle": "Part II Architectural Assistant · ARB/RIBA Part 2",
-    "tagline": "A portfolio of academic and practice-based projects spanning campus design, residential refurbishment, bridge engineering, urban masterplanning, and therapeutic architecture."
+    "tagline": "Academic and practice work, from masterplans and bridges to a music therapy room, told through drawings, models and pictures."
   },
   "projects": [
     {
@@ -325,7 +325,7 @@
       "story": [
         {
           "title": "An orchard before a garden",
-          "text": "In Sicily, giardino has always meant productive orchard. The project starts from two ways of growing and one fruit.",
+          "text": "In Sicily, giardino meant productive orchard long before it meant garden. Two ways of growing and one fruit set the project in motion.",
           "blocks": [
             {
               "row": [
@@ -338,7 +338,7 @@
         },
         {
           "title": "One tree at the centre",
-          "text": "The citrus tree is the structural anchor, seasonal clock and ecological engine of the whole.",
+          "text": "A single citrus tree stands at the centre as structural anchor, seasonal clock and ecological engine. The rest of the plan grows outwards from it.",
           "blocks": [
             {
               "beside": [
@@ -355,7 +355,7 @@
         },
         {
           "title": "From car park to market",
-          "text": "Piazza Adda today, and as the front door of the Orchard Living Lab.",
+          "text": "The car park at Piazza Adda becomes a market, with shops and a dining hall opening onto the street.",
           "blocks": [
             {
               "row": [
@@ -372,7 +372,7 @@
         },
         {
           "title": "Floor by floor",
-          "text": "Growing, exchanging and regenerating happen at ground level. Homes begin on the first floor.",
+          "text": "The lower floors are for growing, exchanging and regenerating. From the first floor up, they become homes.",
           "blocks": [
             {
               "play": [
@@ -389,7 +389,7 @@
         },
         {
           "title": "A walk through the lab",
-          "text": "From the street, through the winter garden and the orchard, to the places where the harvest is eaten, dried and reused.",
+          "text": "Walk in from the street, through the winter garden and the orchard, to where the harvest is eaten, dried and reused.",
           "blocks": [
             {
               "walk": [
@@ -405,7 +405,7 @@
         },
         {
           "title": "A facade that grows",
-          "text": "An independent structure outside the thermal envelope shades the homes and gives plants somewhere to climb.",
+          "text": "The facade is a structure of its own. It shades the homes, and gives plants somewhere to climb.",
           "blocks": [
             {
               "row": [
@@ -425,7 +425,7 @@
         },
         {
           "title": "Every element feeds the next",
-          "text": "Food, materials, birds and insects share the same building.",
+          "text": "Sun and air dry the harvest, pruning waste becomes new material, and the roofs and walls house birds and insects.",
           "blocks": [
             {
               "wide": [
@@ -453,7 +453,18 @@
             }
           ]
         }
-      ]
+      ],
+      "opening": {
+        "text": "Do you know the land where the lemon trees bloom?",
+        "by": "Goethe, Mignon's song, 1795",
+        "quote": true
+      },
+      "closing": {
+        "text": "Its inhabitants, human and non-human alike, are active stewards in sustaining a landscape that sustains them in return.",
+        "by": "The Orchard Living Lab",
+        "piece": "tree",
+        "replaces": 2
+      }
     },
     {
       "slug": "syraka",
@@ -613,6 +624,24 @@
           "focal": "50% 50%",
           "fit": "contain",
           "aspectRatio": "original"
+        },
+        {
+          "src": "projects/syraka/render-urban-section.png",
+          "caption": "New market space with residences retrofitted with an exoskeleton",
+          "layout": "half",
+          "aspectRatio": "original"
+        },
+        {
+          "src": "projects/syraka/render-residential-courtyard.png",
+          "caption": "Sunken attenuation garden within a proposed Cortile House typology in the new residential neighbourhood",
+          "layout": "half",
+          "aspectRatio": "original"
+        },
+        {
+          "src": "projects/syraka/kit-of-parts-water-feature.png",
+          "caption": "‘Nymphaeum’ Kit of Parts: Arrivals Square",
+          "layout": "half",
+          "aspectRatio": "original"
         }
       ],
       "relatedProjects": [
@@ -635,7 +664,7 @@
       "story": [
         {
           "title": "Meeting Siracusa",
-          "text": "A field trip in October 2025 set out the identity of the city and the challenges it faces.",
+          "text": "The project began by meeting the city, on a field trip in October 2025.",
           "blocks": [
             {
               "play": [
@@ -646,7 +675,7 @@
         },
         {
           "title": "One loop of water and green",
-          "text": "Syraka means a city with an abundance of water. The Loop brings it back.",
+          "text": "Syraka means a city with an abundance of water. One continuous loop of water and green brings that back.",
           "blocks": [
             {
               "wide": [
@@ -667,7 +696,7 @@
         },
         {
           "title": "Quarries that hold the rain",
-          "text": "Eight abandoned quarries capture rainfall, grow food and return to the people.",
+          "text": "Eight abandoned quarries hold the rain of the wet months, and become farms, gardens and a theatre.",
           "blocks": [
             {
               "wide": [
@@ -688,7 +717,7 @@
         },
         {
           "title": "One kit of parts, four places",
-          "text": "A timber kit inspired by coltura promiscua. Each drawing builds the place beside it.",
+          "text": "One timber kit, drawn on the left, builds four different places, seen on the right.",
           "blocks": [
             {
               "walk": [
@@ -713,8 +742,25 @@
           ]
         },
         {
+          "title": "New homes, old neighbours",
+          "text": "New homes gather around water, and old towers gain a timber frame above a new market.",
+          "blocks": [
+            {
+              "row": [
+                "projects/syraka/render-residential-courtyard.png",
+                "projects/syraka/render-urban-section.png"
+              ]
+            },
+            {
+              "beside": [
+                "projects/syraka/kit-of-parts-water-feature.png"
+              ]
+            }
+          ]
+        },
+        {
           "title": "How the city runs",
-          "text": "Energy, water and waste, drawn as one section.",
+          "text": "Energy, water and waste run under and over the whole city, drawn as a single section.",
           "blocks": [
             {
               "wide": [
@@ -723,7 +769,17 @@
             }
           ]
         }
-      ]
+      ],
+      "opening": {
+        "text": "The greatest of the Greek cities, and the most beautiful of all.",
+        "by": "Cicero on Syracuse, 70 BC",
+        "quote": true
+      },
+      "closing": {
+        "text": "Made together with Amanda Chan, Britney Tennant, Caitlin Hawkins, Solenn Maillard and Lizzie Stephens.",
+        "by": "6th Year group project, University of Bath",
+        "piece": "section"
+      }
     },
     {
       "slug": "mycocycle-studio",
@@ -839,6 +895,42 @@
           "aspectRatio": "original",
           "fit": "contain",
           "focal": "50% 50%"
+        },
+        {
+          "src": "projects/mycocycle-studio/concept-sketches.png",
+          "caption": "Concept sketches: trunk, fungi and canopy",
+          "layout": "half",
+          "aspectRatio": "original"
+        },
+        {
+          "src": "projects/mycocycle-studio/canopy-interior-sketch.png",
+          "caption": "The canopy, sketched as a forest of columns",
+          "layout": "half",
+          "aspectRatio": "original"
+        },
+        {
+          "src": "projects/mycocycle-studio/roots-sketch.png",
+          "caption": "The discovery roots, sketched",
+          "layout": "half",
+          "aspectRatio": "original"
+        },
+        {
+          "src": "projects/mycocycle-studio/p003-internal-mpy2542r.png",
+          "caption": "Upper ground floor, the fabrication lab (Rhino, Grasshopper, Enscape, Photoshop)",
+          "layout": "half",
+          "aspectRatio": "original"
+        },
+        {
+          "src": "projects/mycocycle-studio/p001-internal-mpy243rt.png",
+          "caption": "Upper ground floor, the double height tree walk",
+          "layout": "half",
+          "aspectRatio": "original"
+        },
+        {
+          "src": "projects/mycocycle-studio/p006-internal-mpy2314l.png",
+          "caption": "Mushrooms growing behind glass",
+          "layout": "half",
+          "aspectRatio": "original"
         }
       ],
       "relatedProjects": [
@@ -881,17 +973,36 @@
       },
       "story": [
         {
-          "title": "A site that steps down",
-          "text": "The building follows a six metre change in level.",
+          "title": "It starts with a mushroom",
+          "text": "The building starts as sketches of mushrooms and the trees they grow on.",
           "blocks": [
             {
-              "beside": [
-                "projects/mycocycle-studio/overall-site-red-cropped-mpx288iv.png"
+              "wide": [
+                "projects/mycocycle-studio/concept-sketches.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Sketched, then made",
+          "text": "Sketches of the canopy and the roots, beside the models made of them.",
+          "blocks": [
+            {
+              "walk": [
+                [
+                  "projects/mycocycle-studio/canopy-interior-sketch.png",
+                  "projects/mycocycle-studio/convex-iso-cropped-mpx3oija.png"
+                ],
+                [
+                  "projects/mycocycle-studio/roots-sketch.png",
+                  "projects/mycocycle-studio/20250920-perspective-cropped-mpx3phnw.png"
+                ]
               ]
             },
             {
-              "wide": [
-                "projects/mycocycle-studio/massing-models-annotated-mpx3hrbk.png"
+              "row": [
+                "projects/mycocycle-studio/canvex-facade-cropped-mpx3nl79.png",
+                "projects/mycocycle-studio/e2697d77-78e0-429d-a375-bad3cbbeef38-mpx3l81s.png"
               ]
             }
           ]
@@ -908,22 +1019,24 @@
           ]
         },
         {
-          "title": "Tested by hand",
-          "text": "Models at 1:50 and 1:20.",
+          "title": "A site that steps down",
+          "text": "The site steps down by six metres, and the building steps with it.",
           "blocks": [
             {
-              "row": [
-                "projects/mycocycle-studio/convex-iso-cropped-mpx3oija.png",
-                "projects/mycocycle-studio/canvex-facade-cropped-mpx3nl79.png",
-                "projects/mycocycle-studio/e2697d77-78e0-429d-a375-bad3cbbeef38-mpx3l81s.png",
-                "projects/mycocycle-studio/20250920-perspective-cropped-mpx3phnw.png"
+              "beside": [
+                "projects/mycocycle-studio/overall-site-red-cropped-mpx288iv.png"
+              ]
+            },
+            {
+              "wide": [
+                "projects/mycocycle-studio/massing-models-annotated-mpx3hrbk.png"
               ]
             }
           ]
         },
         {
           "title": "From the soil to the canopy",
-          "text": "Visitors trace the mushroom's life cycle, starting underground.",
+          "text": "Visitors start down in the soil and climb to the canopy, following the life cycle of the mushroom.",
           "blocks": [
             {
               "play": [
@@ -931,8 +1044,11 @@
               ]
             },
             {
-              "wide": [
-                "projects/mycocycle-studio/p002-undercroft-cropped-mpx3bilr.png"
+              "walk": [
+                "projects/mycocycle-studio/p002-undercroft-cropped-mpx3bilr.png",
+                "projects/mycocycle-studio/p006-internal-mpy2314l.png",
+                "projects/mycocycle-studio/p003-internal-mpy2542r.png",
+                "projects/mycocycle-studio/p001-internal-mpy243rt.png"
               ]
             },
             {
@@ -942,7 +1058,18 @@
             }
           ]
         }
-      ]
+      ],
+      "opening": {
+        "text": "It feels like we're weaving through the soil, just like mycelium underground!",
+        "by": "The first stop on the visitor's journey, from Joyce's drawing",
+        "quote": true
+      },
+      "closing": {
+        "text": "Let's gather around the tree, just beneath the canopy.",
+        "by": "The last stop on the same journey",
+        "quote": true,
+        "piece": "roots"
+      }
     },
     {
       "slug": "lucys-room",
@@ -1109,6 +1236,42 @@
           "layout": "half",
           "aspectRatio": "1/1",
           "focal": "50% 50%"
+        },
+        {
+          "src": "projects/lucys-room/concept-music-box-illustration.png",
+          "caption": "The concept, a music box full of plants",
+          "layout": "half",
+          "aspectRatio": "original"
+        },
+        {
+          "src": "projects/lucys-room/sketch-isometric-annotated.png",
+          "caption": "Annotated massing sketch",
+          "layout": "half",
+          "aspectRatio": "original"
+        },
+        {
+          "src": "projects/lucys-room/render-top-down.png",
+          "caption": "Top-down render (Rhino, Enscape, Photoshop)",
+          "layout": "half",
+          "aspectRatio": "original"
+        },
+        {
+          "src": "projects/lucys-room/sketch-interior-theatre.png",
+          "caption": "Handsketched programme, the theatre (Procreate)",
+          "layout": "half",
+          "aspectRatio": "original"
+        },
+        {
+          "src": "projects/lucys-room/sketch-interior-therapy-room.png",
+          "caption": "Handsketched programme, the therapy room (Procreate)",
+          "layout": "half",
+          "aspectRatio": "original"
+        },
+        {
+          "src": "projects/lucys-room/sketch-cloister-detail-02.png",
+          "caption": "The cloister wall, sketched",
+          "layout": "half",
+          "aspectRatio": "original"
         }
       ],
       "relatedProjects": [
@@ -1153,8 +1316,24 @@
       ],
       "story": [
         {
+          "title": "A music box full of plants",
+          "text": "The idea is a music box that opens to a garden: rooms for music, held around something growing.",
+          "blocks": [
+            {
+              "beside": [
+                "projects/lucys-room/concept-music-box-illustration.png"
+              ]
+            },
+            {
+              "wide": [
+                "projects/lucys-room/sketch-isometric-annotated.png"
+              ]
+            }
+          ]
+        },
+        {
           "title": "Between hospital and meadow",
-          "text": "A protective courtyard, on an axis that connects back to Warneford Hospital.",
+          "text": "The building sits between Warneford Hospital and Warneford Meadow, and an axis links it back to the hospital.",
           "blocks": [
             {
               "wide": [
@@ -1162,15 +1341,16 @@
               ]
             },
             {
-              "beside": [
-                "projects/lucys-room/massing-strategy-cropped-mpy0roov.png"
+              "row": [
+                "projects/lucys-room/massing-strategy-cropped-mpy0roov.png",
+                "projects/lucys-room/render-top-down.png"
               ]
             }
           ]
         },
         {
           "title": "From public to private",
-          "text": "The section moves from the theatre to the therapy rooms. So does the visitor.",
+          "text": "The long section moves from the public theatre to the private therapy rooms. The visitor makes the same journey.",
           "blocks": [
             {
               "wide": [
@@ -1181,16 +1361,36 @@
               "walk": [
                 "projects/lucys-room/public-axis-mpy0x8hl.png",
                 "projects/lucys-room/performance-garden-mpy0w8gq.png",
-                "projects/lucys-room/louvres-opened-orchestra-mpy1dbs8.png",
-                "projects/lucys-room/light-filled-cloister-mpy122of.png",
-                "projects/lucys-room/individual-therapy-room-mpy19470.png"
+                "projects/lucys-room/light-filled-cloister-mpy122of.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Two ways to see a room",
+          "text": "The theatre, the therapy room and the cloister wall, each seen two ways: drawn by hand, then as a render or a model.",
+          "blocks": [
+            {
+              "walk": [
+                [
+                  "projects/lucys-room/sketch-interior-theatre.png",
+                  "projects/lucys-room/louvres-opened-orchestra-mpy1dbs8.png"
+                ],
+                [
+                  "projects/lucys-room/sketch-interior-therapy-room.png",
+                  "projects/lucys-room/individual-therapy-room-mpy19470.png"
+                ],
+                [
+                  "projects/lucys-room/sketch-cloister-detail-02.png",
+                  "projects/lucys-room/01-perspective-tectomic-model-mpy1sc3p.png"
+                ]
               ]
             }
           ]
         },
         {
           "title": "Rooms around a garden",
-          "text": "The music rooms surround the garden like potted plants, a symbol of nurture and growth.",
+          "text": "The music rooms sit around the garden like potted plants, a symbol of nurture and growth.",
           "blocks": [
             {
               "play": [
@@ -1201,7 +1401,7 @@
         },
         {
           "title": "A room tuned for music",
-          "text": "Ceiling, walls and fabric all shape the sound.",
+          "text": "Ceiling panels, fabric and angled walls tune the room, so that music sounds clear.",
           "blocks": [
             {
               "play": [
@@ -1212,7 +1412,7 @@
         },
         {
           "title": "Cut through the wall",
-          "text": "What the facade shows, and what it holds.",
+          "text": "Drag across each wall to cut from the facade to the structure behind it.",
           "blocks": [
             {
               "play": [
@@ -1228,11 +1428,10 @@
         },
         {
           "title": "Made to be touched",
-          "text": "The cloister facade as a model, and its textures at full size.",
+          "text": "Ridged terracotta and rough brick, made at full size from plaster and sand.",
           "blocks": [
             {
               "row": [
-                "projects/lucys-room/01-perspective-tectomic-model-mpy1sc3p.png",
                 "projects/lucys-room/15-model-close-up-mpy1sr2u.png",
                 "projects/lucys-room/05-terracotta-material-cropped-mpy1tze6.png",
                 "projects/lucys-room/06-reclaimed-brick-material-cropped-mpy1uqrv.png"
@@ -1240,7 +1439,222 @@
             }
           ]
         }
-      ]
+      ],
+      "opening": {
+        "text": "Inspired by Lucy Sessions, who found her only comfort in practising music.",
+        "by": "The story behind the project"
+      },
+      "closing": {
+        "text": "A project that celebrates the healing power of music.",
+        "by": "Inspired by Lucy's story",
+        "piece": "musicbox"
+      }
+    },
+    {
+      "slug": "works-in-practice",
+      "title": "Works in Practice",
+      "type": "A campus, a bridge and a house",
+      "cardMeta": "LWK + Partners, Wilkinson Eyre, CaSA Architects · 2021–2024",
+      "thumbnail": "projects/south-west-campus/external-render.png",
+      "descriptions": [
+        "I worked on a university campus in Hong Kong with LWK + Partners, a competition winning bridge in Dongguan with Wilkinson Eyre, and homes in North East Somerset with CaSA Architects."
+      ],
+      "meta": [
+        {
+          "label": "Practices",
+          "value": "LWK + Partners, Wilkinson Eyre, CaSA Architects"
+        },
+        {
+          "label": "Dates",
+          "value": "2021 – 2024"
+        },
+        {
+          "label": "Locations",
+          "value": "Hong Kong, Dongguan, North East Somerset"
+        },
+        {
+          "label": "RIBA Stages",
+          "value": "0–3"
+        },
+        {
+          "label": "Award",
+          "value": "Gold Winner, Dongguan Taiping Waterway Bridge"
+        }
+      ],
+      "relatedProjects": [],
+      "images": [
+        {
+          "src": "projects/south-west-campus/external-render.png",
+          "caption": "External render from road junction (Rhino, Vray, Photoshop)",
+          "layout": "full",
+          "aspectRatio": "original",
+          "fit": "contain",
+          "focal": "50% 50%"
+        },
+        {
+          "src": "projects/south-west-campus/massing-study.png",
+          "caption": "Massing study, with planted terraces stepping down to the street",
+          "layout": "half",
+          "aspectRatio": "original"
+        },
+        {
+          "src": "projects/south-west-campus/elevation-void-bottom-1-mpy2cb4o.png",
+          "caption": "Matrix of design options for tender application",
+          "layout": "half",
+          "aspectRatio": "original",
+          "fit": "contain",
+          "focal": "50% 50%"
+        },
+        {
+          "src": "projects/south-west-campus/elevation-massing-stacking-mpy2bo5b.png",
+          "caption": "Stacking masses / Void studies",
+          "layout": "half",
+          "fit": "contain",
+          "focal": "50% 50%",
+          "aspectRatio": "original"
+        },
+        {
+          "src": "projects/south-west-campus/elevation-void-center-mpy2d0ei.png",
+          "caption": "Void at the centre",
+          "layout": "half",
+          "aspectRatio": "original",
+          "fit": "contain",
+          "focal": "50% 50%"
+        },
+        {
+          "src": "projects/south-west-campus/elevation-void-top-mpy2dohv.png",
+          "caption": "Void at the top",
+          "layout": "half",
+          "aspectRatio": "original",
+          "fit": "contain",
+          "focal": "50% 50%"
+        },
+        {
+          "src": "projects/south-west-campus/elevation-massing-circulation-mpy2eovk.png",
+          "caption": "Massing follows circulation",
+          "layout": "half",
+          "aspectRatio": "original",
+          "fit": "contain",
+          "focal": "50% 50%"
+        },
+        {
+          "src": "projects/south-west-campus/elevation-massing-vertical-foliage-mpy2f2kc.png",
+          "caption": "Vertical foliage",
+          "layout": "half",
+          "aspectRatio": "original",
+          "fit": "contain",
+          "focal": "50% 50%"
+        },
+        {
+          "src": "projects/waterway-bridge/aerial-view.jpg",
+          "caption": "Aerial view render (Rhino, rendering outsourced)",
+          "layout": "full"
+        },
+        {
+          "src": "projects/waterway-bridge/masterplan.png",
+          "caption": "Masterplan 1:3000 on A1 (Rhino, AutoCAD, Photoshop)",
+          "layout": "full"
+        },
+        {
+          "src": "projects/waterway-bridge/section-exploded.png",
+          "caption": "Section drawings (Rhino, AutoCAD)",
+          "layout": "half",
+          "fit": "contain",
+          "focal": "50% 50%",
+          "aspectRatio": "original"
+        },
+        {
+          "src": "projects/waterway-bridge/sectional-perspective-01.png",
+          "caption": "Sectional perspectives (Rhino, InDesign)",
+          "layout": "half",
+          "aspectRatio": "original",
+          "fit": "contain",
+          "focal": "50% 50%"
+        },
+        {
+          "src": "projects/residential-works/handsketch-the-paddocks.jpg",
+          "caption": "Handsketch of proposed scheme of The Paddocks (sketch on paper, Photoshop)",
+          "layout": "full",
+          "aspectRatio": "original",
+          "fit": "contain",
+          "focal": "50% 50%"
+        }
+      ],
+      "options": {
+        "images": [
+          "projects/south-west-campus/elevation-void-bottom-1-mpy2cb4o.png",
+          "projects/south-west-campus/elevation-massing-stacking-mpy2bo5b.png",
+          "projects/south-west-campus/elevation-void-center-mpy2d0ei.png",
+          "projects/south-west-campus/elevation-void-top-mpy2dohv.png",
+          "projects/south-west-campus/elevation-massing-circulation-mpy2eovk.png",
+          "projects/south-west-campus/elevation-massing-vertical-foliage-mpy2f2kc.png"
+        ],
+        "labels": [
+          "Void at the base",
+          "Stacked masses",
+          "Void at the centre",
+          "Void at the top",
+          "Massing follows circulation",
+          "Vertical foliage"
+        ],
+        "caption": "Matrix of design options for the tender application, set against two neighbouring campus buildings."
+      },
+      "story": [
+        {
+          "title": "A campus for Hong Kong",
+          "text": "A 15 storey redevelopment for the Polytechnic University: red brick terraces with planting at the street, curved glass above.",
+          "blocks": [
+            {
+              "beside": [
+                "projects/south-west-campus/massing-study.png"
+              ]
+            },
+            {
+              "play": [
+                "projects/south-west-campus/elevation-void-bottom-1-mpy2cb4o.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "A bridge for Dongguan",
+          "text": "A tied arch with a 370 metre main span. Walkers cross on platforms that hover above the motorway. The competition entry was awarded Gold Winner.",
+          "blocks": [
+            {
+              "row": [
+                "projects/waterway-bridge/aerial-view.jpg",
+                "projects/waterway-bridge/masterplan.png"
+              ]
+            },
+            {
+              "row": [
+                "projects/waterway-bridge/section-exploded.png",
+                "projects/waterway-bridge/sectional-perspective-01.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Homes in Somerset",
+          "text": "Extensions and refurbishments, connected to the landscape around each home. The Paddocks, drawn by hand.",
+          "blocks": [
+            {
+              "wide": [
+                "projects/residential-works/handsketch-the-paddocks.jpg"
+              ]
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "text": "Three practices, three scales.",
+        "by": "Hong Kong, Dongguan and Somerset, 2021 to 2024"
+      },
+      "closing": {
+        "text": "The story continues at AHMM in Bristol.",
+        "by": "Part II Architectural Assistant, since September 2026",
+        "piece": "house"
+      }
     },
     {
       "slug": "south-west-campus",
@@ -1372,7 +1786,106 @@
             }
           ]
         }
-      ]
+      ],
+      "hidden": true,
+      "partOf": "works-in-practice"
+    },
+    {
+      "slug": "waterway-bridge",
+      "title": "Waterway Bridge",
+      "type": "Dongguan Taiping Waterway Bridge Design Competition",
+      "cardMeta": "Wilkinson Eyre · 2021 · Dongguan, China",
+      "thumbnail": "projects/waterway-bridge/aerial-view.jpg",
+      "descriptions": [
+        "As a placement student, I was responsible for digital modeling, diagramming and a full set of architectural drawings for the competition submission. The proposal was awarded the Gold Winner for its world-class pedestrian-motorway bridge design.",
+        "The tied-arch bridge features a 370m main span with a steel box girder deck supported by hanger cables and compression arches. The concept integrated green space planning, water transport, city lighting and carbon reduction strategies. The design integrates the district's masterplan, celebrating the city and water, day and night, natural and man-made landscapes.",
+        "The bridge creates a sustainable, multi-modal crossing that separates motorized and slow traffic, with pedestrian platforms hovering over the motorway that offer views of the bay, enhancing connectivity and public experience."
+      ],
+      "meta": [
+        {
+          "label": "Practice",
+          "value": "Wilkinson Eyre"
+        },
+        {
+          "label": "Date",
+          "value": "Apr – Jul 2021"
+        },
+        {
+          "label": "Location",
+          "value": "Dongguan, China"
+        },
+        {
+          "label": "Client",
+          "value": "Dongguan Binhaiwan New District Management Committee"
+        },
+        {
+          "label": "RIBA Stage",
+          "value": "0–1"
+        },
+        {
+          "label": "Award",
+          "value": "Gold Winner"
+        }
+      ],
+      "images": [
+        {
+          "src": "projects/waterway-bridge/aerial-view.jpg",
+          "caption": "Aerial view render (Rhino, rendering outsourced)",
+          "layout": "full"
+        },
+        {
+          "src": "projects/waterway-bridge/masterplan.png",
+          "caption": "Masterplan 1:3000 on A1 (Rhino, AutoCAD, Photoshop)",
+          "layout": "full"
+        },
+        {
+          "src": "projects/waterway-bridge/section-exploded.png",
+          "caption": "Section drawings (Rhino, AutoCAD)",
+          "layout": "half",
+          "fit": "contain",
+          "focal": "50% 50%",
+          "aspectRatio": "original"
+        },
+        {
+          "src": "projects/waterway-bridge/sectional-perspective-01.png",
+          "caption": "Sectional perspectives (Rhino, InDesign)",
+          "layout": "half",
+          "aspectRatio": "original",
+          "fit": "contain",
+          "focal": "50% 50%"
+        }
+      ],
+      "relatedProjects": [
+        "south-west-campus",
+        "syraka"
+      ],
+      "story": [
+        {
+          "title": "Across the waterway",
+          "text": "The bridge ties into the masterplan of the district.",
+          "blocks": [
+            {
+              "wide": [
+                "projects/waterway-bridge/masterplan.png"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Two speeds, one crossing",
+          "text": "Pedestrian platforms hover above the motorway, with views of the bay.",
+          "blocks": [
+            {
+              "row": [
+                "projects/waterway-bridge/section-exploded.png",
+                "projects/waterway-bridge/sectional-perspective-01.png"
+              ]
+            }
+          ]
+        }
+      ],
+      "hidden": true,
+      "partOf": "works-in-practice"
     },
     {
       "slug": "residential-works",
@@ -1489,102 +2002,9 @@
             }
           ]
         }
-      ]
-    },
-    {
-      "slug": "waterway-bridge",
-      "title": "Waterway Bridge",
-      "type": "Dongguan Taiping Waterway Bridge Design Competition",
-      "cardMeta": "Wilkinson Eyre · 2021 · Dongguan, China",
-      "thumbnail": "projects/waterway-bridge/aerial-view.jpg",
-      "descriptions": [
-        "As a placement student, I was responsible for digital modeling, diagramming and a full set of architectural drawings for the competition submission. The proposal was awarded the Gold Winner for its world-class pedestrian-motorway bridge design.",
-        "The tied-arch bridge features a 370m main span with a steel box girder deck supported by hanger cables and compression arches. The concept integrated green space planning, water transport, city lighting and carbon reduction strategies. The design integrates the district's masterplan, celebrating the city and water, day and night, natural and man-made landscapes.",
-        "The bridge creates a sustainable, multi-modal crossing that separates motorized and slow traffic, with pedestrian platforms hovering over the motorway that offer views of the bay, enhancing connectivity and public experience."
       ],
-      "meta": [
-        {
-          "label": "Practice",
-          "value": "Wilkinson Eyre"
-        },
-        {
-          "label": "Date",
-          "value": "Apr – Jul 2021"
-        },
-        {
-          "label": "Location",
-          "value": "Dongguan, China"
-        },
-        {
-          "label": "Client",
-          "value": "Dongguan Binhaiwan New District Management Committee"
-        },
-        {
-          "label": "RIBA Stage",
-          "value": "0–1"
-        },
-        {
-          "label": "Award",
-          "value": "Gold Winner"
-        }
-      ],
-      "images": [
-        {
-          "src": "projects/waterway-bridge/aerial-view.jpg",
-          "caption": "Aerial view render (Rhino, rendering outsourced)",
-          "layout": "full"
-        },
-        {
-          "src": "projects/waterway-bridge/masterplan.png",
-          "caption": "Masterplan 1:3000 on A1 (Rhino, AutoCAD, Photoshop)",
-          "layout": "full"
-        },
-        {
-          "src": "projects/waterway-bridge/section-exploded.png",
-          "caption": "Section drawings (Rhino, AutoCAD)",
-          "layout": "half",
-          "fit": "contain",
-          "focal": "50% 50%",
-          "aspectRatio": "original"
-        },
-        {
-          "src": "projects/waterway-bridge/sectional-perspective-01.png",
-          "caption": "Sectional perspectives (Rhino, InDesign)",
-          "layout": "half",
-          "aspectRatio": "original",
-          "fit": "contain",
-          "focal": "50% 50%"
-        }
-      ],
-      "relatedProjects": [
-        "south-west-campus",
-        "syraka"
-      ],
-      "story": [
-        {
-          "title": "Across the waterway",
-          "text": "The bridge ties into the masterplan of the district.",
-          "blocks": [
-            {
-              "wide": [
-                "projects/waterway-bridge/masterplan.png"
-              ]
-            }
-          ]
-        },
-        {
-          "title": "Two speeds, one crossing",
-          "text": "Pedestrian platforms hover above the motorway, with views of the bay.",
-          "blocks": [
-            {
-              "row": [
-                "projects/waterway-bridge/section-exploded.png",
-                "projects/waterway-bridge/sectional-perspective-01.png"
-              ]
-            }
-          ]
-        }
-      ]
+      "hidden": true,
+      "partOf": "works-in-practice"
     }
   ],
   "about": {
@@ -1777,6 +2197,7 @@
           }
         ]
       }
-    ]
+    ],
+    "belief": "I believe that architecture is at its strongest when shaped through curiosity, collective effort and shared values."
   }
 }
