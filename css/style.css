@@ -559,7 +559,7 @@ body.edit-mode .arrow, body.edit-mode .steps { display: none; }
   .closing-words blockquote, .closing-words__piece { grid-column: 1 / -1; }
   .closing-words__piece { max-width: 250px; }
   .is-quote { text-indent: 0; }
-  .about-hero__sketches { width: 190%; max-width: none; padding: 0; margin-left: -6%; }
+  .about-hero__sketches { margin-top: 18px; padding-inline: var(--gutter); } /* four whole drawings, in line with the text */
   .about-words > p, .about-words > div, .about-list h2, .about-list ol, .about-list dl { grid-column: 1 / -1; }
   .job > *, .job > div:nth-child(2) { grid-column: 1 / -1; }
   .about-skills dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }

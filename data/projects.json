@@ -782,6 +782,10 @@
         "text": "Made together with Amanda Chan, Britney Tennant, Caitlin Hawkins, Solenn Maillard and Lizzie Stephens.",
         "by": "6th Year group project, University of Bath",
         "piece": "section"
+      },
+      "thumbnailFraming": {
+        "focal": "8% 50%",
+        "fit": "cover"
       }
     },
     {
