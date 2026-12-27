@@ -19,7 +19,7 @@ YEAR = 2026
 RIGHTS = f'© {YEAR} Joyce Lee. All rights reserved.'
 tmp = tempfile.mkdtemp(dir=ROOT, prefix='.pdf-'); e = html.escape; seen = {}
 
-def jpg(path, width=1500, q=76):
+def jpg(path, width=1500, q=70):
     if (path, width) not in seen:
         im = Image.open(path)
         if im.mode in ('RGBA', 'LA', 'P'):
@@ -52,7 +52,7 @@ def rows(items, W, H, gap=5, cap=11):
         if best is None or area > best[0]: best = (area, parts, [h * k for h in hs])
     out = ''
     for p, h in zip(best[1], best[2]):
-        out += '<div class="row">' + ''.join(f'<figure style="width:{h * r:.2f}mm"><img src="{jpg(s, max(300, round(h * r * 6.7)))[0]}" style="height:{h:.2f}mm"><figcaption>{e(c)}</figcaption></figure>' for s, r, c in p) + '</div>'
+        out += '<div class="row">' + ''.join(f'<figure style="width:{h * r:.2f}mm"><img src="{jpg(s, max(300, round(h * r * 5.9)))[0]}" style="height:{h:.2f}mm"><figcaption>{e(c)}</figcaption></figure>' for s, r, c in p) + '</div>'
     return f'<div class="rows" style="height:{H}mm">{out}</div>'
 
 def flat(block):
@@ -70,7 +70,7 @@ for p in [p for p in data['projects'] if not p.get('hidden')]:
     t = p['title']; caps = {i['src']: i.get('caption') or '' for i in p['images'] if i.get('src')}
     plain = lambda s: re.sub(r'<[^>]+>', '', re.sub(r'<br\s*/?>', ' ', s))
     op = p.get('opening'); quote = ('<blockquote>' + ('“%s”' if op.get('quote') else '%s') % e(op['text']) + (f'<cite>{e(op["by"])}</cite>' if op.get('by') else '') + '</blockquote>') if op else ''
-    page(f'<img class="full" src="{jpg("assets/table/view-%s.webp" % VIEW[p["slug"]], 1750, 72)[0]}"><div class="shade"></div><div class="title"><h1>{e(t)}</h1><p>{e(p["type"])}</p></div>', 'opener', t)
+    page(f'<img class="full" src="{jpg("assets/table/view-%s.webp" % VIEW[p["slug"]], 1600, 64)[0]}"><div class="shade"></div><div class="title"><h1>{e(t)}</h1><p>{e(p["type"])}</p></div>', 'opener', t)
     page(quote + '<div class="intro"><div>' + ''.join(f'<p>{e(plain(d))}</p>' for d in p['descriptions']) + '</div><dl>' + ''.join(f'<div><dt>{e(m["label"])}</dt><dd>{e(m["value"])}</dd></div>' for m in p['meta']) + '</dl></div>', 'words', t)
     for c in p['story']:
         srcs = []
@@ -109,7 +109,7 @@ async def main():
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=ROOT)); threading.Thread(target=srv.serve_forever, daemon=True).start(); u = f'http://127.0.0.1:{srv.server_port}/'
     async with async_playwright() as pw:
         b = await pw.chromium.launch(); g = await b.new_page(viewport={'width': 1188, 'height': 840}, device_scale_factor=1.7)
-        await g.goto(u); await g.add_style_tag(content='html{scrollbar-gutter:auto!important}.arrow,.opening__line,.nav,.editor-toolbar{display:none!important}.table{height:840px!important;min-height:840px!important;max-height:none!important;margin-top:0!important}'); await g.wait_for_timeout(3500); await g.locator('.table').screenshot(path=tmp + '/cover.jpg', type='jpeg', quality=82)
+        await g.goto(u); await g.add_style_tag(content='html{scrollbar-gutter:auto!important}.arrow,.opening__line,.nav,.editor-toolbar{display:none!important}.table{height:840px!important;min-height:840px!important;max-height:none!important;margin-top:0!important}'); await g.wait_for_timeout(3500); await g.locator('.table').screenshot(path=tmp + '/cover.jpg', type='jpeg', quality=76)
         open('.portfolio.html', 'w', encoding='utf8').write(f'<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>Joyce Lee, Portfolio {YEAR}</title><style>{CSS}</style>' + ''.join(pages))
         await g.goto(u + '.portfolio.html'); await g.wait_for_timeout(1500)
         print('pictures missing:', await g.evaluate('[...document.images].filter(i=>!i.naturalWidth).length'), '| overflowing pages:', await g.evaluate("[...document.querySelectorAll('.plates,.words,.about')].map((p,i)=>{const f=p.querySelector('footer').getBoundingClientRect().top;return [...p.children].filter(c=>c.tagName!='FOOTER').some(c=>c.getBoundingClientRect().bottom>f-1)?p.querySelector('footer').innerText.replace(/\\n/g,' '):0}).filter(Boolean)"))
