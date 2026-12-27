@@ -427,6 +427,7 @@ blockquote footer { margin-top: clamp(14px, 1.5vw, 26px); color: var(--grey); }
 
 /* ---------- Footer ---------- */
 .footer { margin-top: clamp(64px, 8vw, 130px); }
+html:has(body.contact-body) { scrollbar-gutter: auto; } /* the picture runs to the edge */
 body.contact-body { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: #7a4a2c; --line: rgba(255, 255, 255, 0.34); }
 body.contact-body .nav { position: absolute; left: 0; right: 0; top: 0; z-index: 3; background: transparent; border-color: transparent; }
 body.contact-body .nav a, body.contact-body .contact-page__text, body.contact-body .contact-page__lines span, body.contact-body .contact-page__lines button, body.contact-body .footer, body.contact-body .footer__contact, body.contact-body .footer__practices, body.contact-body .footer a:hover { color: #fff; }
