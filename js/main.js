@@ -862,34 +862,27 @@
   // One artwork at a time, changing slowly. It waits while you are looking at something else.
   // ---------- The table at the top of the homepage ----------
   // Joyce's models stand on her own plans. Everything is out at first, then each project takes the table in turn, in front of its render.
-  // colour, plan underfoot, render (assets/table/view-*)
+  // colour, plan underfoot, render (assets/table/view-*), which part to keep in a narrow window
   var GROUND = {
     'mosaics-of-urban-giardino': ['#eeac35', 'mosaics', 'mosaics'],
-    'syraka': ['#a5b885', 'syraka', 'syraka'],
+    'syraka': ['#a5b885', 'syraka', 'syraka', '0 50%'],
     'mycocycle-studio': ['#d2988d', 'mycocycle', 'mycocycle'],
     'lucys-room': ['#da8a5e', 'lucys', 'lucys'],
     'works-in-practice': ['#d9bd95', 'bridge', 'practice']
   };
-  // file, project, file width and height, then [across %, down %, width] for: everything out | its own turn | the same two on a phone, then what it is
+  // file, project, file width and height, then where it stands [across %, down %, width]: everything out | its own turn (none: the render stands alone) | the same two on a phone, then what it is
   var PIECES = [
     ['tree', 'mosaics-of-urban-giardino', 1300, 1005, [51, 69, 30], 0, [50, 74, 90], 0, 'Collage'],
-    ['tower', 'mosaics-of-urban-giardino', 307, 1046, 0, 0, 0, 0, 'Elevation'],
-    ['birds', 'mosaics-of-urban-giardino', 695, 1011, 0, 0, 0, 0, 'Model, 1:20'],
-    ['louvre', 'mosaics-of-urban-giardino', 760, 1072, 0, 0, 0, 0, 'Line drawing'],
     ['section', 'syraka', 900, 917, 0, 0, 0, 0, 'Sectional collage'],
-    ['seagrass', 'syraka', 697, 522, [89.2, 80, 13.5], [86, 78, 21], 0, [73, 83, 48], 'Hand drawing'],
+    ['seagrass', 'syraka', 697, 522, [89.2, 80, 13.5], 0, 0, 0, 'Hand drawing'],
     ['fountain', 'syraka', 860, 514, [26.5, 82, 13], 0, 0, 0, 'Hand drawing'],
-    ['column', 'mycocycle-studio', 697, 802, [90.2, 15, 11.5], [12, 78, 17], [82, 14, 31], [24, 84, 38], 'Model, 1:50'],
+    ['column', 'mycocycle-studio', 697, 802, [90.2, 15, 11.5], 0, [82, 14, 31], 0, 'Model, 1:50'],
     ['roots', 'mycocycle-studio', 699, 709, [10.5, 80, 13], 0, 0, 0, 'Model, 1:20'],
     ['canopy', 'mycocycle-studio', 760, 471, [51.2, 15, 14], 0, 0, 0, 'Pen sketch'],
-    ['spiral', 'mycocycle-studio', 420, 663, 0, 0, 0, 0, 'Pen sketch'],
-    ['musicbox', 'lucys-room', 640, 785, [32.1, 15, 11], [12, 74, 17], [22, 14, 32], [25, 81, 42], 'Illustration'],
+    ['musicbox', 'lucys-room', 640, 785, [32.1, 15, 11], 0, [22, 14, 32], 0, 'Illustration'],
     ['room', 'lucys-room', 640, 974, [74.2, 78, 10.5], 0, 0, 0, 'Exploded drawing'],
-    ['cloister', 'lucys-room', 697, 758, 0, 0, 0, 0, 'Model'],
-    ['terracotta', 'lucys-room', 697, 790, 0, 0, 0, 0, 'Material sample, 1:1'],
-    ['campus', 'works-in-practice', 833, 529, [12, 15, 16], [14, 79, 23], 0, [31, 83, 56], 'Render'],
+    ['campus', 'works-in-practice', 833, 529, [12, 15, 16], 0, 0, 0, 'Render'],
     ['bridge', 'works-in-practice', 840, 667, [71.3, 15, 13], 0, 0, 0, 'Sectional perspective'],
-    ['massing', 'works-in-practice', 640, 680, 0, 0, 0, 0, 'Massing study'],
     ['house', 'works-in-practice', 900, 575, 0, 0, 0, 0, 'Hand sketch']
   ];
   var Table = (function () {
@@ -921,6 +914,7 @@
         var i = views[slug] = document.createElement('img');
         i.alt = '';
         i.src = 'assets/table/view-' + g[2] + (tall() ? '-tall' : '') + '.webp';
+        if (g[3] && !tall()) i.style.objectPosition = g[3];
         byId('table-view').appendChild(i);
       }
       return views[slug];
@@ -1137,7 +1131,7 @@
         if (!shows.length) return;
         started = true;
         stage.appendChild(open);
-        pieces = PIECES.filter(function (d) { return app.find(d[1]); }).map(make);
+        pieces = PIECES.filter(function (d) { return app.find(d[1]) && (d[4] || d[6]); }).map(make);
         shows.forEach(function (s, n) {
           var b = document.createElement('button');
           b.type = 'button';
@@ -1161,24 +1155,6 @@
         new ResizeObserver(lay).observe(stage);
       }
     };
-  })();
-
-  // ---------- Contact: the pointer is the sun here too ----------
-  (function () {
-    var scene = document.querySelector('.contact-page__scene');
-    if (!scene || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var now = 0.3, want = 0.3, idle = true;
-    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { idle = false; want = e.clientX / window.innerWidth; } });
-    document.documentElement.addEventListener('pointerleave', function () { idle = true; });
-    (function turn(t) {
-      requestAnimationFrame(turn);
-      if (document.hidden || !scene.offsetParent) return;
-      if (idle) want = 0.5 + 0.4 * Math.sin((t || 0) / 5200);
-      if (Math.abs(want - now) < 0.0008) return;
-      now += (want - now) * 0.05;
-      scene.style.setProperty('--skew', ((now - 0.5) * 100).toFixed(1) + 'deg');
-      scene.parentNode.style.setProperty('--turn', ((0.5 - now) * 4).toFixed(2) + 'deg');
-    })();
   })();
 
   // ---------- Copy the email address ----------
