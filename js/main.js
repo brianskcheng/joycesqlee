@@ -923,7 +923,7 @@
       var p = slug && app.find(slug);
       title.textContent = p ? p.title : 'Architecture portfolio';
       title.href = p ? link(slug) : '#projects';
-      place.textContent = q ? q.d[8] : p ? plain(p.cardMeta) : 'Models, sketches and drawings, all on one table';
+      place.textContent = q ? q.d[8] : p ? plain(p.cardMeta) : '';
     }
     function load(piece) {
       if (piece.loaded) return;

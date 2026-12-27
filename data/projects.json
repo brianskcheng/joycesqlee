@@ -320,7 +320,7 @@
           "Upper ground",
           "First floor"
         ],
-        "caption": "Move between the floors. The walls stay in place while the plan changes around the giardino."
+        "caption": "Lower ground, upper ground and first floor plans, arranged around the giardino."
       },
       "story": [
         {
@@ -656,7 +656,7 @@
             "Existing",
             "Proposed"
           ],
-          "caption": "Siracusa as it is and as the masterplan proposes. Drag to compare.",
+          "caption": "Siracusa as it is and as the masterplan proposes.",
           "ratio": 0.985,
           "at": "50% 50%"
         }
@@ -717,7 +717,7 @@
         },
         {
           "title": "One kit of parts, four places",
-          "text": "One timber kit, drawn on the left, builds four different places, seen on the right.",
+          "text": "One timber kit, inspired by coltura promiscua, builds four different places.",
           "blocks": [
             {
               "walk": [
@@ -760,7 +760,7 @@
         },
         {
           "title": "How the city runs",
-          "text": "Energy, water and waste run under and over the whole city, drawn as a single section.",
+          "text": "Energy, water and waste across the city.",
           "blocks": [
             {
               "wide": [
@@ -951,7 +951,7 @@
             "Section",
             "How it works"
           ],
-          "caption": "Drag across the section to see how it works. The tree columns are structural and systematic devices that capture sunlight and water."
+          "caption": "The tree columns are structural and systematic devices that capture sunlight and water."
         }
       ],
       "options": {
@@ -1289,7 +1289,7 @@
             "Elevation",
             "Section"
           ],
-          "caption": "The auditorium wall. Drag to cut through the facade: the ledges outside carry through to the section behind. Its form and ornamentation are inspired by a delicate music box."
+          "caption": "The auditorium wall. The ledges outside carry through to the section behind. Its form and ornamentation are inspired by a delicate music box."
         },
         {
           "before": "projects/lucys-room/planter-facade-elevation-cropped-mpy1ksdx.png",
@@ -1350,7 +1350,7 @@
         },
         {
           "title": "From public to private",
-          "text": "The long section moves from the public theatre to the private therapy rooms. The visitor makes the same journey.",
+          "text": "The building leads from the public theatre to the private therapy rooms.",
           "blocks": [
             {
               "wide": [
@@ -1412,7 +1412,7 @@
         },
         {
           "title": "Cut through the wall",
-          "text": "Drag across each wall to cut from the facade to the structure behind it.",
+          "text": "What the facade shows, and what it holds.",
           "blocks": [
             {
               "play": [
