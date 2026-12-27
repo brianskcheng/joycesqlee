@@ -73,6 +73,9 @@
   function plain(meta) { return (meta || '').split(/\s*·\s*/).join(', '); }
   function link(slug) { return 'project.html?slug=' + encodeURIComponent(slug); }
 
+  // Changes with every publish, so a copy kept from an earlier version of the site is never shown
+  var EDITION = (document.currentScript || {}).src || '';
+
   window.PortfolioApp = {
     data: null,
 
@@ -83,7 +86,7 @@
       var shown = null;
       try {
         var saved = !admin && JSON.parse(sessionStorage.getItem('works'));
-        if (saved) {
+        if (saved && saved.edition === EDITION) {
           images = saved.images;
           self.data = saved.data;
           shown = JSON.stringify(saved);
@@ -97,7 +100,7 @@
         get('./data/projects.json?v=' + Date.now()),
         get('./data/images.json').catch(function () { return {}; })
       ]).then(function (res) {
-        var fresh = JSON.stringify({ data: res[0], images: res[1] });
+        var fresh = JSON.stringify({ data: res[0], images: res[1], edition: EDITION });
         if (fresh !== shown) {
           images = res[1];
           self.data = res[0];
