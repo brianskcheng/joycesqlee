@@ -1223,8 +1223,38 @@
   // On a phone this opens its own share sheet; on a computer it copies the link. Projects share the address that carries their own picture.
   var SHARE = '<button type="button" class="share" data-share><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 15.5V3.5M7.5 8L12 3.5 16.5 8M6 12H4.5v8.5h15V12H18"/></svg><span aria-live="polite">Share</span></button>';
   var foot = document.querySelector('.footer__contact');
-  var PDF = 'https://joycesqlee.com/assets/Joyce-Lee-Portfolio.pdf'; // made by scripts/build-portfolio.py
+  var PDF = 'https://joycesqlee.com/assets/Joyce-Lee-Portfolio.pdf?v=2'; // made by scripts/build-portfolio.py
   if (foot) foot.insertAdjacentHTML('afterbegin', SHARE + '<a class="portfolio" href="' + PDF + '" download>Download portfolio</a>');
+  // Chrome on Android opens PDF links in a viewer of its own, which can fail. There, fetch the file and save it to Downloads.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href*="Joyce-Lee-Portfolio.pdf"]');
+    if (!a || !/Android/.test(navigator.userAgent) || /; wv\)|FBAN|FBAV|Instagram|LinkedInApp/.test(navigator.userAgent) || !window.ReadableStream) return;
+    e.preventDefault();
+    if (a.hasAttribute('data-busy')) return;
+    a.setAttribute('data-busy', '');
+    var label = a.textContent, parts = [], got = 0;
+    function done(t) { a.textContent = t; setTimeout(function () { a.textContent = label; a.removeAttribute('data-busy'); }, 4000); }
+    a.textContent = 'Downloading';
+    fetch('assets/Joyce-Lee-Portfolio.pdf?v=2').then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      var size = +r.headers.get('content-length'), read = r.body.getReader();
+      return (function next() {
+        return read.read().then(function (x) {
+          if (x.done) { if (size && got < size) throw new Error('cut short'); return; }
+          parts.push(x.value); got += x.value.length;
+          if (size) a.textContent = 'Downloading ' + Math.min(100, Math.round(got / size * 100)) + '%';
+          return next();
+        });
+      })();
+    }).then(function () {
+      var l = document.createElement('a');
+      l.href = URL.createObjectURL(new Blob(parts, { type: 'application/octet-stream' }));
+      l.download = 'Joyce-Lee-Portfolio.pdf';
+      document.body.appendChild(l); l.click(); l.remove();
+      setTimeout(function () { URL.revokeObjectURL(l.href); }, 60000);
+      done('Saved to Downloads');
+    }).catch(function () { done('Try again'); });
+  });
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-share]');
     if (!b) return;

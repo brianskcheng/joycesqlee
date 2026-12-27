@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Makes assets/Joyce-Lee-Portfolio.pdf from what is on the site (data/projects.json).
 Run it again after the projects change:  python3 scripts/build-portfolio.py
-Needs: pip install playwright pillow && playwright install chromium"""
+Needs: pip install playwright pillow fonttools brotli pikepdf && playwright install chromium"""
 import asyncio, html, json, os, re, shutil, tempfile, threading, functools, http.server
+import pikepdf
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
 from PIL import Image
 from playwright.async_api import async_playwright
 
@@ -86,7 +89,9 @@ for p in [p for p in data['projects'] if not p.get('hidden')]:
             page(head + rows(items[k:k + size], 269, (128 if c.get('project') else 150) if k == 0 else 176), 'plates', t)
 page(f'<h1>Get in touch</h1><img class="girl" src="assets/table/pointing.webp"><div class="bubble"><p><a href="mailto:{about["email"]}">{about["email"]}</a></p><p>{about["phone"]}</p><p><a href="https://{about["linkedin"]}">{about["linkedin"]}</a></p><p><a href="https://joycesqlee.com">joycesqlee.com</a></p></div><p class="rights">{RIGHTS} Please ask before copying, publishing or reusing any part of this portfolio. Group and practice projects are named on their own pages.</p>', 'contact')
 
-CSS = """@font-face{font-family:Jost;src:url(assets/fonts/jost.woff2);font-weight:100 900}@page{size:297mm 210mm;margin:0}*{box-sizing:border-box;margin:0;padding:0}
+# One plain weight of the site's font, so it is embedded as an ordinary font every PDF reader knows
+font = instantiateVariableFont(TTFont('assets/fonts/jost.woff2'), {'wght': 400}); font.flavor = None; font.save(os.path.join(tmp, 'jost.ttf'))
+CSS = '@font-face{font-family:Jost;src:url(%s/jost.ttf)}' % os.path.basename(tmp) + """@page{size:297mm 210mm;margin:0}*{box-sizing:border-box;margin:0;padding:0}
 body{font:400 10.5pt/1.42 Jost;color:#1c1b1a;-webkit-print-color-adjust:exact}a{color:inherit}h1,h2,h3{font-weight:400}
 .page{position:relative;width:297mm;height:210mm;overflow:hidden;break-after:page;padding:14mm}footer{position:absolute;left:14mm;right:14mm;bottom:6mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#66615c}footer span:nth-child(2){margin-left:auto;margin-right:8mm}
 .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cover-line{position:absolute;left:14mm;bottom:10.5mm;font-size:10.5pt}.cover footer,.opener footer{color:#fff}.cover footer{color:#1c1b1a}
@@ -109,7 +114,11 @@ async def main():
         await g.goto(u + '.portfolio.html'); await g.wait_for_timeout(1500)
         print('pictures missing:', await g.evaluate('[...document.images].filter(i=>!i.naturalWidth).length'), '| overflowing pages:', await g.evaluate("[...document.querySelectorAll('.plates,.words,.about')].map((p,i)=>{const f=p.querySelector('footer').getBoundingClientRect().top;return [...p.children].filter(c=>c.tagName!='FOOTER').some(c=>c.getBoundingClientRect().bottom>f-1)?p.querySelector('footer').innerText.replace(/\\n/g,' '):0}).filter(Boolean)"))
         await g.pdf(path='assets/Joyce-Lee-Portfolio.pdf', prefer_css_page_size=True, print_background=True); await b.close()
-try: asyncio.run(main())
+try:
+    asyncio.run(main())
+    with pikepdf.open('assets/Joyce-Lee-Portfolio.pdf', allow_overwriting_input=True) as pdf: # opens page by page while it loads
+        pdf.docinfo['/Author'] = 'Joyce Lee'; pdf.docinfo['/Copyright'] = RIGHTS
+        pdf.save('assets/Joyce-Lee-Portfolio.pdf', linearize=True, object_stream_mode=pikepdf.ObjectStreamMode.disable)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
     if os.path.exists('.portfolio.html'): os.remove('.portfolio.html')
