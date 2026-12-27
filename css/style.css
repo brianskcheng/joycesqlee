@@ -293,6 +293,19 @@ blockquote footer { margin-top: clamp(14px, 1.5vw, 26px); color: var(--grey); }
 .shots--wide .shot { max-width: max(calc(84vh * var(--r)), 62%); }
 .shots--beside .shot { display: grid; grid-template-columns: min(calc(80vh * var(--r)), 62%) minmax(0, 1fr); gap: 0 var(--gap); align-items: end; max-width: none; }
 .shots--beside .project-page__caption { max-width: 27em; margin: 0; font-size: clamp(17px, 1.35vw, 21px); color: var(--ink); }
+/* Work in practice: one coloured heading per company, so it is clear whose office and which project */
+.chapter:has(> .firm) { padding-top: 0; }
+.chapter:has(> .firm) + .chapter { margin-top: clamp(64px, 8vw, 130px); }
+.firm { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px var(--gap); padding-block: clamp(30px, 4.4vw, 76px) clamp(28px, 3.6vw, 60px); margin-bottom: clamp(28px, 3.6vw, 60px); border-image: conic-gradient(var(--sky) 0 0) fill 0 / 0 / 0 100vw; }
+.firm h2 { grid-column: 1 / span 6; font-size: clamp(42px, 5.6vw, 100px); letter-spacing: -0.034em; line-height: 0.98; }
+.firm > div { grid-column: 7 / -1; }
+.firm h3 { font-size: clamp(24px, 2.2vw, 38px); letter-spacing: -0.018em; line-height: 1.16; }
+.firm p { max-width: 34em; margin-top: 14px; font-size: clamp(18px, 1.4vw, 22px); line-height: 1.42; }
+.firm dl { display: flex; flex-wrap: wrap; gap: 14px clamp(24px, 3vw, 56px); margin: clamp(20px, 2.4vw, 40px) 0 0; }
+.firm dt { font-size: 15px; }
+.firm dd { margin: 2px 0 0; font-size: clamp(18px, 1.4vw, 22px); }
+.pan__bar { display: none; }
+@media (min-width: 761px) { .shots--phone { display: none; } }
 /* a walk: the picture holds still and changes as the words go by */
 .walk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27%); gap: 0 clamp(24px, 4vw, 72px); }
 .walk__stage { position: sticky; top: calc(var(--bar) + 76px); height: calc(100vh - var(--bar) - 108px); min-height: 320px; }
@@ -535,6 +548,35 @@ body.edit-mode .arrow, body.edit-mode .steps, body.edit-mode .drawing { display:
   .contact-page__email a { font-size: 20px; }
   .about-page .about-hero h1 { font-size: 23.4vw; }
   .contact-page__lines { max-width: none; }
+}
+@media (max-width: 760px) {
+  .firm h2, .firm > div { grid-column: 1 / -1; }
+  .chapter:has(> .firm) { scroll-margin-top: 0; }
+  /* Long drawings slide sideways */
+  .pan { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); --tall: clamp(230px, 42svh, 360px); }
+  .pan::-webkit-scrollbar { display: none; }
+  .pan > * { display: block; width: calc(var(--tall) * var(--r)) !important; min-width: 100%; }
+  .pan .compare__frame input, .pan .compare__tag { display: none; }
+  .pan__bar { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 15px; }
+  .pan__bar i { position: relative; flex: 1; height: 3px; background: #dad6d1; }
+  .pan__bar i::after { content: ''; position: absolute; top: 0; bottom: 0; width: var(--w, 50%); left: calc((100% - var(--w, 50%)) * var(--at, 0)); background: var(--ink); }
+  /* The title screen: the picture fills the phone, with the title on it */
+  body.project-body:not(.edit-mode) .nav { transition: background-color 0.25s, border-color 0.25s; }
+  body.on-title .nav { background: transparent; border-color: transparent; }
+  body.on-title .nav a { color: #fff; }
+  body:not(.edit-mode) .project-page__field:has(.project-page__lead) { height: 100vh; height: 100svh; min-height: 520px; margin-top: calc(var(--bar) * -1); padding: var(--bar) 0 0; color: #fff; background: var(--sky); }
+  body:not(.edit-mode) .project-page__field:has(.project-page__lead) > .container { height: 100%; display: flex; flex-direction: column; padding-bottom: 22px; }
+  body:not(.edit-mode) .project-page__lead { position: absolute; inset: 0; margin: 0; }
+  body:not(.edit-mode) .project-page__field .container > :not(.project-page__lead) { position: relative; z-index: 1; }
+  body:not(.edit-mode) .project-page__lead::before { display: none; }
+  body:not(.edit-mode) .project-page__lead::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(20, 16, 12, 0.5), rgba(20, 16, 12, 0.06) 26%, rgba(20, 16, 12, 0.06) 48%, rgba(20, 16, 12, 0.74)); pointer-events: none; }
+  body:not(.edit-mode) .project-page__lead .zoom, body:not(.edit-mode) .project-page__lead picture { display: block; width: 100%; height: 100%; }
+  body:not(.edit-mode) .project-page__lead img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+  body:not(.edit-mode) .project-page__field:has(.project-page__lead) .project-page__head { margin-top: auto; padding-block: 0 20px; }
+  body:not(.edit-mode) .project-page__title { font-size: clamp(46px, 14vw, 72px); letter-spacing: -0.036em; line-height: 0.96; }
+  body:not(.edit-mode) .project-page__type { margin-top: 6px; font-size: 19px; }
+  body:not(.edit-mode) .project-page__under .project-page__caption { display: none; }
+  body:not(.edit-mode) .project-page__under .steps i { background-color: rgba(255, 255, 255, 0.4); background-image: linear-gradient(#fff, #fff); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

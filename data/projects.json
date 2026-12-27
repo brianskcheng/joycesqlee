@@ -676,6 +676,11 @@
           "text": "Syraka means a city with an abundance of water. One continuous loop of water and green brings that back.",
           "blocks": [
             {
+              "phone": [
+                "projects/syraka/syraka-vision-panorama.jpg"
+              ]
+            },
+            {
               "play": [
                 "projects/syraka/masterplan-final-before-mpx55yjl.png"
               ]
@@ -1453,24 +1458,16 @@
       ],
       "meta": [
         {
-          "label": "Practices",
-          "value": "LWK + Partners, Wilkinson Eyre, CaSA Architects"
+          "label": "LWK + Partners",
+          "value": "South West Campus, Hong Kong, 2024"
         },
         {
-          "label": "Dates",
-          "value": "2021 – 2024"
+          "label": "Wilkinson Eyre",
+          "value": "Dongguan Taiping Waterway Bridge, 2021"
         },
         {
-          "label": "Locations",
-          "value": "Hong Kong, Dongguan, North East Somerset"
-        },
-        {
-          "label": "RIBA Stages",
-          "value": "0–3"
-        },
-        {
-          "label": "Award",
-          "value": "Gold Winner, Dongguan Taiping Waterway Bridge"
+          "label": "CaSA Architects",
+          "value": "Homes in North East Somerset, 2022"
         }
       ],
       "relatedProjects": [],
@@ -1593,11 +1590,28 @@
       },
       "story": [
         {
-          "title": "A campus for Hong Kong",
-          "text": "A 15 storey redevelopment for the Polytechnic University: red brick terraces with planting at the street, curved glass above.",
+          "title": "LWK + Partners",
+          "project": "South West Campus, Hong Kong Polytechnic University",
+          "text": "I worked on the design from concept at tender stage through to the drawings for planning. The 15 storey building has red brick terraces with planting at the street, and curved glass above.",
+          "facts": [
+            {
+              "label": "Dates",
+              "value": "Mar – Sep 2024"
+            },
+            {
+              "label": "Location",
+              "value": "Hong Kong"
+            },
+            {
+              "label": "RIBA Stages",
+              "value": "0–3"
+            }
+          ],
+          "sky": "#e6b6a2",
           "blocks": [
             {
-              "beside": [
+              "row": [
+                "projects/south-west-campus/external-render.png",
                 "projects/south-west-campus/massing-study.png"
               ]
             },
@@ -1609,8 +1623,28 @@
           ]
         },
         {
-          "title": "A bridge for Dongguan",
-          "text": "A tied arch with a 370 metre main span. Walkers cross on platforms that hover above the motorway. The competition entry was awarded Gold Winner.",
+          "title": "Wilkinson Eyre",
+          "project": "Dongguan Taiping Waterway Bridge",
+          "text": "I worked on the digital model, diagrams and drawings for the competition entry, as a placement student. It is a tied arch with a 370 metre main span, where walkers cross on platforms above the motorway.",
+          "facts": [
+            {
+              "label": "Dates",
+              "value": "Apr – Jul 2021"
+            },
+            {
+              "label": "Location",
+              "value": "Dongguan, China"
+            },
+            {
+              "label": "RIBA Stages",
+              "value": "0–1"
+            },
+            {
+              "label": "Award",
+              "value": "Gold Winner"
+            }
+          ],
+          "sky": "#c3cfae",
           "blocks": [
             {
               "row": [
@@ -1627,8 +1661,24 @@
           ]
         },
         {
-          "title": "Homes in Somerset",
-          "text": "Extensions and refurbishments, connected to the landscape around each home. The Paddocks, drawn by hand.",
+          "title": "CaSA Architects",
+          "project": "Homes in North East Somerset",
+          "text": "I worked on options for form, layout and materials, and on the drawings for planning applications. The Paddocks is drawn by hand.",
+          "facts": [
+            {
+              "label": "Dates",
+              "value": "Apr – Sep 2022"
+            },
+            {
+              "label": "Location",
+              "value": "North East Somerset"
+            },
+            {
+              "label": "RIBA Stages",
+              "value": "1–3"
+            }
+          ],
+          "sky": "#f0cf85",
           "blocks": [
             {
               "wide": [

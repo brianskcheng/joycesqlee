@@ -32,6 +32,14 @@
   };
   var SPARE_SKIES = ['#e9c46a', '#e0a48b', '#b3c58c', '#d9cdb8'];
 
+  // On a phone the project's picture fills the title screen (assets/table)
+  var TITLE = {
+    'mosaics-of-urban-giardino': 'title-mosaics',
+    'syraka': 'view-syraka',
+    'mycocycle-studio': 'title-mycocycle',
+    'lucys-room': 'view-lucys',
+    'works-in-practice': 'view-practice'
+  };
   // Render used on the next-project panel: file, which part shows
   var NEXT = {
     'mosaics-of-urban-giardino': ['projects/mosaics-of-urban-giardino/giadino-mpx9f6g8.png', '50% 62%'],
@@ -259,7 +267,7 @@
       var html = '<div><div class="project-page__field" style="--sky:' + this.sky(p.slug) + '"><div class="container"><a class="project-page__back" href="index.html#projects">All projects</a>' +
         '<header class="project-page__head"><h1 class="project-page__title">' + esc(p.title) + '</h1>' +
         '<p class="project-page__type">' + esc(p.type) + '</p></header>';
-      if (p.thumbnail) html += '<div class="project-page__lead">' + this.zoomable(p.thumbnail, lead && lead.caption || p.title, '(max-width: 760px) 300px, 92vw', '', ' fetchpriority="high"') + arrow(-1) + arrow(1) + '</div>' +
+      if (p.thumbnail) html += '<div class="project-page__lead">' + this.zoomable(p.thumbnail, lead && lead.caption || p.title, '(max-width: 760px) 300px, 92vw', '', ' fetchpriority="high"').replace(/<img [^>]*>/, function (img) { return TITLE[p.slug] && !editing() ? '<picture><source media="(max-width: 760px)" srcset="assets/table/' + TITLE[p.slug] + '-tall.webp">' + img + '</picture>' : img; }) + arrow(-1) + arrow(1) + '</div>' +
         '<div class="project-page__under">' + (lead && lead.caption && !editing() ? '<p class="project-page__caption">' + esc(lead.caption) + '</p>' : '') +
         '<nav class="steps" aria-label="Projects">' + all.map(function (q) {
           return '<a href="' + link(q.slug) + '" aria-label="' + self.escapeAttr(q.title) + '"' + (q === p ? ' aria-current="page"' : '') + '><i></i></a>';
@@ -351,7 +359,8 @@
       function get(k) { used[k] = true; return byKey[k]; }
       function figure(o, sizes) {
         var r = self.ratio(o.img);
-        return '<figure class="shot" style="--r:' + r.toFixed(4) + '">' + self.zoomable(o.img.src, o.img.caption, sizes) + (o.img.caption ? '<figcaption class="project-page__caption">' + esc(o.img.caption) + '</figcaption>' : '') + '</figure>';
+        var long = r >= 1.55; // a long drawing is wider than a phone, and slides sideways there
+        return '<figure class="shot" style="--r:' + r.toFixed(4) + '">' + (long ? self.pan(self.zoomable(o.img.src, o.img.caption, sizes.replace('300px', '700px')), o.img.caption) : self.zoomable(o.img.src, o.img.caption, sizes)) + (o.img.caption ? '<figcaption class="project-page__caption">' + esc(o.img.caption) + '</figcaption>' : '') + '</figure>';
       }
       var phone = '(max-width: 760px) 300px, ';
       function block(b) {
@@ -372,7 +381,10 @@
       }
       var story = p.story || [];
       var html = story.map(function (c, i) {
-        return '<section class="chapter" id="chapter-' + (i + 1) + '"><header class="chapter__head"><h2>' + esc(c.title) + '</h2>' + (c.text ? '<p>' + esc(c.text) + '</p>' : '') + '</header>' + c.blocks.map(block).join('') + '</section>';
+        return '<section class="chapter" id="chapter-' + (i + 1) + '">' + (c.project ?
+          // work in practice: whose office, which project
+          '<header class="firm" style="--sky:' + esc(c.sky || '#e6b6a2') + '"><h2>' + esc(c.title) + '</h2><div><h3>' + esc(c.project) + '</h3><p>' + esc(c.text) + '</p><dl>' + (c.facts || []).map(function (f) { return '<div><dt>' + esc(f.label) + '</dt><dd>' + esc(f.value) + '</dd></div>'; }).join('') + '</dl></div></header>' :
+          '<header class="chapter__head"><h2>' + esc(c.title) + '</h2>' + (c.text ? '<p>' + esc(c.text) + '</p>' : '') + '</header>') + c.blocks.map(block).join('') + '</section>';
       }).join('');
       // Anything added later in the editor and not yet placed in a chapter still shows
       [p.compare, p.assembly].forEach(function (set) { (set || []).forEach(function (c) { [c.before, c.after, c.image].forEach(function (k) { if (k) used[k] = true; }); }); });
@@ -400,7 +412,9 @@
         });
       });
       if (this.onStory) window.removeEventListener('scroll', this.onStory);
+      var field = box.querySelector('.project-page__field');
       this.onStory = function () {
+        document.body.classList.toggle('on-title', !editing() && !!field.offsetParent && !!field.querySelector('.project-page__lead') && window.scrollY < field.offsetHeight - 70);
         var h = window.innerHeight, line = h * 0.45, here = 0;
         parts.forEach(function (c, i) {
           var r = c.getBoundingClientRect();
@@ -419,6 +433,10 @@
       };
       window.addEventListener('scroll', this.onStory, { passive: true });
       this.onStory();
+    },
+
+    pan: function (inner, name, ends) {
+      return '<div class="pan" tabindex="0" role="group" aria-label="' + this.escapeAttr(name || 'Long drawing') + '">' + inner + '</div><div class="pan__bar" aria-hidden="true">' + (ends ? '<span>' + this.escapeHtml(ends[0]) + '</span>' : '') + '<i></i>' + (ends ? '<span>' + this.escapeHtml(ends[1]) + '</span>' : '') + '</div>';
     },
 
     zoomable: function (src, caption, sizes, style, extra) {
@@ -446,12 +464,13 @@
     },
 
     compareHtml: function (c) {
-      var show = c.show || [c.before, c.after];
-      return '<figure class="compare project-page__figure--tall' + (c.ratio && c.ratio < 1.1 ? ' compare--upright' : c.ratio > 1.6 ? ' compare--wide' : '') + '"><div class="compare__frame" style="--x:' + (c.start || 50) + '%' + (c.ratio ? ';aspect-ratio:' + c.ratio.toFixed(4) + ';--r:' + c.ratio.toFixed(4) : '') + (c.at ? ';--at:' + c.at : '') + '"><img ' + this.source(show[1], '(max-width: 760px) 300px, 92vw') + ' alt="' + this.escapeAttr(c.labels[1]) + '" loading="lazy">' +
-        '<img class="compare__top" ' + this.source(show[0], '(max-width: 760px) 300px, 92vw') + ' alt="' + this.escapeAttr(c.labels[0]) + '" loading="lazy">' +
+      var show = c.show || [c.before, c.after], wide = c.ratio > 1.6, size = wide ? '700px' : '300px';
+      var frame = '<div class="compare__frame" style="--x:' + (c.start || 50) + '%' + (c.ratio ? ';aspect-ratio:' + c.ratio.toFixed(4) + ';--r:' + c.ratio.toFixed(4) : '') + (c.at ? ';--at:' + c.at : '') + '"><img ' + this.source(show[1], '(max-width: 760px) ' + size + ', 92vw') + ' alt="' + this.escapeAttr(c.labels[1]) + '" loading="lazy">' +
+        '<img class="compare__top" ' + this.source(show[0], '(max-width: 760px) ' + size + ', 92vw') + ' alt="' + this.escapeAttr(c.labels[0]) + '" loading="lazy">' +
         '<span class="compare__tag compare__tag--a">' + this.escapeHtml(c.labels[0]) + '</span><span class="compare__tag compare__tag--b">' + this.escapeHtml(c.labels[1]) + '</span>' +
         '<div class="compare__line"></div>' +
-        '<input type="range" min="0" max="100" value="' + (c.start || 50) + '" step="0.5" aria-label="' + this.escapeAttr(c.labels[0] + ' or ' + c.labels[1]) + '"></div>' +
+        '<input type="range" min="0" max="100" value="' + (c.start || 50) + '" step="0.5" aria-label="' + this.escapeAttr(c.labels[0] + ' or ' + c.labels[1]) + '"></div>';
+      return '<figure class="compare project-page__figure--tall' + (c.ratio && c.ratio < 1.1 ? ' compare--upright' : wide ? ' compare--wide' : '') + '">' + (wide ? this.pan(frame, c.caption, [c.labels[1], c.labels[0]]) : frame) +
         '<figcaption class="project-page__caption">' + this.escapeHtml(c.caption) + '</figcaption></figure>';
     },
 
@@ -483,7 +502,13 @@
         });
       });
       box.querySelectorAll('[data-zoom]').forEach(function (b) {
-        b.addEventListener('click', function () { if (!editing()) Viewer.open(gallery, +b.getAttribute('data-zoom'), b); });
+        b.addEventListener('click', function () {
+          if (editing()) return;
+          var n = +b.getAttribute('data-zoom');
+          // the title screen of Works in Practice shows the bridge on a phone
+          if (b.closest('.project-page__lead') && b.querySelector('img').currentSrc.indexOf('view-practice') > 0) n = Math.max(n, gallery.findIndex(function (g) { return /aerial-view/.test(g.src); }));
+          Viewer.open(gallery, n, b);
+        });
       });
       box.querySelectorAll('[data-video]').forEach(function (b) {
         b.addEventListener('click', function () {
@@ -496,6 +521,19 @@
           b.replaceWith(f);
           f.focus();
         });
+      });
+      // Long drawings on a phone: the bar shows how far along you are. Sliding along a comparison also moves its dividing line.
+      box.querySelectorAll('.pan').forEach(function (w) {
+        var bar = w.nextElementSibling, f = w.querySelector('.compare__frame');
+        function along() {
+          var room = w.scrollWidth - w.clientWidth;
+          if (room < 2) return;
+          bar.style.setProperty('--w', (w.clientWidth / w.scrollWidth * 100).toFixed(1) + '%');
+          bar.style.setProperty('--at', clamp(w.scrollLeft / room, 0, 1).toFixed(3));
+          if (f) f.style.setProperty('--x', (clamp(w.scrollLeft / room, 0, 1) * 100).toFixed(1) + '%');
+        }
+        w.addEventListener('scroll', along, { passive: true });
+        new ResizeObserver(along).observe(w);
       });
       box.querySelectorAll('.compare__frame').forEach(function (f) {
         f.querySelector('input').addEventListener('input', function (e) { f.style.setProperty('--x', e.target.value + '%'); });
