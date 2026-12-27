@@ -10,7 +10,7 @@
       "title": "Mosaics of Urban Giardino",
       "type": "The Orchard Living Lab",
       "cardMeta": "6th Year Project · 2026 · Siracusa, Sicily",
-      "thumbnail": "projects/mosaics-of-urban-giardino/hero-understorey-giardino.png",
+      "thumbnail": "projects/mosaics-of-urban-giardino/giadino-mpx9f6g8.png",
       "descriptions": [
         "In Sicily, the term giardino has always meant productive orchard before it translates directly to garden. Amidst Siracusa's climate crisis and petrochemical legacy, its fertile giardini that once wove centuries of cultivation have been displaced, leaving a biome fractured.",
         "The Orchard Living Lab proposes to restore harmony between human settlement and productive nature. Reinterpreting traditional Sicilian agriculture and Mediterranean food practices, the scheme returns the giardino Mediterraneo to the heart of the urban block, with the citrus tree at its centre as the structural anchor, seasonal clock and ecological engine of the whole.",
@@ -299,7 +299,7 @@
         "mycocycle-studio"
       ],
       "thumbnailFraming": {
-        "focal": "50% 45%",
+        "focal": "50% 62%",
         "fit": "cover"
       },
       "options": {
@@ -342,7 +342,7 @@
           "blocks": [
             {
               "beside": [
-                "projects/mosaics-of-urban-giardino/giadino-mpx9f6g8.png"
+                "projects/mosaics-of-urban-giardino/hero-understorey-giardino.png"
               ]
             },
             {
@@ -1452,7 +1452,7 @@
       "title": "Works in Practice",
       "type": "A campus, a bridge and a house",
       "cardMeta": "LWK + Partners, Wilkinson Eyre, CaSA Architects · 2021–2024",
-      "thumbnail": "projects/south-west-campus/external-render.png",
+      "thumbnail": "projects/waterway-bridge/aerial-view.jpg",
       "descriptions": [
         "I worked on a university campus in Hong Kong with LWK + Partners, a competition winning bridge in Dongguan with Wilkinson Eyre, and homes in North East Somerset with CaSA Architects."
       ],

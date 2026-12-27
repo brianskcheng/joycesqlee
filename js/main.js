@@ -6,19 +6,6 @@
 (function () {
   'use strict';
 
-  // The drawing behind each project's picture. Shown by the Drawings view. A new project without one here simply shows its picture.
-  // [file name starts with, how it sits in the frame, which part shows, paper colour]
-  var DRAWINGS = {
-    'mosaics-of-urban-giardino': ['section-bb', 'cover', '30% 50%'],
-    'syraka': ['masterplan-final-review', 'cover', '50% 50%'],
-    'mycocycle-studio': ['render-exterior', 'cover', '40% 50%'],
-    'lucys-room': ['long-section', 'cover', '50% 50%'],
-    'works-in-practice': ['masterplan', 'cover', '50% 50%'],
-    'south-west-campus': ['elevation-void-bottom', 'contain', '50% 50%', '#efebe0'],
-    'residential-works': ['dower-cottage-elevation-1', 'contain', '50% 50%'],
-    'waterway-bridge': ['masterplan', 'cover', '50% 50%']
-  };
-
   // Each project's colour, taken from its materials: citrus, orchard, soil, terracotta, paper, Bath stone, river silt
   var SKY = {
     'mosaics-of-urban-giardino': '#f2b33d',
@@ -32,22 +19,12 @@
   };
   var SPARE_SKIES = ['#e9c46a', '#e0a48b', '#b3c58c', '#d9cdb8'];
 
-  // On a phone the project's picture fills the title screen (assets/table)
-  var TITLE = {
-    'mosaics-of-urban-giardino': 'title-mosaics',
-    'syraka': 'view-syraka',
-    'mycocycle-studio': 'title-mycocycle',
-    'lucys-room': 'view-lucys',
-    'works-in-practice': 'view-practice'
-  };
-  // Render used on the next-project panel: file, which part shows
-  var NEXT = {
-    'mosaics-of-urban-giardino': ['projects/mosaics-of-urban-giardino/giadino-mpx9f6g8.png', '50% 62%'],
-    'syraka': ['projects/syraka/render-quarry-retention.jpg', '50% 70%'],
-    'mycocycle-studio': ['projects/mycocycle-studio/p002-undercroft-cropped-mpx3bilr.png', '60% 50%'],
-    'lucys-room': ['projects/lucys-room/louvres-opened-orchestra-mpy1dbs8.png', '50% 60%'],
-    'works-in-practice': ['projects/waterway-bridge/aerial-view.jpg', '50% 45%']
-  };
+  // One picture stands for each project: on the cover, on its own title screen and on the panel that leads to it.
+  // assets/table/view-<name>.webp, and view-<name>-tall.webp for phones
+  function picture(slug, img) {
+    var g = GROUND[slug];
+    return g && g[2] ? '<picture><source media="(max-width: 760px)" srcset="assets/table/view-' + g[2] + '-tall.webp">' + (img || '<img').replace(/ (src|srcset|sizes|width|height)="[^"]*"/g, '').replace('<img', '<img src="assets/table/view-' + g[2] + '.webp"') + '</picture>' : img;
+  }
   // Drawings lined up with one another so they can be switched or compared (made from the originals in assets/play)
   var PLAY = {
     'play/plan-0': { b: 'assets/play/plan-0', w: 1500, h: 1314 },
@@ -171,13 +148,6 @@
       return m ? m.w / m.h : 4 / 3;
     },
 
-    drawingFor: function (p) {
-      var d = DRAWINGS[p.slug];
-      if (!d) return null;
-      var img = p.images.filter(function (i) { return i.src && i.src.split('/').pop().indexOf(d[0]) === 0; })[0];
-      return img ? { src: img.src, fit: d[1], at: d[2], paper: d[3] || '#fff' } : null;
-    },
-
     // ---------- Home ----------
     renderHomepage: function () {
       var grid = byId('projects-grid');
@@ -190,23 +160,18 @@
       byId('site-tagline').textContent = site.tagline;
       if (editing()) byId('site-subtitle').textContent = site.subtitle;
       var years = list.map(function (p) { return +(/\b(20\d\d)\b/.exec(p.cardMeta) || [])[1]; }).filter(Boolean);
-      byId('project-count').textContent = list.length + ' projects' + (years.length ? ', ' + Math.min.apply(0, years) + '–' + Math.max.apply(0, years) : '');
+      byId('project-count').textContent = (years.length ? Math.min.apply(0, years) + '–' + Math.max.apply(0, years) : '');
 
       grid.innerHTML = '';
       list.forEach(function (p, i) {
         var last = i === list.length - 1 && i % 2 === 0;
         var sizes = '(max-width: 760px) 300px, ' + (last ? '92vw' : '46vw');
-        var d = self.drawingFor(p);
-        // a wide drawing is cropped by its frame, so ask for a file wide enough to stay sharp
-        var spread = d && d.fit === 'cover' && images[d.src] ? Math.max(1, images[d.src].w / images[d.src].h / (last ? 2.2 : 4 / 3)) : 1;
-        var dSizes = '(max-width: 760px) ' + Math.round(300 * spread) + 'px, ' + Math.round((last ? 92 : 46) * spread) + 'vw';
         var card = document.createElement('a');
         card.href = link(p.slug);
         card.className = 'project-card';
         card.setAttribute('data-slug', p.slug);
         card.innerHTML = '<div class="project-card__image">' +
           (p.thumbnail ? '<img ' + self.source(p.thumbnail, sizes) + ' alt=""' + (i > 1 ? ' loading="lazy"' : '') + self.buildFramingStyleAttr(p.thumbnailFraming) + '>' : '') +
-          (d ? '<img class="drawing" ' + self.source(d.src, dSizes) + ' alt="" loading="lazy" style="object-fit:' + d.fit + ';object-position:' + d.at + ';background:' + d.paper + '">' : '') +
           '</div><h3 class="project-card__title"></h3><p class="project-card__type"></p><p class="project-card__meta"></p>';
         card.querySelector('h3').textContent = p.title;
         card.querySelector('.project-card__type').textContent = p.type;
@@ -267,7 +232,7 @@
       var html = '<div><div class="project-page__field" style="--sky:' + this.sky(p.slug) + '"><div class="container"><a class="project-page__back" href="index.html#projects">All projects</a>' +
         '<header class="project-page__head"><h1 class="project-page__title">' + esc(p.title) + '</h1>' +
         '<p class="project-page__type">' + esc(p.type) + '</p></header>';
-      if (p.thumbnail) html += '<div class="project-page__lead">' + this.zoomable(p.thumbnail, lead && lead.caption || p.title, '(max-width: 760px) 300px, 92vw', '', ' fetchpriority="high"').replace(/<img [^>]*>/, function (img) { return TITLE[p.slug] && !editing() ? '<picture><source media="(max-width: 760px)" srcset="assets/table/' + TITLE[p.slug] + '-tall.webp">' + img + '</picture>' : img; }) + arrow(-1) + arrow(1) + '</div>' +
+      if (p.thumbnail) html += '<div class="project-page__lead">' + this.zoomable(p.thumbnail, lead && lead.caption || p.title, '(max-width: 760px) 300px, 92vw', '', ' fetchpriority="high"').replace(/<img [^>]*>/, function (img) { return editing() ? img : picture(p.slug, img); }) + arrow(-1) + arrow(1) + '</div>' +
         '<div class="project-page__under">' + (lead && lead.caption && !editing() ? '<p class="project-page__caption">' + esc(lead.caption) + '</p>' : '') +
         '<nav class="steps" aria-label="Projects">' + all.map(function (q) {
           return '<a href="' + link(q.slug) + '" aria-label="' + self.escapeAttr(q.title) + '"' + (q === p ? ' aria-current="page"' : '') + '><i></i></a>';
@@ -327,7 +292,6 @@
       html += '</div>';
 
       var next = all[(here + 1) % all.length];
-      var ahead = NEXT[next.slug] || [next.thumbnail, '50% 50%'];
       html += '</div>';
       var end = !editing() && p.closing;
       if (end) {
@@ -336,7 +300,7 @@
           (piece ? '<div class="closing-words__piece"><img class="piece__shade" src="assets/table/' + piece[0] + '-shade.webp" alt="" loading="lazy"><img src="assets/table/' + piece[0] + '.webp" width="' + piece[2] + '" height="' + piece[3] + '" alt="" loading="lazy"></div>' : '') + '</div></section>';
       }
       html += '<a class="next" href="' + link(next.slug) + '" data-slug="' + next.slug + '" style="--sky:' + this.sky(next.slug) + '"><div class="container next__text"><p>Next project</p><h2>' + esc(next.title) + '</h2><p>' + esc(plain(next.cardMeta)) + '</p></div>' +
-        (ahead[0] ? '<div class="next__image"><img ' + this.source(ahead[0], '100vw') + ' style="object-position:' + ahead[1] + '" alt="" loading="lazy"></div>' : '') + '</a></div>';
+        '<div class="next__image">' + (GROUND[next.slug] ? picture(next.slug, '<img alt="" loading="lazy">') : next.thumbnail ? '<img ' + this.source(next.thumbnail, '100vw') + ' alt="" loading="lazy">' : '') + '</div>' + '</a></div>';
       box.innerHTML = html;
       this.wireProject(box);
     },
@@ -358,7 +322,7 @@
       p.images.forEach(function (img, i) { if (key(img)) byKey[key(img)] = { img: img, i: i }; });
       function get(k) { used[k] = true; return byKey[k]; }
       function figure(o, sizes) {
-        var r = self.ratio(o.img);
+        var real = images[o.img.src], r = real ? real.w / real.h : self.ratio(o.img); // always the picture's own shape
         var long = r >= 1.55; // a long drawing is wider than a phone, and slides sideways there
         return '<figure class="shot" style="--r:' + r.toFixed(4) + '">' + (long ? self.pan(self.zoomable(o.img.src, o.img.caption, sizes.replace('300px', '700px')), o.img.caption) : self.zoomable(o.img.src, o.img.caption, sizes)) + (o.img.caption ? '<figcaption class="project-page__caption">' + esc(o.img.caption) + '</figcaption>' : '') + '</figure>';
       }
@@ -401,7 +365,7 @@
     wireStory: function (box) {
       var bar = box.querySelector('.chapters');
       var tabs = bar ? bar.querySelectorAll('a') : [], now = bar && bar.querySelector('.chapters__now');
-      var parts = box.querySelectorAll('.chapter');
+      var parts = box.querySelectorAll('.chapter, .chapter-part');
       var walks = [].map.call(box.querySelectorAll('.walk'), function (w) { return { scenes: w.querySelectorAll('.walk__scene'), steps: w.querySelectorAll('.walk__steps li'), on: 0 }; });
       tabs.forEach(function (a, i) {
         a.addEventListener('click', function (e) {
@@ -411,18 +375,23 @@
           parts[i].scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
         });
       });
+      function point(here) {
+        tabs.forEach(function (a, i) { if (i === here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+        if (now && tabs[here] && now.textContent !== tabs[here].textContent) now.textContent = tabs[here].textContent;
+      }
       if (this.onStory) window.removeEventListener('scroll', this.onStory);
       var field = box.querySelector('.project-page__field');
       this.onStory = function () {
-        document.body.classList.toggle('on-title', !editing() && !!field.offsetParent && !!field.querySelector('.project-page__lead') && window.scrollY < field.offsetHeight - 70);
-        var h = window.innerHeight, line = h * 0.45, here = 0;
+        if (field) document.body.classList.toggle('on-title', !editing() && !!field.offsetParent && !!field.querySelector('.project-page__lead') && window.scrollY < field.offsetHeight - 70);
+        var h = window.innerHeight, line = field ? h * 0.45 : 200, here = 0;
         parts.forEach(function (c, i) {
           var r = c.getBoundingClientRect();
           if (r.top < line) here = i;
           if (tabs[i]) tabs[i].style.setProperty('--p', clamp((line - r.top) / Math.max(1, r.height), 0, 1).toFixed(3));
         });
-        tabs.forEach(function (a, i) { if (i === here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-        if (now && tabs[here] && now.textContent !== tabs[here].textContent) now.textContent = tabs[here].textContent;
+        // a short last section can sit below the line even at the very end of the page
+        if (parts.length && !walks.length && !field && window.scrollY + h > document.documentElement.scrollHeight - 4) { here = parts.length - 1; tabs.forEach(function (a) { a.style.setProperty('--p', '1'); }); }
+        point(here);
         walks.forEach(function (w) {
           var on = 0;
           w.steps.forEach(function (s, i) { if (s.getBoundingClientRect().top < h * (window.innerWidth <= 760 ? 0.82 : 0.62)) on = i; });
@@ -505,8 +474,6 @@
         b.addEventListener('click', function () {
           if (editing()) return;
           var n = +b.getAttribute('data-zoom');
-          // the title screen of Works in Practice shows the bridge on a phone
-          if (b.closest('.project-page__lead') && b.querySelector('img').currentSrc.indexOf('view-practice') > 0) n = Math.max(n, gallery.findIndex(function (g) { return /aerial-view/.test(g.src); }));
           Viewer.open(gallery, n, b);
         });
       });
@@ -608,16 +575,17 @@
         return '<li class="job"><span class="job__date">' + esc(o.date) + '</span><div><h3>' + tidy(o.role) + '</h3>' + (o.org ? '<p>' + esc(o.org) + '</p>' : '') + '</div><div class="job__desc">' +
           (m ? '<p>' + esc(m[1].replace(/;$/, '.')) + '</p><details><summary>More</summary><p>' + esc(m[2]) + '</p></details>' : o.desc ? '<p>' + esc(o.desc) + '</p>' : '') + '</div></li>';
       }
-      function list(s) { return s ? '<section class="about-list"><h2>' + esc(s.title) + '</h2><ol>' + s.items.map(row).join('') + '</ol></section>' : ''; }
+      function list(s) { return s ? '<section class="about-list chapter-part"><h2>' + esc(s.title) + '</h2><ol>' + s.items.map(row).join('') + '</ol></section>' : ''; }
       var facts = [work && work.items[0], study && study.items[0]].concat(prizes ? prizes.items : []).filter(Boolean);
       var phone = '<a href="tel:' + esc(about.phone.replace(/\s/g, '').replace(/^0/, '+44')) + '">' + esc(about.phone) + '</a>';
       return '<header class="about-hero"><div class="container"><h1>' + esc(about.name) + '</h1><p>' + esc(about.title) + '</p></div>' +
         '<img class="about-hero__sketches" src="assets/play/sketches.webp" width="2000" height="446" alt="Pen sketches by Joyce Lee: a mushroom column, timber roots, a stair around a tree, a tiered root seat, trees through a floor and a canopy"></header>' +
-        '<div class="container"><div class="about-words"><p>' + esc(bio[0] || '') + '</p><div>' + bio.slice(1).map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('') +
+        '<div class="container about-story"><nav class="chapters" aria-label="Sections"><p class="chapters__now" aria-hidden="true"></p>' + ['Profile'].concat([work, study, skills].concat(rest).filter(Boolean).map(function (s) { return s.title; })).map(function (t, i) { return '<a href="#about-' + (i + 1) + '"><i></i><span>' + esc(t.replace(/ Experience$/, '').replace(/ and Awards$/, '')) + '</span></a>'; }).join('') + '</nav>' +
+        '<div class="chapter-part"><div class="about-words"><p>' + esc(bio[0] || '') + '</p><div>' + bio.slice(1).map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('') +
         '<p class="about-page__contact"><a href="mailto:' + esc(about.email) + '">' + esc(about.email) + '</a>' + phone + (about.linkedin ? '<a href="https://' + esc(about.linkedin.replace(/^https?:\/\//, '')) + '" target="_blank" rel="noopener">LinkedIn</a>' : '') + '</p></div></div>' +
-        '<ul class="about-facts">' + facts.map(function (f) { return '<li><span>' + esc(f.date) + '</span><b>' + tidy(f.role) + '</b><span>' + esc(f.org) + '</span></li>'; }).join('') + '</ul>' +
+        '<ul class="about-facts">' + facts.map(function (f) { return '<li><span>' + esc(f.date) + '</span><b>' + tidy(f.role) + '</b><span>' + esc(f.org) + '</span></li>'; }).join('') + '</ul></div>' +
         list(work) + list(study) +
-        (skills ? '<section class="about-list about-skills"><h2>' + esc(skills.title) + '</h2><dl>' + skills.groups.map(function (g) { return '<div><dt>' + esc(g.heading) + '</dt><dd>' + g.items.map(esc).join(', ') + '</dd></div>'; }).join('') + '</dl></section>' : '') +
+        (skills ? '<section class="about-list about-skills chapter-part"><h2>' + esc(skills.title) + '</h2><dl>' + skills.groups.map(function (g) { return '<div><dt>' + esc(g.heading) + '</dt><dd>' + g.items.map(esc).join(', ') + '</dd></div>'; }).join('') + '</dl></section>' : '') +
         rest.map(list).join('') + '</div>';
     },
 
@@ -629,6 +597,7 @@
       var html = '';
       if (!editing()) {
         container.innerHTML = this.aboutHtml(about);
+        this.wireStory(container);
         if (!this.onAbout) {
           this.onAbout = function () { document.body.classList.toggle('is-scrolled', window.scrollY > 40); };
           window.addEventListener('scroll', this.onAbout, { passive: true });
@@ -962,7 +931,7 @@
     if (!root) return { build: function () {} };
     var stage = byId('table-stage'), title = byId('opening-title'), place = byId('opening-place'), pause = byId('opening-pause'), bars = byId('opening-steps');
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var ALL = -1, HOLD = 8000;
+    var ALL = -1, HOLD = 8000, COVER = 5000;
     var app, shows = [], pieces = [], unders = {}, at = ALL, timer = 0, paused = still, visible = true, started = false, hover = null;
 
     function tall() { return stage.clientWidth < stage.clientHeight; }
@@ -1057,13 +1026,31 @@
         put(q);
       });
     }
+    // Her name fills the cover, then shrinks into the corner so it never covers a project
+    var big = root.querySelector('.table__name');
+    function tuck() {
+      var words = big.children, to = document.querySelector('.nav__logo');
+      if (!to || !words.length) return;
+      var was = big.style.transition;
+      big.style.transition = 'none';
+      big.classList.add('is-measured');
+      var a = words[0].getBoundingClientRect(), o = big.getBoundingClientRect(), r = root.getBoundingClientRect(), l = to.getBoundingClientRect();
+      var range = document.createRange(); range.selectNodeContents(words[0]); a = range.getBoundingClientRect();
+      var k = parseFloat(getComputedStyle(to).fontSize) / parseFloat(getComputedStyle(big).fontSize);
+      big.style.setProperty('--fx', (l.left - o.left - (a.left - o.left) * k).toFixed(1) + 'px');
+      big.style.setProperty('--fy', (l.top + l.height / 2 - document.querySelector('.nav').getBoundingClientRect().top - (o.top - r.top) - (a.top + a.height / 2 - o.top) * k).toFixed(1) + 'px');
+      big.style.setProperty('--fk', k.toFixed(4));
+      big.classList.remove('is-measured');
+      void big.offsetWidth;
+      big.style.transition = was;
+    }
     function put(q) { q.el.style.transform = 'translate(-50%, -50%) translate(' + (q.at[0] + q.dx).toFixed(1) + 'px, ' + (q.at[1] + q.dy).toFixed(1) + 'px) scale(' + q.at[2].toFixed(4) + ')'; }
 
     function mark(running) {
       Array.prototype.forEach.call(bars.children, function (b, k) {
         b.classList.remove('is-running');
-        b.setAttribute('aria-current', String(k === at));
-        if (k === at && running) { void b.offsetWidth; b.classList.add('is-running'); }
+        b.setAttribute('aria-current', String(k === at + 1)); // the first bar is the cover
+        if (k === at + 1 && running) { void b.offsetWidth; b.classList.add('is-running'); }
       });
     }
     function show(n) {
@@ -1080,10 +1067,10 @@
     }
     function wait() {
       clearTimeout(timer);
-      var running = !(paused || !visible || document.hidden || hover);
+      var running = !(paused || !visible || document.hidden || (hover && at !== ALL));
       mark(running);
       if (!running) return;
-      timer = setTimeout(function () { step(1); }, at === ALL ? 6000 : HOLD);
+      timer = setTimeout(function () { step(1); }, at === ALL ? COVER : HOLD);
       // have the next arrangement ready before it is needed
       var next = shows[(at + 1) % shows.length].slug;
       setTimeout(function () { view(next); pieces.forEach(function (q) { if (q.d[1] === next && (tall() ? q.d[7] : q.d[5])) load(q); }); }, 1500);
@@ -1101,7 +1088,7 @@
       var slug = q ? q.d[1] : at === ALL ? null : shows[at].slug;
       ground(slug || shows[0].slug);
       say(slug, q);
-      wait();
+      if (at !== ALL) wait();
     }
 
     // The pointer is the sun: shadows swing away from it. Left alone, the sun drifts.
@@ -1204,10 +1191,11 @@
         started = true;
         stage.appendChild(open);
         pieces = PIECES.filter(function (d) { return app.find(d[1]) && (d[4] || d[6]); }).map(make);
-        shows.forEach(function (s, n) {
+        [{ slug: null }].concat(shows).forEach(function (s, k) {
+          var n = k - 1;
           var b = document.createElement('button');
           b.type = 'button';
-          b.setAttribute('aria-label', 'Show ' + app.find(s.slug).title);
+          b.setAttribute('aria-label', s.slug ? 'Show ' + app.find(s.slug).title : 'Show everything');
           b.innerHTML = '<i></i>';
           b.addEventListener('click', function () { show(n); });
           bars.appendChild(b);
@@ -1223,8 +1211,10 @@
           visible = e[0].isIntersecting;
           wait();
         }, { threshold: 0.3 }).observe(root);
-        new IntersectionObserver(function (e) { document.body.classList.toggle('on-table', e[0].isIntersecting); }, { rootMargin: '-64px 0px 0px 0px' }).observe(root);
+        new IntersectionObserver(function (e) { document.body.classList.toggle('on-table', e[0].isIntersecting); }, { rootMargin: '-230px 0px 0px 0px' }).observe(root);
         new ResizeObserver(lay).observe(stage);
+        new ResizeObserver(tuck).observe(root);
+        if (document.fonts) document.fonts.ready.then(tuck);
       }
     };
   })();
@@ -1233,7 +1223,7 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-copy]');
     if (!b) return;
-    var say = function (t) { var was = 'Copy'; b.textContent = t; setTimeout(function () { b.textContent = was; }, 2200); };
+    var say = function (t) { b.classList.toggle('is-done', t === 'Copied'); b.setAttribute('aria-label', t); setTimeout(function () { b.classList.remove('is-done'); b.setAttribute('aria-label', 'Copy email address'); }, 2200); };
     (navigator.clipboard ? navigator.clipboard.writeText(b.getAttribute('data-copy')) : Promise.reject()).then(function () { say('Copied'); }, function () { say('Not copied'); });
   });
 
