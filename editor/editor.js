@@ -1162,18 +1162,6 @@
         });
       }
 
-      var phoneEl = document.getElementById('about-phone');
-      if (phoneEl) {
-        phoneEl.setAttribute('contenteditable', 'true');
-        phoneEl.setAttribute('data-editable', 'about-phone');
-        phoneEl.addEventListener('blur', function () {
-          var val = phoneEl.textContent.trim();
-          self.data.about.phone = val;
-          phoneEl.href = 'tel:' + val.replace(/\s/g, '');
-          self.markChanged();
-        });
-      }
-
       var linkedinEl = document.getElementById('about-linkedin');
       if (linkedinEl) {
         linkedinEl.setAttribute('contenteditable', 'true');

@@ -577,12 +577,11 @@
       }
       function list(s) { return s ? '<section class="about-list chapter-part"><h2>' + esc(s.title) + '</h2><ol>' + s.items.map(row).join('') + '</ol></section>' : ''; }
       var facts = [work && work.items[0], study && study.items[0]].concat(prizes ? prizes.items : []).filter(Boolean);
-      var phone = '<a href="tel:' + esc(about.phone.replace(/\s/g, '').replace(/^0/, '+44')) + '">' + esc(about.phone) + '</a>';
       return '<header class="about-hero"><div class="container"><h1>' + esc(about.name) + '</h1><p>' + esc(about.title) + '</p></div>' +
         '<picture><source media="(max-width: 760px)" srcset="assets/play/sketches-phone.webp" width="1021" height="443"><img class="about-hero__sketches" src="assets/play/sketches.webp" width="2000" height="446" alt="Pen sketches by Joyce Lee: a mushroom column, timber roots, a stair around a tree, a tiered root seat, trees through a floor and a canopy"></picture></header>' +
         '<div class="container about-story"><nav class="chapters" aria-label="Sections"><p class="chapters__now" aria-hidden="true"></p>' + ['Profile'].concat([work, study, skills].concat(rest).filter(Boolean).map(function (s) { return s.title; })).map(function (t, i) { return '<a href="#about-' + (i + 1) + '"><i></i><span>' + esc(t.replace(/ Experience$/, '').replace(/ and Awards$/, '')) + '</span></a>'; }).join('') + '</nav>' +
         '<div class="chapter-part"><div class="about-words"><p>' + esc(bio[0] || '') + '</p><div>' + bio.slice(1).map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('') +
-        '<p class="about-page__contact"><a href="mailto:' + esc(about.email) + '">' + esc(about.email) + '</a>' + phone + (about.linkedin ? '<a href="https://' + esc(about.linkedin.replace(/^https?:\/\//, '')) + '" target="_blank" rel="noopener">LinkedIn</a>' : '') + '</p></div></div>' +
+        '<p class="about-page__contact"><a href="mailto:' + esc(about.email) + '">' + esc(about.email) + '</a>' + (about.linkedin ? '<a href="https://' + esc(about.linkedin.replace(/^https?:\/\//, '')) + '" target="_blank" rel="noopener">LinkedIn</a>' : '') + '</p></div></div>' +
         '<ul class="about-facts">' + facts.map(function (f) { return '<li><span>' + esc(f.date) + '</span><b>' + tidy(f.role) + '</b><span>' + esc(f.org) + '</span></li>'; }).join('') + '</ul></div>' +
         list(work) + list(study) +
         (skills ? '<section class="about-list about-skills chapter-part"><h2>' + esc(skills.title) + '</h2><dl>' + skills.groups.map(function (g) { return '<div><dt>' + esc(g.heading) + '</dt><dd>' + g.items.map(esc).join(', ') + '</dd></div>'; }).join('') + '</dl></section>' : '') +
@@ -618,7 +617,6 @@
       html += '<div id="about-bio" class="about-page__bio-text">' + this.formatBioHtml(about.bio) + '</div>';
       html += '<div class="about-page__contact">';
       html += '<a href="mailto:' + this.escapeHtml(about.email) + '" id="about-email">' + this.escapeHtml(about.email) + '</a>';
-      html += '<a href="tel:' + this.escapeHtml(about.phone.replace(/\s/g, '').replace(/^0/, '+44')) + '" id="about-phone">' + this.escapeHtml(about.phone) + '</a>';
       if (about.linkedin) {
         var linkedinUrl = about.linkedin.replace(/^https?:\/\//, '');
         html += '<a href="https://' + this.escapeHtml(linkedinUrl) + '" id="about-linkedin" target="_blank" rel="noopener">' + this.escapeHtml(about.linkedin) + '</a>';
@@ -1223,8 +1221,8 @@
   // On a phone this opens its own share sheet; on a computer it copies the link. Projects share the address that carries their own picture.
   var SHARE = '<button type="button" class="share" data-share><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 15.5V3.5M7.5 8L12 3.5 16.5 8M6 12H4.5v8.5h15V12H18"/></svg><span aria-live="polite">Share</span></button>';
   var foot = document.querySelector('.footer__contact');
-  var PDF = 'https://joycesqlee.com/assets/Joyce-Lee-Portfolio.pdf?v=2'; // made by scripts/build-portfolio.py
-  if (foot) foot.insertAdjacentHTML('afterbegin', SHARE + '<a class="portfolio" href="' + PDF + '" download>Download portfolio</a>');
+  var PDF = 'https://joycesqlee.com/assets/Joyce-Lee-Portfolio.pdf?v=3'; // made by scripts/build-portfolio.py
+  if (foot) foot.insertAdjacentHTML('afterbegin', SHARE + '<a class="portfolio" href="' + PDF + '" download aria-label="Download portfolio (PDF)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><g class="copy__sheets"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4.5 15.5v4h15v-4"/></g><path class="copy__tick" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Portfolio</span></a>');
   // Chrome on Android opens PDF links in a viewer of its own, which can fail. There, fetch the file and save it to Downloads.
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href*="Joyce-Lee-Portfolio.pdf"]');
@@ -1232,17 +1230,24 @@
     e.preventDefault();
     if (a.hasAttribute('data-busy')) return;
     a.setAttribute('data-busy', '');
-    var label = a.textContent, parts = [], got = 0;
-    function done(t) { a.textContent = t; setTimeout(function () { a.textContent = label; a.removeAttribute('data-busy'); }, 4000); }
-    a.textContent = 'Downloading';
-    fetch('assets/Joyce-Lee-Portfolio.pdf?v=2').then(function (r) {
+    // The line under it fills as the file comes in, then the arrow turns into a tick
+    var label = a.getAttribute('aria-label'), parts = [], got = 0;
+    function done(t, ok) {
+      a.setAttribute('aria-label', t);
+      a.classList.toggle('is-done', ok);
+      a.style.setProperty('--got', ok ? 1 : 0);
+      setTimeout(function () { a.setAttribute('aria-label', label); a.classList.remove('is-done'); a.style.setProperty('--got', 0); a.removeAttribute('data-busy'); }, ok ? 3000 : 600);
+    }
+    a.setAttribute('aria-label', 'Downloading portfolio');
+    a.style.setProperty('--got', 0.03);
+    fetch('assets/Joyce-Lee-Portfolio.pdf?v=3').then(function (r) {
       if (!r.ok) throw new Error(r.status);
       var size = +r.headers.get('content-length'), read = r.body.getReader();
       return (function next() {
         return read.read().then(function (x) {
           if (x.done) { if (size && got < size) throw new Error('cut short'); return; }
           parts.push(x.value); got += x.value.length;
-          if (size) a.textContent = 'Downloading ' + Math.min(100, Math.round(got / size * 100)) + '%';
+          if (size) a.style.setProperty('--got', Math.min(1, Math.max(0.03, got / size)).toFixed(3));
           return next();
         });
       })();
@@ -1252,8 +1257,8 @@
       l.download = 'Joyce-Lee-Portfolio.pdf';
       document.body.appendChild(l); l.click(); l.remove();
       setTimeout(function () { URL.revokeObjectURL(l.href); }, 60000);
-      done('Saved to Downloads');
-    }).catch(function () { done('Try again'); });
+      done('Saved to Downloads', true);
+    }).catch(function () { done('Download failed, try again', false); });
   });
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-share]');
