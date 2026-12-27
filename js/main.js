@@ -229,7 +229,7 @@
         var to = all[(here + by + all.length) % all.length];
         return '<a class="arrow arrow--' + (by < 0 ? 'prev' : 'next') + '" href="' + link(to.slug) + '" aria-label="' + (by < 0 ? 'Previous' : 'Next') + ' project: ' + self.escapeAttr(to.title) + '"></a>';
       }
-      var html = '<div><div class="project-page__field" style="--sky:' + this.sky(p.slug) + '"><div class="container"><a class="project-page__back" href="index.html#projects">All projects</a>' +
+      var html = '<div><div class="project-page__field" style="--sky:' + this.sky(p.slug) + '"><div class="container"><div class="project-page__top"><a class="project-page__back" href="index.html#projects">All projects</a>' + (editing() ? '' : SHARE) + '</div>' +
         '<header class="project-page__head"><h1 class="project-page__title">' + esc(p.title) + '</h1>' +
         '<p class="project-page__type">' + esc(p.type) + '</p></header>';
       if (p.thumbnail) html += '<div class="project-page__lead">' + this.zoomable(p.thumbnail, lead && lead.caption || p.title, '(max-width: 760px) 300px, 92vw', '', ' fetchpriority="high"').replace(/<img [^>]*>/, function (img) { return editing() ? img : picture(p.slug, img); }) + arrow(-1) + arrow(1) + '</div>' +
@@ -1218,6 +1218,29 @@
       }
     };
   })();
+
+  // ---------- Share ----------
+  // On a phone this opens its own share sheet; on a computer it copies the link. Projects share the address that carries their own picture.
+  var SHARE = '<button type="button" class="share" data-share><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 15.5V3.5M7.5 8L12 3.5 16.5 8M6 12H4.5v8.5h15V12H18"/></svg><span aria-live="polite">Share</span></button>';
+  var foot = document.querySelector('.footer__contact');
+  var PDF = 'https://joycesqlee.com/assets/Joyce-Lee-Portfolio.pdf'; // made by scripts/build-portfolio.py
+  if (foot) foot.insertAdjacentHTML('afterbegin', SHARE + '<a class="portfolio" href="' + PDF + '" download>Download portfolio</a>');
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-share]');
+    if (!b) return;
+    var slug = byId('project-content') && byId('project-content').offsetParent ? window.previewSlug || new URLSearchParams(window.location.search).get('slug') : '';
+    var p = slug && window.PortfolioApp.data && window.PortfolioApp.find(slug);
+    if (p && p.partOf) p = window.PortfolioApp.find(p.partOf);
+    var page = /(about|contact)\.html/.exec(window.location.pathname);
+    var url = 'https://joycesqlee.com/' + (p ? 'projects/' + p.slug + '/' : page ? page[0] : '');
+    var name = p ? p.title + ', Joyce Lee' : 'Joyce Lee, architecture';
+    function say(t) { var s = b.querySelector('span'); s.textContent = t; setTimeout(function () { s.textContent = 'Share'; }, 2200); }
+    function copy() {
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { say('Link copied'); }, function () { window.prompt('Copy this link', url); });
+    }
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) navigator.share({ title: name, url: url }).catch(function (x) { if (x.name !== 'AbortError') copy(); });
+    else copy();
+  });
 
   // ---------- Copy the email address ----------
   document.addEventListener('click', function (e) {

@@ -186,6 +186,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* The colour is measured from the picture, so it always ends behind it, whatever its shape or caption */
 .project-page__lead::before { content: ''; position: absolute; z-index: -1; left: -100vw; right: -100vw; bottom: 22%; height: 300vh; background: var(--sky); }
 .project-page__back { display: inline-block; padding-block: 10px; }
+.project-page__top { display: flex; justify-content: space-between; align-items: center; }
+.share { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: inherit; }
+.share:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.share svg { flex: none; }
 .project-page__back:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .project-page__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px var(--gap); align-items: baseline; padding-block: clamp(14px, 2vw, 34px) clamp(22px, 2.6vw, 42px); }
 .project-page__title { grid-column: 1 / span 8; font-size: clamp(36px, 4.7vw, 78px); letter-spacing: -0.026em; line-height: 1.02; }
