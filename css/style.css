@@ -170,7 +170,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- Project page ---------- */
 .project-page__field .project-page__caption { color: #4b4642; }
-.project-page__field { padding-top: 14px; background: linear-gradient(var(--sky) calc(100% - clamp(70px, 15vw, 250px)), var(--paper) 0); }
+.project-page__field { position: relative; isolation: isolate; overflow: hidden; padding-top: 14px; }
+/* The colour is measured from the picture, so it always ends behind it, whatever its shape or caption */
+.project-page__lead::before { content: ''; position: absolute; z-index: -1; left: -100vw; right: -100vw; bottom: 22%; height: 300vh; background: var(--sky); }
 .project-page__back { display: inline-block; padding-block: 10px; }
 .project-page__back:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .project-page__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px var(--gap); align-items: baseline; padding-block: clamp(14px, 2vw, 34px) clamp(22px, 2.6vw, 42px); }
