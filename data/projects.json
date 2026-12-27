@@ -460,10 +460,8 @@
         "quote": true
       },
       "closing": {
-        "text": "Its inhabitants, human and non-human alike, are active stewards in sustaining a landscape that sustains them in return.",
-        "by": "The Orchard Living Lab",
-        "piece": "tree",
-        "replaces": 2
+        "text": "An orchard looked after by the people, plants and animals that live in it.",
+        "piece": "tree"
       }
     },
     {
@@ -1060,14 +1058,10 @@
         }
       ],
       "opening": {
-        "text": "It feels like we're weaving through the soil, just like mycelium underground!",
-        "by": "The first stop on the visitor's journey, from Joyce's drawing",
-        "quote": true
+        "text": "Inspired by mycelium weaving through the soil, and the woodland where mushrooms grow."
       },
       "closing": {
-        "text": "Let's gather around the tree, just beneath the canopy.",
-        "by": "The last stop on the same journey",
-        "quote": true,
+        "text": "A building made to grow, decompose and return to the earth.",
         "piece": "roots"
       }
     },
@@ -1441,12 +1435,10 @@
         }
       ],
       "opening": {
-        "text": "Inspired by Lucy Sessions, who found her only comfort in practising music.",
-        "by": "The story behind the project"
+        "text": "Inspired by Lucy Sessions, who found her only comfort in practising music."
       },
       "closing": {
-        "text": "A project that celebrates the healing power of music.",
-        "by": "Inspired by Lucy's story",
+        "text": "Lucy's parents first proposed the music room, together with Oxford Health Charity.",
         "piece": "musicbox"
       }
     },
@@ -1651,8 +1643,7 @@
         "by": "Hong Kong, Dongguan and Somerset, 2021 to 2024"
       },
       "closing": {
-        "text": "The story continues at AHMM in Bristol.",
-        "by": "Part II Architectural Assistant, since September 2026",
+        "text": "Now working at AHMM in Bristol.",
         "piece": "house"
       }
     },
@@ -2010,7 +2001,7 @@
   "about": {
     "name": "Joyce Lee",
     "title": "Part II Architectural Assistant",
-    "bio": "Joyce is a Part II Architectural Assistant at AHMM in Bristol. She holds a First Class MArch from the University of Bath and has worked in practice in Hong Kong and the UK with LWK + Partners, CaSA Architects and Wilkinson Eyre.\n\nShe works across the full design arc, from concept research and hand drawing to modelling, statutory drawings and presentation, turning complex information into clear, review-ready work. Sustainability, reuse and placemaking run through her projects.",
+    "bio": "I am a Part II Architectural Assistant at AHMM in Bristol, with a strong interest in collaborative and multidisciplinary practice. Trained as a designer and artist, I am motivated by creative environments that value openness, shared ideas and inclusivity. I believe that architecture is at its strongest when shaped through curiosity, collective effort and shared values.\n\nI work across the full design arc: concept research, iterative development, 3D modelling, rendering and presentation, with a focus on turning complex information into clear, review-ready drawings and narratives.",
     "photo": "portfolio/portfolio-main.png",
     "email": "joyce.y.s.lee@bath.edu",
     "phone": "07789 063 939",
@@ -2197,7 +2188,6 @@
           }
         ]
       }
-    ],
-    "belief": "I believe that architecture is at its strongest when shaped through curiosity, collective effort and shared values."
+    ]
   }
 }

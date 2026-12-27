@@ -269,7 +269,7 @@
         }).join('') + '</nav></div>';
       html += '</div></div><div class="container">';
       // Every project opens on a quote or the story behind it, and closes on something of its own ("opening" and "closing" in the data)
-      var words = function (w) { return '<blockquote>' + (w.quote ? '<p class="is-quote">“' + esc(w.text) + '”</p>' : '<p>' + esc(w.text) + '</p>') + '<footer>' + esc(w.by) + '</footer></blockquote>'; };
+      var words = function (w) { return '<blockquote>' + (w.quote ? '<p class="is-quote">“' + esc(w.text) + '”</p>' : '<p>' + esc(w.text) + '</p>') + (w.by ? '<footer>' + esc(w.by) + '</footer>' : '') + '</blockquote>'; };
       if (p.opening && !editing()) html += '<div class="opening-words">' + words(p.opening) + '</div>';
       html += '<div class="project-page__header"><div class="project-page__text">';
       p.descriptions.forEach(function (d, i) {
@@ -567,14 +567,13 @@
       var facts = [work && work.items[0], study && study.items[0]].concat(prizes ? prizes.items : []).filter(Boolean);
       var phone = '<a href="tel:' + esc(about.phone.replace(/\s/g, '').replace(/^0/, '+44')) + '">' + esc(about.phone) + '</a>';
       return '<header class="about-hero"><div class="container"><h1>' + esc(about.name) + '</h1><p>' + esc(about.title) + '</p></div>' +
-        '<img class="about-hero__sketches" src="assets/play/sketches.webp" width="2000" height="446" alt="Joyce\'s pen sketches: a mushroom column, timber roots, a stair around a tree, a tiered root seat, trees through a floor and a canopy"></header>' +
+        '<img class="about-hero__sketches" src="assets/play/sketches.webp" width="2000" height="446" alt="Pen sketches by Joyce Lee: a mushroom column, timber roots, a stair around a tree, a tiered root seat, trees through a floor and a canopy"></header>' +
         '<div class="container"><div class="about-words"><p>' + esc(bio[0] || '') + '</p><div>' + bio.slice(1).map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('') +
         '<p class="about-page__contact"><a href="mailto:' + esc(about.email) + '">' + esc(about.email) + '</a>' + phone + (about.linkedin ? '<a href="https://' + esc(about.linkedin.replace(/^https?:\/\//, '')) + '" target="_blank" rel="noopener">LinkedIn</a>' : '') + '</p></div></div>' +
         '<ul class="about-facts">' + facts.map(function (f) { return '<li><span>' + esc(f.date) + '</span><b>' + tidy(f.role) + '</b><span>' + esc(f.org) + '</span></li>'; }).join('') + '</ul>' +
         list(work) + list(study) +
         (skills ? '<section class="about-list about-skills"><h2>' + esc(skills.title) + '</h2><dl>' + skills.groups.map(function (g) { return '<div><dt>' + esc(g.heading) + '</dt><dd>' + g.items.map(esc).join(', ') + '</dd></div>'; }).join('') + '</dl></section>' : '') +
-        rest.map(list).join('') + '</div>' +
-        (about.belief ? '<section class="closing-words" style="--sky:#e6b6a2"><div class="container"><blockquote><p class="is-quote">“' + esc(about.belief) + '”</p><footer>' + esc(about.name) + '</footer></blockquote></div></section>' : '');
+        rest.map(list).join('') + '</div>';
     },
 
     renderAboutPage: function () {
@@ -876,23 +875,23 @@
   };
   // file, project, file width and height, then [across %, down %, width] for: everything out | its own turn | the same two on a phone, then what it is
   var PIECES = [
-    ['tree', 'mosaics-of-urban-giardino', 1300, 1005, [51, 69, 33], [52, 62, 45], [50, 74, 90], [50, 73, 98], 'Collage'],
+    ['tree', 'mosaics-of-urban-giardino', 1300, 1005, [51, 69, 30], [52, 62, 45], [50, 74, 90], [50, 73, 98], 'Collage'],
     ['tower', 'mosaics-of-urban-giardino', 307, 1046, 0, [88, 47, 9.5], 0, [87, 16, 13], 'Elevation'],
     ['birds', 'mosaics-of-urban-giardino', 695, 1011, 0, [11, 30, 13], 0, [17, 15, 26], 'Model, 1:20'],
     ['louvre', 'mosaics-of-urban-giardino', 760, 1072, 0, [14, 77, 12], 0, 0, 'Line drawing'],
     ['section', 'syraka', 900, 917, 0, [26, 56, 30], 0, [32, 68, 58], 'Sectional collage'],
-    ['seagrass', 'syraka', 697, 522, [91, 82, 16], [75, 70, 30], 0, [71, 84, 56], 'Hand drawing'],
-    ['fountain', 'syraka', 860, 514, [29, 85, 15], [84, 17, 23], 0, [70, 13, 56], 'Hand drawing'],
-    ['column', 'mycocycle-studio', 697, 802, [89, 16, 11.5], [25, 60, 25], [82, 14, 31], [27, 69, 50], 'Model, 1:50'],
-    ['roots', 'mycocycle-studio', 699, 709, [11, 80, 15], [73, 64, 28], 0, [74, 79, 52], 'Model, 1:20'],
-    ['canopy', 'mycocycle-studio', 760, 471, [51, 11, 14], [85, 17, 21], 0, [70, 12, 52], 'Pen sketch'],
+    ['seagrass', 'syraka', 697, 522, [89.2, 80, 13.5], [75, 70, 30], 0, [71, 84, 56], 'Hand drawing'],
+    ['fountain', 'syraka', 860, 514, [26.5, 82, 13], [84, 17, 23], 0, [70, 13, 56], 'Hand drawing'],
+    ['column', 'mycocycle-studio', 697, 802, [90.2, 15, 11.5], [25, 60, 25], [82, 14, 31], [27, 69, 50], 'Model, 1:50'],
+    ['roots', 'mycocycle-studio', 699, 709, [10.5, 80, 13], [73, 64, 28], 0, [74, 79, 52], 'Model, 1:20'],
+    ['canopy', 'mycocycle-studio', 760, 471, [51.2, 15, 14], [85, 17, 21], 0, [70, 12, 52], 'Pen sketch'],
     ['spiral', 'mycocycle-studio', 420, 663, 0, [50, 74, 10], 0, 0, 'Pen sketch'],
-    ['musicbox', 'lucys-room', 640, 785, [32, 15, 11], [25, 58, 25], [22, 14, 32], [28, 70, 50], 'Illustration'],
-    ['room', 'lucys-room', 640, 974, [73, 74, 11.5], [77, 56, 22], 0, [77, 73, 40], 'Exploded drawing'],
+    ['musicbox', 'lucys-room', 640, 785, [32.1, 15, 11], [25, 58, 25], [22, 14, 32], [28, 70, 50], 'Illustration'],
+    ['room', 'lucys-room', 640, 974, [74.2, 78, 10.5], [77, 56, 22], 0, [77, 73, 40], 'Exploded drawing'],
     ['cloister', 'lucys-room', 697, 758, 0, [51, 78, 16], 0, [80, 14, 28], 'Model'],
     ['terracotta', 'lucys-room', 697, 790, 0, [93, 17, 9], 0, 0, 'Material sample, 1:1'],
-    ['campus', 'works-in-practice', 833, 529, [13, 14, 16], [30, 62, 39], 0, [38, 66, 70], 'Render'],
-    ['bridge', 'works-in-practice', 840, 667, [70, 13, 13], [77, 62, 32], 0, [66, 83, 60], 'Sectional perspective'],
+    ['campus', 'works-in-practice', 833, 529, [12, 15, 16], [30, 62, 39], 0, [38, 66, 70], 'Render'],
+    ['bridge', 'works-in-practice', 840, 667, [71.3, 15, 13], [77, 62, 32], 0, [66, 83, 60], 'Sectional perspective'],
     ['massing', 'works-in-practice', 640, 680, 0, [11, 19, 13], 0, 0, 'Massing study'],
     ['house', 'works-in-practice', 900, 575, 0, [86, 17, 19], 0, [70, 13, 54], 'Hand sketch']
   ];
@@ -1093,6 +1092,13 @@
       wait();
     });
     document.addEventListener('visibilitychange', function () { if (started) wait(); });
+    // Her name, top left, puts everything back on the table
+    document.addEventListener('click', function (e) {
+      if (!started || e.ctrlKey || e.metaKey || e.shiftKey || !e.target.closest('.nav__logo')) return;
+      e.preventDefault();
+      window.scrollTo(0, 0);
+      show(ALL);
+    });
 
     return {
       build: function (a) {

@@ -410,22 +410,22 @@ blockquote footer { margin-top: clamp(14px, 1.5vw, 26px); color: var(--grey); }
 .contact-page__text { position: relative; z-index: 2; width: 100%; }
 .contact-page h1 { font-size: clamp(56px, 9.4vw, 170px); letter-spacing: -0.045em; line-height: 0.86; color: #fff; max-width: 5em; }
 .contact-page__text > p { max-width: 25em; margin-top: clamp(20px, 2.4vw, 40px); font-size: clamp(18px, 1.5vw, 24px); line-height: 1.42; }
-.contact-page__lines { margin-top: clamp(20px, 2.4vw, 40px); max-width: min(46%, 660px); }
+.contact-page__lines { margin-top: clamp(20px, 2.4vw, 40px); max-width: min(max(46%, 460px), 660px); }
 .contact-page__lines > div { display: grid; grid-template-columns: 5em minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 54px; border-top: 1px solid var(--line); }
 .contact-page__lines a { padding-block: 10px; justify-self: start; }
 .contact-page__lines a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .contact-page__lines button { min-height: 44px; }
 .contact-page__lines button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .contact-page__email a { font-size: clamp(22px, 2.1vw, 34px); letter-spacing: -0.015em; white-space: nowrap; }
-.contact-page__scene { position: absolute; z-index: 1; right: max(-3vw, calc(50vw - 900px)); bottom: 2%; width: min(58vw, 112vh); --skew: -20deg; --long: 0.46; }
+.contact-page__scene { position: absolute; z-index: 1; right: max(4vw, calc(50vw - 820px)); bottom: 9%; width: min(43vw, 92vh, 860px); --skew: -20deg; --long: 0.46; }
 .contact-page__scene img { position: relative; display: block; width: 100%; }
 .contact-page__scene .piece__shade { position: absolute; left: -8.75%; bottom: -8%; width: 117.5%; max-width: none; opacity: 0.34; transform-origin: 50% 90%; transform: skewX(var(--skew)) scaleY(var(--long)); }
 
-body.contact-body { background: linear-gradient(#f2b33d, #f2b33d); }
-body.contact-body .nav { background: #f2b33d; border-color: #c78e22; }
-body.contact-body .contact-page__lines > div { border-color: #c78e22; }
+body.contact-body { background: linear-gradient(#a9ba8b, #a9ba8b); }
+body.contact-body .nav { background: #a9ba8b; border-color: #82946a; }
+body.contact-body .contact-page__lines > div { border-color: #82946a; }
 body.contact-body .contact-page__lines span, body.contact-body .contact-page__lines button, body.contact-body .footer__practices, body.contact-body .footer__contact { color: var(--ink); }
-body.contact-body .footer__inner { border-color: #c78e22; }
+body.contact-body .footer__inner { border-color: #82946a; }
 
 /* ---------- Footer ---------- */
 .footer { margin-top: clamp(64px, 8vw, 130px); }
@@ -525,7 +525,7 @@ body.edit-mode .arrow, body.edit-mode .steps, body.edit-mode .drawing { display:
   .contact-page__email a { font-size: 20px; }
   .about-page .about-hero h1 { font-size: 23.4vw; }
   .contact-page__lines { max-width: none; }
-  .contact-page__scene { position: relative; right: auto; bottom: auto; width: 100vw; margin-top: 10px; }
+  .contact-page__scene { position: relative; right: auto; bottom: auto; width: 88vw; margin: 26px auto 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
